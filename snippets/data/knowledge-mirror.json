@@ -447,7 +447,7 @@
       "sourcePointers": [
         "/properties/inputs"
       ],
-      "sha256": "83a5724bfed63035c476e57913d788250d9f904a03cd0df7319ac98a4eb4c3d8"
+      "sha256": "5fb05aa0e86a50d06dc381c77a5c0c6c378bf2045163cc69a7458c17c375ef56"
     },
     {
       "id": "language:word:integer",
@@ -661,7 +661,7 @@
         "/$defs/infer/properties/model",
         "/$defs/agent/properties/model"
       ],
-      "sha256": "78351b35f19a121977b13e6b61c8baaa59b470df7c67c9e8a813ffa749a899b9"
+      "sha256": "c1edcb1976ea02cdb905959ee1954d8397c3c997c203bd8011295d4fe13759e2"
     },
     {
       "id": "language:word:net",
@@ -851,7 +851,7 @@
       "sourcePointers": [
         "/properties/inputs/additionalProperties/properties/required"
       ],
-      "sha256": "82e439d0e053c2b3f92adee7bd928e611024d04ab37c8e93782c93554651014c"
+      "sha256": "ef533414c357625445ada05d67c4d2f891d19eb75538840978908c40bca122e9"
     },
     {
       "id": "language:word:retry",
@@ -1112,7 +1112,7 @@
         "/properties/const/additionalProperties/then/properties/type",
         "/properties/outputs/additionalProperties/anyOf/1/properties/type"
       ],
-      "sha256": "106c4d6c707b8cc05e7f3b095120dacbdb46d690e77cd747cd8e5017e3086843"
+      "sha256": "487b4f48ce5bf62c8cc53ad01a16b2e64e5e359d6a35f356bf3af06127117e9b"
     },
     {
       "id": "language:word:union",
@@ -1201,7 +1201,7 @@
       "sourcePointers": [
         "/$defs/invoke/properties/workflow"
       ],
-      "sha256": "3b7204a89d46f97df4ad96a048dca58f3adbe54b627924108e3279b79388422a"
+      "sha256": "cb7cd5b5ff31cda8b507a5e7b0b40453b5483547f490d5dc133c0e79dad6d676"
     },
     {
       "id": "language:word:write",

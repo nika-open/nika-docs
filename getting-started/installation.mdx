@@ -108,8 +108,8 @@ import { SDK } from "/snippets/_sdk-contract.mdx";
 
   <Tab title="Nix">
     ```bash
-    nix run github:nika-open/nika/v0.124.3 -- --version
-    nix profile install github:nika-open/nika/v0.124.3
+    nix run github:nika-open/nika/v0.125.2 -- --version
+    nix profile install github:nika-open/nika/v0.125.2
     ```
 
     Builds the release tag with the repository's `flake.nix`: the first run
@@ -119,7 +119,7 @@ import { SDK } from "/snippets/_sdk-contract.mdx";
 
   <Tab title="From source">
     ```bash
-    git clone --branch v0.124.3 https://github.com/nika-open/nika.git
+    git clone --branch v0.125.2 https://github.com/nika-open/nika.git
     cd nika
     cargo install --locked --path crates/nika-cli
     nika --version
@@ -309,8 +309,8 @@ names the waiver. An unknown value refuses to start (`NIKA-1711`), and since
   build provenance. Download one archive and the checksum file:
 
   ```bash
-  gh release download v0.124.3 --repo nika-open/nika \
-    -p 'nika-macos-arm64-0.124.3.tar.gz' -p SHA256SUMS
+  gh release download v0.125.2 --repo nika-open/nika \
+    -p 'nika-macos-arm64-0.125.2.tar.gz' -p SHA256SUMS
   ```
 
   Then check what you hold, in up to three independent ways:
@@ -320,13 +320,13 @@ names the waiver. An unknown value refuses to start (`NIKA-1711`), and since
   shasum -a 256 -c SHA256SUMS --ignore-missing     # Linux: sha256sum -c SHA256SUMS --ignore-missing
 
   # 2 · GitHub build attestation for this exact archive
-  gh attestation verify nika-macos-arm64-0.124.3.tar.gz --repo nika-open/nika
+  gh attestation verify nika-macos-arm64-0.125.2.tar.gz --repo nika-open/nika
 
   # 3 · SLSA provenance, verifiable offline
-  gh release download v0.124.3 --repo nika-open/nika -p multiple.intoto.jsonl
-  slsa-verifier verify-artifact nika-macos-arm64-0.124.3.tar.gz \
+  gh release download v0.125.2 --repo nika-open/nika -p multiple.intoto.jsonl
+  slsa-verifier verify-artifact nika-macos-arm64-0.125.2.tar.gz \
     --provenance-path multiple.intoto.jsonl \
-    --source-uri github.com/nika-open/nika --source-tag v0.124.3
+    --source-uri github.com/nika-open/nika --source-tag v0.125.2
   ```
 
   Replace `macos-arm64` with `macos-x64`, `linux-x64` or `linux-arm64` for

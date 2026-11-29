@@ -325,7 +325,7 @@ patterns:
 - glob: "**"
   class: authored
   match_count: 47
-  aggregate_sha256: fc9e601a3655660b855e48b5008e23df87e18157f8fe0ac09fe25ffc68aa1188
+  aggregate_sha256: 55cf96ca7806cf5dd65abba75003f8bd6805c97e616e2608e338d4ae97934eb6
   evidence: "no generation marker or known role found"
   note: "unverified-default"
 unverified:

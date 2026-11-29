@@ -12,21 +12,29 @@ Nika ships an embedded MCP server catalog aligned with the official
 (`v2025-12-11`). Each entry declares one or more local-install
 `packages` (npm / pypi / oci / cargo / mcpb) and/or `remotes`
 (streamable-http / sse endpoints). The workflow YAML `invoke:` verb
-references servers by id: Nika handles the rest. Count the live set from
-the engine source — do not freeze a number here.
+references servers by id: Nika handles the rest. `nika catalog --mcp`
+lists the shelf your binary embeds: each server's title, category, pricing
+hint, how it is reached (a package, or a hosted remote with its auth), the
+env var names it reads, its status and the date it was last verified.
+`nika catalog --mcp --json` is the machine projection
+(`catalog_version: 1`). Count the live set there or in the engine source —
+do not freeze a number here.
 
 <Info>
-  **Canonical source:** [`crates/nika-catalog/data/mcp-servers.toml`](https://github.com/nika-open/nika/blob/v0.123.0/crates/nika-catalog/data/mcp-servers.toml).
+  **Canonical source:** [`crates/nika-catalog/data/mcp-servers.toml` at v0.125.2](https://github.com/nika-open/nika/blob/v0.125.2/crates/nika-catalog/data/mcp-servers.toml).
   Schema: `nika/mcp-servers@1.1`. Build-time invariants (enforced in
   `build.rs`): unique ids, packages+remotes non-empty, known category,
-  pricing ∈ {free, freemium, paid}, alias non-collision.
+  pricing ∈ {free, freemium, paid}, alias non-collision. The crate's tests
+  also refuse a remote that is not `https://` and a control character in
+  a title, description, note, package or URL. The tables below are that
+  tag's shelf.
 </Info>
 
 ## Overview
 
 <CardGroup cols={3}>
   <Card title="Servers" icon="plug">
-    Engine catalog · count the source
+    `nika catalog --mcp` counts them
   </Card>
   <Card title="Categories" icon="folder">
     **17**: from `anthropic` to `vectordb`
@@ -120,27 +128,29 @@ nika run workflow.nika
     - **pdf**: PDF text + structure extraction.
   </Tab>
 
-  <Tab title="Developer tools (17)">
-    Build systems, browser automation, error trackers, CI / CD.
+  <Tab title="Developer tools (19)">
+    Code hosting, build systems, browser automation, error trackers, CI / CD.
 
     | Id | Title | Registry | Identifier |
     |---|---|---|---|
     | `aws` | AWS | npm | `aws-mcp` |
     | `bitbucket` | Bitbucket | npm | `@nexus2520/bitbucket-mcp-server` |
-    | `browserbase` | Browserbase | npm | `@browserbasehq/mcp` |
+    | `browserbase` | Browserbase · deprecated upstream | npm | `@browserbasehq/mcp` |
     | `browserstack` | BrowserStack | npm | `@browserstack/mcp-server` |
     | `chrome-devtools` | Chrome DevTools | npm | `chrome-devtools-mcp` |
-    | `circleci` | CircleCI | npm | `@circleci/mcp-server-circleci` |
-    | `cloudflare` | Cloudflare | npm | `@cloudflare/mcp-server-cloudflare` |
+    | `circleci` | CircleCI · deprecated upstream | npm | `@circleci/mcp-server-circleci` |
+    | `cloudflare` | Cloudflare | npm · remote (oauth) | `@cloudflare/mcp-server-cloudflare` · `https://mcp.cloudflare.com/mcp` |
     | `eslint` | ESLint | npm | `@eslint/mcp` |
     | `figma` | Figma | npm | `figma-developer-mcp` |
+    | `github` | GitHub | oci · remote (oauth) | `ghcr.io/github/github-mcp-server` · `https://api.githubcopilot.com/mcp/` |
+    | `gitlab` | GitLab | remote (oauth) | `https://gitlab.com/api/v4/mcp` |
     | `launchdarkly` | LaunchDarkly | npm | `@launchdarkly/mcp-server` |
-    | `linear` | Linear | npm | `mcp-server-linear` |
+    | `linear` | Linear | remote (oauth) | `https://mcp.linear.app/mcp` |
     | `nx` | Nx | npm | `nx-mcp` |
     | `playwright` | Playwright (browser automation) | npm | `@playwright/mcp` |
     | `postman` | Postman | npm | `@postman/postman-mcp-server` |
-    | `sentry` | Sentry | npm | `@sentry/mcp-server` |
-    | `vercel` | Vercel | npm | `vercel-mcp` |
+    | `sentry` | Sentry | npm · remote (oauth) | `@sentry/mcp-server` · `https://mcp.sentry.dev/mcp` |
+    | `vercel` | Vercel | remote (oauth) | `https://mcp.vercel.com` |
     | `xcode` | Xcode (build + simulator) | npm | `xcodebuildmcp` |
   </Tab>
 
@@ -153,46 +163,50 @@ nika run workflow.nika
     | `clickup` | ClickUp | npm | `@taazkareem/clickup-mcp-server` |
     | `excel` | Excel | npm | `@negokaz/excel-mcp-server` |
     | `google-calendar` | Google Calendar | npm | `@cocal/google-calendar-mcp` |
-    | `google-drive` | Google Drive | npm | `@modelcontextprotocol/server-gdrive` |
-    | `jira` | Jira | npm | `jira-mcp` |
+    | `google-drive` | Google Drive · deprecated upstream | npm | `@modelcontextprotocol/server-gdrive` |
+    | `jira` | Atlassian (Jira, Confluence) | remote (oauth) | `https://mcp.atlassian.com/v2/mcp` |
     | `monday` | Monday | npm | `@mondaydotcomorg/monday-api-mcp` |
     | `n8n` | n8n | npm | `n8n-mcp` |
-    | `notion` | Notion | npm | `@notionhq/notion-mcp-server` |
+    | `notion` | Notion | npm · remote (oauth) | `@notionhq/notion-mcp-server` · `https://mcp.notion.com/mcp` |
     | `obsidian` | Obsidian (vault access) | npm | `obsidian-mcp` |
-    | `slack` | Slack | npm | `@modelcontextprotocol/server-slack` |
+    | `slack` | Slack | remote (oauth) | `https://mcp.slack.com/mcp` |
     | `zendesk` | Zendesk | npm | `zendesk-mcp` |
   </Tab>
 
-  <Tab title="AI & specialized (8)">
-    Embeddings, agents, sandboxes, documentation lookup.
+  <Tab title="AI & specialized (10)">
+    Tool hubs (one server, many providers' tools, your own account), embeddings, agents, sandboxes, documentation lookup.
 
     | Id | Title | Registry | Identifier |
     |---|---|---|---|
     | `21st` | 21st.dev Magic | npm | `@21st-dev/magic` |
-    | `ahrefs` | Ahrefs | npm | `@ahrefs/mcp` |
+    | `composio` | Composio Connect | remote (oauth) | `https://connect.composio.dev/mcp` |
     | `context7` | Context7 | npm | `@upstash/context7-mcp` |
-    | `dataforseo` | DataForSEO | npm | `dataforseo-mcp-server` |
-    | `e2b` | E2B | npm | `@e2b/mcp-server` |
+    | `e2b` | E2B · deprecated upstream | npm | `@e2b/mcp-server` |
     | `langchain` | Langchain | npm | `langchain-mcp` |
+    | `pipedream` | Pipedream Connect | remote (bearer) | `https://remote.mcp.pipedream.net/v3` |
     | `sequential-thinking` | Sequential Thinking | npm | `@modelcontextprotocol/server-sequential-thinking` |
     | `supadata` | Supadata | npm | `@supadata/mcp` |
+    | `treg` | treg | remote (oauth) | `https://treg.to/mcp/` |
+    | `zapier` | Zapier MCP | remote (oauth) | `https://mcp.zapier.com/api/v1/connect` |
   </Tab>
 
-  <Tab title="Search & web (7)">
+  <Tab title="Search & web (9)">
     Scrapers, search APIs, crawlers.
 
     | Id | Title | Registry | Identifier |
     |---|---|---|---|
-    | `apify` | Apify | npm | `@apify/actors-mcp-server` |
-    | `exa` | Exa | npm | `exa-mcp-server` |
-    | `firecrawl` | Firecrawl (scrape + crawl) | npm | `firecrawl-mcp` |
-    | `perplexity` | Perplexity (search + sonar) | npm | `perplexity-mcp` |
+    | `apify` | Apify | npm · remote (bearer) | `@apify/actors-mcp-server` · `https://mcp.apify.com` |
+    | `brave-search` | Brave Search | npm | `@brave/brave-search-mcp-server` |
+    | `bright-data` | Bright Data | npm | `@brightdata/mcp` |
+    | `exa` | Exa | npm · remote (none) | `exa-mcp-server` · `https://mcp.exa.ai/mcp` |
+    | `firecrawl` | Firecrawl (scrape + crawl) | npm · remote (bearer) · remote (oauth) | `firecrawl-mcp` · `https://mcp.firecrawl.dev/v2/mcp` · `https://mcp.firecrawl.dev/v2/mcp-oauth` |
+    | `perplexity` | Perplexity (search + sonar) | npm · remote (bearer) | `@perplexity-ai/mcp-server` · `https://api.perplexity.ai/mcp` |
     | `searchapi` | Searchapi | npm | `searchapi-mcp` |
     | `serper` | Serper | npm | `mcp-server-serper` |
-    | `tavily` | Tavily | npm | `tavily-mcp` |
+    | `tavily` | Tavily | npm · remote (oauth) | `tavily-mcp` · `https://mcp.tavily.com/mcp/` |
   </Tab>
 
-  <Tab title="Databases (7)">
+  <Tab title="Databases (8)">
     Relational, document, key-value, graph stores.
 
     | Id | Title | Registry | Identifier |
@@ -200,24 +214,55 @@ nika run workflow.nika
     | `mongodb` | MongoDB | npm | `mongodb-mcp-server` |
     | `mysql` | MySQL | npm | `mcp-server-mysql` |
     | `neo4j` | Neo4j | npm | `@johnymontana/neo4j-mcp` |
+    | `neon` | Neon | remote (oauth) | `https://mcp.neon.tech/mcp` |
     | `redis` | Redis | npm | `redis-mcp` |
-    | `supabase` | Supabase | npm | `supabase-mcp` |
+    | `supabase` | Supabase | npm · remote (oauth) | `@supabase/mcp-server-supabase` · `https://mcp.supabase.com/mcp` |
     | `turso` | Turso | npm | `mcp-server-turso` |
     | `upstash` | Upstash | npm | `@upstash/mcp-server` |
   </Tab>
 
-  <Tab title="Analytics & monitoring (7)">
+  <Tab title="Analytics & monitoring (8)">
     Dashboards, metrics, product analytics.
 
     | Id | Title | Registry | Identifier |
     |---|---|---|---|
     | `axiom` | Axiom | npm | `mcp-server-axiom` |
     | `datadog` | Datadog | npm | `@winor30/mcp-server-datadog` |
-    | `dynatrace` | Dynatrace | npm | `@dynatrace-oss/dynatrace-mcp-server` |
-    | `grafana` | Grafana (Go binary via OCI) | oci | `ghcr.io/grafana/mcp-grafana` |
+    | `dynatrace` | Dynatrace · deprecated upstream | npm | `@dynatrace-oss/dynatrace-mcp-server` |
+    | `grafana` | Grafana (Go binary via OCI) | oci | `docker.io/grafana/mcp-grafana` |
     | `mixpanel` | Mixpanel | npm | `mixpanel-mcp-server` |
+    | `plaid` | Plaid Dashboard | remote (bearer) | `https://api.dashboard.plaid.com/mcp/` |
     | `plausible` | Plausible | npm | `plausible-mcp` |
     | `prometheus` | Prometheus | npm | `prometheus-mcp` |
+  </Tab>
+
+  <Tab title="Marketing (8)">
+    Ad platforms, email marketing, SEO and sales prospecting.
+
+    | Id | Title | Registry | Identifier |
+    |---|---|---|---|
+    | `ahrefs` | Ahrefs · restricted | npm · remote (oauth) | `@ahrefs/mcp` · `https://api.ahrefs.com/mcp/mcp` |
+    | `apollo` | Apollo.io | remote (oauth) | `https://mcp.apollo.io/mcp` |
+    | `dataforseo` | DataForSEO | npm · remote (oauth) | `dataforseo-mcp-server` · `https://mcp.dataforseo.com/v3/mcp` |
+    | `google-ads` | Google Ads | pypi | `google-ads-mcp` |
+    | `hunter` | Hunter | remote (oauth) | `https://mcp.hunter.io/mcp` |
+    | `mailchimp` | Mailchimp | npm | `mailchimp-mcp` |
+    | `meta-ads` | Meta Ads | remote (oauth) | `https://mcp.facebook.com/ads` |
+    | `semrush` | Semrush | remote (oauth) | `https://mcp.semrush.com/v2/mcp` |
+  </Tab>
+
+  <Tab title="E-commerce & finance (7)">
+    Payment processors, marketplaces, market data.
+
+    | Id | Title | Registry | Identifier |
+    |---|---|---|---|
+    | `alpaca` | Alpaca | npm | `alpaca-mcp` |
+    | `paypal` | PayPal | npm · remote (oauth) | `@paypal/mcp` · `https://mcp.paypal.com/mcp` |
+    | `polygon` | Polygon | npm | `polygon-mcp` |
+    | `salesforce` | Salesforce · deprecated upstream | npm | `@salesforce/mcp` |
+    | `shopify` | Shopify Dev | npm | `@shopify/dev-mcp` |
+    | `square` | Square | npm · remote (oauth) | `square-mcp-server` · `https://mcp.squareup.com/mcp` |
+    | `stripe` | Stripe | remote (oauth) | `https://mcp.stripe.com` |
   </Tab>
 
   <Tab title="CMS & content (6)">
@@ -227,8 +272,8 @@ nika run workflow.nika
     |---|---|---|---|
     | `contentful` | Contentful | npm | `@contentful/mcp-server` |
     | `ghost` | Ghost | npm | `ghost-mcp` |
-    | `hubspot` | HubSpot | npm | `@hubspot/mcp-server` |
-    | `sanity` | Sanity | npm | `@sanity/mcp-server` |
+    | `hubspot` | HubSpot | npm · remote (oauth) | `@hubspot/mcp-server` · `https://mcp.hubspot.com` |
+    | `sanity` | Sanity | remote (oauth) | `https://mcp.sanity.io` |
     | `strapi` | Strapi | npm | `strapi-mcp` |
     | `wordpress` | Wordpress | npm | `wordpress-mcp` |
   </Tab>
@@ -239,24 +284,11 @@ nika run workflow.nika
     | Id | Title | Registry | Identifier |
     |---|---|---|---|
     | `discord` | Discord | npm | `discord-mcp` |
-    | `intercom` | Intercom (remote OAuth) | remote | `(HTTP)` |
+    | `intercom` | Intercom (remote OAuth) | remote (oauth) | `https://mcp.intercom.com/mcp` |
     | `resend` | Resend | npm | `resend-mcp` |
     | `sendgrid` | SendGrid | npm | `sendgrid-mcp` |
     | `telegram` | Telegram | npm | `telegram-mcp` |
     | `twilio` | Twilio | npm | `twilio-mcp` |
-  </Tab>
-
-  <Tab title="E-commerce & finance (6)">
-    Payment processors, marketplaces, market data.
-
-    | Id | Title | Registry | Identifier |
-    |---|---|---|---|
-    | `alpaca` | Alpaca | npm | `alpaca-mcp` |
-    | `paypal` | PayPal | npm | `@paypal/mcp` |
-    | `polygon` | Polygon | npm | `polygon-mcp` |
-    | `salesforce` | Salesforce | npm | `@salesforce/mcp` |
-    | `shopify` | Shopify | npm | `shopify-mcp` |
-    | `stripe` | Stripe | npm | `@stripe/mcp` |
   </Tab>
 
   <Tab title="Infrastructure & DevOps (6)">
@@ -268,7 +300,7 @@ nika run workflow.nika
     | `heroku` | Heroku | npm | `@heroku/mcp-server` |
     | `kubernetes` | Kubernetes (cluster API) | npm | `mcp-server-kubernetes` |
     | `pulumi` | Pulumi | npm | `@pulumi/mcp-server` |
-    | `railway` | Railway | npm | `@railway/mcp-server` |
+    | `railway` | Railway · deprecated upstream | npm | `@railway/mcp-server` |
     | `terraform` | Terraform | npm | `terraform-mcp-server` |
   </Tab>
 
@@ -316,21 +348,12 @@ nika run workflow.nika
     | `turbopuffer` | Turbopuffer | npm | `@turbopuffer/turbopuffer-mcp` |
   </Tab>
 
-  <Tab title="Marketing (3)">
-    Ad platforms + email marketing.
-
-    | Id | Title | Registry | Identifier |
-    |---|---|---|---|
-    | `google-ads` | Google Ads | npm | `google-ads-mcp` |
-    | `mailchimp` | Mailchimp | npm | `mailchimp-mcp` |
-    | `meta-ads` | Meta Ads | npm | `meta-ads-mcp` |
-  </Tab>
-
-  <Tab title="Maps (1)">
+  <Tab title="Maps (2)">
     Geospatial + routing.
 
     | Id | Title | Registry | Identifier |
     |---|---|---|---|
+    | `google-maps` | Google Maps | remote (oauth) | `https://mapstools.googleapis.com/mcp` |
     | `mapbox` | Mapbox | npm | `@mapbox/mcp-server` |
   </Tab>
 </Tabs>
@@ -338,10 +361,21 @@ nika run workflow.nika
 ## Distribution mix
 
 Most catalog entries ship as `npm` packages (stdio via `npx`). A few
-use other registries — `pypi` (`qdrant`, via `uvx`), `oci` (`grafana`,
-a Go binary in a container image), and a pure `remote` endpoint
-(`intercom`, OAuth streamable-http). Count the live mix in
-`mcp-servers.toml`; do not freeze it here.
+use other registries — `pypi` (`qdrant` via `uvx`, `google-ads` via
+`pipx`) and `oci` (`grafana` and `github`, a binary in a container
+image). Others are reached as the vendor's own hosted `remote`, a
+streamable-http endpoint that names its auth (`oauth`, `bearer` or
+`none`), either alone (the four tool hubs, `linear`, `slack`, `stripe`,
+`jira`, `intercom`) or beside a package (`github`, `sentry`, `notion`).
+Count the live mix with `nika catalog --mcp`; do not freeze it here.
+
+Each entry carries `last_verified`, the date on which its packages
+resolved on their registry and its remotes answered an MCP `initialize`,
+and a `status`: `current`, `deprecated` (the package is deprecated
+upstream, and the entry keeps its older date) or `restricted` (the
+vendor's terms do not permit its endpoint from a custom MCP client, as
+for `ahrefs`), with a note saying why. The tables mark the last two;
+`nika catalog --mcp` prints both on each row.
 
 The catalog's `registry_type` field is validated at build time: `runner`
 is required for pypi packages and forbidden for every other registry
@@ -350,9 +384,11 @@ type.
 ## Authentication
 
 Every server that needs credentials declares at least one
-`[[servers.env_vars]]` entry with `is_secret = true` or `false`. The
-env var names are visible in [`mcp-servers.toml`](https://github.com/nika-open/nika/blob/main/crates/nika-catalog/data/mcp-servers.toml).
-Search for `^name = ` under your chosen server.
+`[[servers.env_vars]]` entry with `is_secret = true` or `false`.
+`nika catalog --mcp` prints those names on each server's row (names
+only: it never reads a value), and they are in
+[`mcp-servers.toml`](https://github.com/nika-open/nika/blob/v0.125.2/crates/nika-catalog/data/mcp-servers.toml)
+under your chosen server. A hosted remote names its auth instead.
 
 <Warning>
   Nika never stores API tokens in workflow YAML. Secrets are read from

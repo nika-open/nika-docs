@@ -90,7 +90,7 @@ composition root is not built.
     What a workflow may touch is declared in its `permits:` block and enforced
     at run time, with `exec:` children confined by the OS sandbox (Seatbelt on
     macOS, bubblewrap on Linux). Crates were also meant to declare capability
-    axes in a registry; no CI check enforces that vocabulary in 0.124.3. See
+    axes in a registry; no CI check enforces that vocabulary in 0.125.2. See
     [Security](/concepts/security).
   </Accordion>
 </AccordionGroup>
@@ -104,7 +104,7 @@ docs, a canary workflow, a review, and one atomic commit. Pre-admission crates
 can live in the workspace, and ship, while they work towards those gates;
 `Cargo.toml` lists them.
 
-In the 0.124 line, work stays focused on maintenance, security and the
+In the 0.125 line, work stays focused on maintenance, security and the
 media capabilities workflows need. No new crate admissions are planned.
 
 [The crate constellation →](/reference/constellation) · [Admission →](/architecture/admission)

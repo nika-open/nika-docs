@@ -206,7 +206,7 @@ files:
   note: "the errors-categories, errors-codes and errors-namespaces blocks are projected from nika-spec canon/diagnostics/registry.yaml; edit the registry and re-project, never hand-edit those blocks; this repo's gate does not independently re-derive them"
 - path: "reference/mcp-catalog.mdx"
   class: authored
-  sha256: c322d1d6a903e80f10878ef141b380583b8101a3a5d0dde098253aea936f83c4
+  sha256: 19f777afb951a3a5cecafafc942efaf6ad2d7892418b6c4f52be5b1376338474
   evidence: "hand-written MDX page (frontmatter + prose · no generation marker · volatile counts import the generated snippets per AGENTS.md rule 1)"
   note: "the body carries authored catalog and category counts with a dated snapshot, not an in-repo projection; the engine's served MCP tool-count check does not prove the separate server-catalog cardinality"
 - path: "scripts/count-drift-gate.py"
@@ -279,7 +279,7 @@ files:
     - "nika-open/nika-spec examples/showcase/ (tier counts derive · never hand-typed)"
 - path: "snippets/_status-snapshot.mdx"
   class: authored
-  sha256: 257fbee4b8965cb4a7f07d9f52155263a6e4ba1cfac64c8da99024a5b223cb9b
+  sha256: bb646aa2e5ff83d40645bfb056140780b78fbf4bf057612923db5d92d2329ef2
   evidence: "its own MIXED PROVENANCE header: version, engineSha, providers, firstCommand and lastUpdated derive from one selected published release; remaining historical engine-main fields are hand-maintained"
   note: "lastUpdated is the selected release's publication date, not the projection date. count-drift-gate checks the provider count and first command against the installed binary. Historical engine-main counts are not re-proved by that gate or by engine hygiene vector 23, which cannot see this repo."
 - path: "snippets/data/releases.json"
@@ -296,7 +296,7 @@ patterns:
 - glob: "**.mdx"
   class: authored
   match_count: 299
-  aggregate_sha256: a2202af1f55cfffc3d0ef32fd6711f4075d47edfd4b26e9b454910f3436477a7
+  aggregate_sha256: 39d9679550a4db983e62747b1614bf35abe75f2a4803bff2d3ac498472e1c1f5
   evidence: "hand-written MDX page (frontmatter + prose · no generation marker · volatile counts import the generated snippets per AGENTS.md rule 1)"
 - glob: "videos/**"
   class: authored
@@ -325,7 +325,7 @@ patterns:
 - glob: "**"
   class: authored
   match_count: 47
-  aggregate_sha256: fc9e601a3655660b855e48b5008e23df87e18157f8fe0ac09fe25ffc68aa1188
+  aggregate_sha256: 86f4fead0ccbb135fb594acb9026020a7140a28e0b4661b034967930fa20f39c
   evidence: "no generation marker or known role found"
   note: "unverified-default"
 unverified:

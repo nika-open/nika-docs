@@ -28,7 +28,7 @@ components dedup by name and a grok-side install takes priority. Verified
 live: adding the marketplace answered `already configured` before we ever
 taught grok about it.
 
-## What loads (historical capture 2026-08-02 · grok 0.2.117 · nika 0.107.0; command names below match the current plugin)
+## What loads (historical capture 2026-08-02 · grok 0.2.117 · nika 0.107.0)
 
 - the 4 skills (authoring · debugging · operating · migration)
 - the 6 `/nika:*` commands (check · compile · explain · trace · permits · doctor)
@@ -36,6 +36,13 @@ taught grok about it.
 - the hook file (session map · check-on-edit · guard-run · claude dialect,
   registered as a unit)
 - the read-only MCP oracle (9 tools · no execution by design)
+
+The plugin has grown since that capture: version 0.125.2 carries 5 skills,
+5 subagents and 14 `/nika:*` commands, and the
+[nika-plugins README](https://github.com/nika-open/nika-plugins#readme)
+lists Grok Build as loading the skills, subagents, commands, hooks and
+oracle. That is not re-captured here: `grok inspect --json` below shows
+what your install loads.
 
 ## Prove it (deterministic · no model call · CI-able)
 

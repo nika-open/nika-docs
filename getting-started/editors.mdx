@@ -125,16 +125,20 @@ outputs:
 <Warning>
   The editor extension, frozen at 0.120 and not qualified with 0.125: use `nika lsp` and the JSON Schema
   (the schema is Tier 1 above; the language server follows). If you keep the
-  extension (`supernovae.nika`), set its
+  extension (`nika-open.nika` on Open VSX, `supernovae.nika` on the VS Code
+  Marketplace), set its
   `nika.server.path` setting to your installed `nika`, and if the editor and
   the command line disagree, trust `nika check`.
   [Known limits](/changelog/known-limits).
 </Warning>
 
-The extension, frozen at 0.120, is published on both registries, the
+The extension, frozen at 0.120, is published on both registries: its last
+release, 0.120.1, is `nika-open.nika` on
+[OpenVSX](https://open-vsx.org/extension/nika-open/nika), so Cursor,
+Windsurf and VSCodium install it natively, and the
 [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=supernovae.nika)
-and [OpenVSX](https://open-vsx.org/extension/supernovae/nika), so
-Cursor, Windsurf and VSCodium install it natively. It consumes the same
+keeps 0.120.0 as `supernovae.nika`, since a listing cannot move to another
+publisher. It consumes the same
 binary the CLI runs: every verdict in the margin is real `nika check`
 output, never a client-side guess. Workflow files carry the language
 identity out of the box — the four verbs color distinctly in every
@@ -360,7 +364,7 @@ line in your settings until the upstream icons land:
 |---|---|---|
 | JSON Schema (yaml-language-server) | shipped | `nika spec --schema` and the public schema URL |
 | `nika lsp` language server | shipped, qualified with 0.124.0 | hover · completion · definition · symbols · rename · diagnostics · quick fixes |
-| VS Code extension (`supernovae.nika`) | 0.120, frozen | The editor extension, frozen at 0.120 and not qualified with 0.125: use `nika lsp` and the JSON Schema |
+| VS Code extension (`nika-open.nika` · `supernovae.nika` on the Marketplace) | 0.120, frozen | The editor extension, frozen at 0.120 and not qualified with 0.125: use `nika lsp` and the JSON Schema |
 | MCP agent oracle | shipped, read-only | `nika mcp` (check · explain · the authoring surface) |
 | Zed, Neovim, Helix | no dedicated plugin | `nika lsp` plus the JSON Schema, as above |
 

@@ -58,7 +58,7 @@ train, and prints the exact per-client fix. Drift is advisory
 | **Windsurf** | `nika wire windsurf` | [Windsurf guide](/integrations/clients/windsurf) |
 | **Zed** | `nika wire zed` (0.99+) | [Zed guide](/integrations/clients/zed) |
 | **JetBrains (Junie)** | project-scope `.junie/mcp/mcp.json` stanza | [Junie guide](/integrations/clients/junie) |
-| **Cursor forks / VSCodium** | The editor extension, frozen at 0.120 and not qualified with 0.125: use `nika lsp` and the JSON Schema ([OpenVSX listing](https://open-vsx.org/extension/supernovae/nika)) | — |
+| **Cursor forks / VSCodium** | The editor extension, frozen at 0.120 and not qualified with 0.125: use `nika lsp` and the JSON Schema ([OpenVSX listing](https://open-vsx.org/extension/nika-open/nika), `nika-open.nika`) | — |
 | **Antigravity · Kiro** | `nika wire antigravity` · `nika wire kiro` write the MCP stanza | [MCP clients](/integrations/mcp-clients) |
 | **LM Studio** | `nika wire lmstudio` writes the MCP stanza | [LM Studio guide](/integrations/clients/lm-studio) |
 | **Neovim** | add the `nika` stdio stanza to mcphub.nvim's servers file by hand (covers avante · codecompanion); the mcphub registry listing is pending review | [MCP clients → Neovim](/integrations/mcp-clients#neovim) |
@@ -68,7 +68,7 @@ train, and prints the exact per-client fix. Drift is advisory
 
 | Surface | Mechanism | Where |
 |---|---|---|
-| **Claude Code** | first-party plugin (`.claude-plugin` · the six `/nika:*` commands · 4 skills · 3 subagents) + `nika wire claude` | [Claude Code guide](/integrations/clients/claude-code) |
+| **Claude Code** | first-party plugin (`.claude-plugin` · 14 `/nika:*` commands · 5 skills · 5 subagents) + `nika wire claude` | [Claude Code guide](/integrations/clients/claude-code) |
 | **Claude Desktop** | `nika wire claude-desktop` writes the `claude_desktop_config.json` stanza | [Claude Desktop guide](/integrations/clients/claude-desktop) |
 | **Codex** | first-party plugin (`.codex-plugin` · same commands) + `nika wire codex` | [Codex guide](/integrations/clients/codex) |
 | **Grok Build** | reads the Claude Code kit natively · one marketplace add installs the full plugin (skills · subagents · commands · hooks · oracle) | [Grok Build guide](/integrations/clients/grok-build) |
@@ -118,10 +118,10 @@ execution, no mutation, by design** ([threat model](https://github.com/nika-open
 
 | Element | What it is | Where |
 |---|---|---|
-| **TypeScript SDK** | `@nika-open/nika@0.124.5` — one typed facade (`check` · `compile` · `run` · `run.events()` · `run.result()` · `traceVerify`) · Apache-2.0. `traceVerify` reads existing evidence; it does not seal, rerun, or prove the job was correct. | [SDK overview](/sdk/overview) · [source](https://github.com/nika-open/nika-client) |
+| **TypeScript SDK** | `@nika-open/nika@0.125.2` — one typed facade (`check` · `compile` · `run` · `run.events()` · `run.result()` · `traceVerify`) · Apache-2.0. `traceVerify` reads existing evidence; it does not seal, rerun, or prove the job was correct. | [SDK overview](/sdk/overview) · [source](https://github.com/nika-open/nika-client) |
 | **Language spec** | the `.nika` contract — Apache-2.0, runtime-agnostic | [nika-spec](https://github.com/nika-open/nika-spec) |
 | **Registry** | CI-re-proven workflow artifacts (hash + oracle + engine cert). In 0.125.2 a `registry:owner/name` coordinate is refused (`NIKA-REG-005`: the public index is schema 2, this engine reads schema 1): clone the registry and run `python3 scripts/get.py <name>` (Python 3.11+ with PyYAML), which fetches the pinned bytes and verifies their sha256, then `nika check` the local file | [nika-registry](https://github.com/nika-open/nika-registry) · [Known limits](/changelog/known-limits#registry-coordinates-are-refused) |
-| **Local inference lane** | `nika model pull <owner/repo[:QUANT]>` downloads a GGUF into `~/.nika/models`, then `nika model serve --model <id>` starts an OpenAI-compatible server on `127.0.0.1:8712` (Qwen3-family models in 0.124.3) that a workflow reaches as `llamacpp/<id>` with `NIKA_LLAMACPP_BASE_URL=http://127.0.0.1:8712` · `list`/`rm` manage the disk | [Local models](/guides/local-models) · [CLI reference](/reference/cli) |
+| **Local inference lane** | `nika model pull <owner/repo[:QUANT]>` downloads a GGUF into `~/.nika/models`, then `nika model serve --model <id>` starts an OpenAI-compatible server on `127.0.0.1:8712` (Qwen3-family models in 0.125.2) that a workflow reaches as `llamacpp/<id>` with `NIKA_LLAMACPP_BASE_URL=http://127.0.0.1:8712` · `list`/`rm` manage the disk | [Local models](/guides/local-models) · [CLI reference](/reference/cli) |
 
 ## Where Nika is listed
 
@@ -129,7 +129,7 @@ Marketplaces and directories where you'll find us today — the public
 submissions ledger (with pinned descriptions and review cadence) lives in
 [`listings.yaml`](https://github.com/nika-open/nika-plugins/blob/main/listings.yaml).
 
-- [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=supernovae.nika) · [OpenVSX](https://open-vsx.org/extension/supernovae/nika) — the editor extension, frozen at 0.120 and not qualified with 0.125: use `nika lsp` and the JSON Schema
+- [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=supernovae.nika) · [OpenVSX](https://open-vsx.org/extension/nika-open/nika) — the editor extension, frozen at 0.120 and not qualified with 0.125: use `nika lsp` and the JSON Schema
 - [skills.sh](https://skills.sh/supernovae-st/nika-plugins) — the skill pack
 - GitHub topics + release feeds — engine · kit · action · docs · spec · client
 - Other MCP registries and community catalogs, including submissions still

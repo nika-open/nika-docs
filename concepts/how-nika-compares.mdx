@@ -54,7 +54,7 @@ They orchestrate infra, services and code. Nika is the file for the AI-native sl
 
 We publish this because a comparison that only lists wins is marketing, not a map.
 
-- **No IDE chrome.** Cursor and Continue.dev win for in-editor UX. Nika's language server (`nika lsp`) gives any editor diagnostics and quick fixes, and a VS Code extension (`supernovae.nika`) adds syntax, a DAG view and diagnostics. The editor extension, frozen at 0.120 and not qualified with 0.125: use `nika lsp` and the JSON Schema ([Known limits](/changelog/known-limits)). Neither is an agentic editor.
+- **No IDE chrome.** Cursor and Continue.dev win for in-editor UX. Nika's language server (`nika lsp`) gives any editor diagnostics and quick fixes, and a VS Code extension (`nika-open.nika` on Open VSX, `supernovae.nika` on the VS Code Marketplace) adds syntax, a DAG view and diagnostics. The editor extension, frozen at 0.120 and not qualified with 0.125: use `nika lsp` and the JSON Schema ([Known limits](/changelog/known-limits)). Neither is an agentic editor.
 - **No visual workflow builder.** LangGraph has a graph UI. Nika draws the DAG (`nika inspect file.nika --format mermaid`) but you author in YAML and CLI.
 - **No enterprise durable-execution track record.** Temporal has a decade of battle-testing for long-lived distributed state. Nika is a finite single-run DAG, one file in, one run out. Different problem.
 - **Younger, smaller community.** LangGraph and Cursor have far larger ecosystems today.
@@ -85,7 +85,7 @@ brew install nika-open/tap/nika
 nika compile hello hello.nika
 ```
 
-From an app, install `@nika-open/nika@0.124.5` and call `run()` —
+From an app, install `@nika-open/nika@0.125.2` and call `run()` —
 that package does **not** put `nika` on your shell `PATH`. See
 [SDK quickstart](/sdk/start/quickstart).
 </Note>

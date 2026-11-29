@@ -279,7 +279,7 @@ files:
     - "nika-open/nika-spec examples/showcase/ (tier counts derive · never hand-typed)"
 - path: "snippets/_status-snapshot.mdx"
   class: authored
-  sha256: 257fbee4b8965cb4a7f07d9f52155263a6e4ba1cfac64c8da99024a5b223cb9b
+  sha256: bb646aa2e5ff83d40645bfb056140780b78fbf4bf057612923db5d92d2329ef2
   evidence: "its own MIXED PROVENANCE header: version, engineSha, providers, firstCommand and lastUpdated derive from one selected published release; remaining historical engine-main fields are hand-maintained"
   note: "lastUpdated is the selected release's publication date, not the projection date. count-drift-gate checks the provider count and first command against the installed binary. Historical engine-main counts are not re-proved by that gate or by engine hygiene vector 23, which cannot see this repo."
 - path: "snippets/data/releases.json"
@@ -296,7 +296,7 @@ patterns:
 - glob: "**.mdx"
   class: authored
   match_count: 299
-  aggregate_sha256: c4a843f9fcf53d2c7697e299029897c0fd49ed284e9bee5b4fbdded1f16f1066
+  aggregate_sha256: 080362e6f3cf8fcaf9eee524ccfc2a9f67439cffd549098fc3f0bbf1604ce97b
   evidence: "hand-written MDX page (frontmatter + prose · no generation marker · volatile counts import the generated snippets per AGENTS.md rule 1)"
 - glob: "videos/**"
   class: authored

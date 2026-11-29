@@ -313,7 +313,7 @@ patterns:
 - glob: "images/**.svg"
   class: authored
   match_count: 3
-  aggregate_sha256: 921b6943b2712ebe414c4f4aa0a35d4d1afe11d55629955a93fbf5f3bd175bba
+  aggregate_sha256: eb4095449d8a8a0fe129b32ad74a338054adac749a7f8b175f9999665edb23e0
   evidence: "brand vector asset (logo/favicon family) · the brand pipeline lives outside this repo"
   note: "unverified-default"
 - glob: "images/**"
@@ -325,7 +325,7 @@ patterns:
 - glob: "**"
   class: authored
   match_count: 47
-  aggregate_sha256: 58731dce85f1f8066a256f85369c0065cd0fdd9107e10057ca98bf0b44a2acb3
+  aggregate_sha256: fc9e601a3655660b855e48b5008e23df87e18157f8fe0ac09fe25ffc68aa1188
   evidence: "no generation marker or known role found"
   note: "unverified-default"
 unverified:

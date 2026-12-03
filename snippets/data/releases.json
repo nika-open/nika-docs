@@ -3,6 +3,26 @@
   "repository": "nika-open/nika",
   "releases": [
     {
+      "tag": "v0.126.1",
+      "name": "v0.126.1",
+      "publishedAt": "2026-12-03T03:58:54Z",
+      "url": "https://github.com/nika-open/nika/releases/tag/v0.126.1",
+      "assetCount": 8,
+      "highlights": [
+        "nika:fetch and nika:notify keep the run's secrets to the origin a request names"
+      ],
+      "notesSha256": "21175161a9dccae241be9a6f16627efe8d24a9312ff98370f0d1b07cedb324ca"
+    },
+    {
+      "tag": "v0.126.0",
+      "name": "v0.126.0",
+      "publishedAt": "2026-12-03T00:50:58Z",
+      "url": "https://github.com/nika-open/nika/releases/tag/v0.126.0",
+      "assetCount": 8,
+      "highlights": [],
+      "notesSha256": "cf8094a38d387a5f9f8af9150a52f2d5ca6e348ec43590e446f7ac1f6598cb17"
+    },
+    {
       "tag": "v0.125.2",
       "name": "v0.125.2",
       "publishedAt": "2026-11-26T15:26:14Z",

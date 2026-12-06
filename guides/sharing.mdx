@@ -37,7 +37,7 @@ run it. Not `curl | sh`. Then check and run the file by its path like any
 other workflow.
 
 <Note>
-  **The engine's `registry:` door works on released engines.**
+  **`nika check` resolves a `registry:` coordinate (0.123.1 to 0.126.1).**
   `nika check registry:owner/name@version` fetches the entry, verifies its
   sha256 and caches the file at
   `~/.nika/registry/<owner>/<name>/<version>.nika`. A bare name takes the

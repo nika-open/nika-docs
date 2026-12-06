@@ -64,9 +64,9 @@ repository can demand stronger provenance. It cannot weaken the machine
 owner's floor.
 
 <Note>
-  The floor applies to a `registry:` coordinate, which released engines
-  resolve: the engine fetches the entry, verifies its sha256 and admits it
-  only at or above the floor. An unsigned entry resolves at tier
+  The floor applies to a `registry:` coordinate that `nika check` resolves:
+  the engine fetches the entry, verifies its sha256 and admits it only at or
+  above the floor. With 0.126.1, an unsigned entry resolves at tier
   `unprovenanced`, so a `provenanced` floor refuses it at check
   (`NIKA-REG-008`) and nothing is written
   ([Known limits](/changelog/known-limits#registry-children-are-refused)).

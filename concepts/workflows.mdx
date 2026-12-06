@@ -478,7 +478,7 @@ nika run brief-with-stats.nika --var topic="local-first AI"
 - **Static target** — `workflow:` is a static filesystem path. A
   `${{ }}`-templated target is refused (`NIKA-COMP-001`): a call graph you
   cannot draw before the run is a call graph you cannot bound. A
-  `registry:` child is refused the same way on released engines
+  `registry:` child is refused the same way
   ([Known limits](/changelog/known-limits#registry-children-are-refused)).
 - **Typed call** — the parent's `args:` must fit the child's `inputs:`, and
   what the parent declares in `returns:` must fit the child's `outputs:`

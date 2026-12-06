@@ -296,7 +296,7 @@ patterns:
 - glob: "**.mdx"
   class: authored
   match_count: 299
-  aggregate_sha256: b1dabde3bb264ede4f34b34a2970f9bbd322c4c117eb6597e326be6b63c6e24a
+  aggregate_sha256: 22a135c6a69b247410cdb235bb61fea4f6b8c2cafc133a61449438f8156da764
   evidence: "hand-written MDX page (frontmatter + prose · no generation marker · volatile counts import the generated snippets per AGENTS.md rule 1)"
 - glob: "videos/**"
   class: authored
@@ -325,7 +325,7 @@ patterns:
 - glob: "**"
   class: authored
   match_count: 47
-  aggregate_sha256: 5095d4089033dd951c4a7a56042f4024a608a294434db0c3d51f27f4e58e0cba
+  aggregate_sha256: b011489205a4bccd7993ba442a50794db66e39186c87998842296f0b3a89a499
   evidence: "no generation marker or known role found"
   note: "unverified-default"
 unverified:

@@ -405,17 +405,28 @@ on macOS their git step fails and they continue with their labelled fallback
 and `--var rehearse=true` drafts them from its sample log) instead of your
 history.
 
-## Registry coordinates are refused
+## Registry children are refused
 
-`nika check registry:owner/name` and `nika run registry:owner/name` stop on
-a first fetch with `NIKA-REG-005`: the public registry index answers in
-schema 2, this release reads schema 1, and the engine refuses a shape it
-cannot vet. A workflow that calls a registry child
-(`invoke: { workflow: "registry:owner/name@version" }`) is refused at check
-with `NIKA-COMP-001`: only filesystem children run.
+`nika check` resolves a `registry:` coordinate on 0.123.1, 0.124.5, 0.125.2
+and 0.126.1, each run against the live registry. The public registry index
+answers in schema 1, the only index shape these engines read.
+`nika check registry:supernovae-st/meeting-actions@0.2.0`
+fetches the entry, verifies its sha256, caches the file at
+`~/.nika/registry/supernovae-st/meeting-actions/0.2.0.nika` (beside
+`0.2.0.meta.json`) and checks it. It prints `fetched + digest verified` and
+the entry's tier: an unsigned entry is `tier unprovenanced`. At check, two
+things are still refused:
 
-To use a registry workflow, fetch it with the registry's own script, then
-work with the local file:
+- **A registry child.** A workflow that calls one
+  (`invoke: { workflow: "registry:owner/name@version" }`) is refused at check
+  with `NIKA-COMP-001`: only filesystem children run.
+- **The frozen `0.1.0` entries.** They are refused at check: the
+  registry index marks each of them `parse_refused`. Ask for
+  `@0.2.0`, or give a bare name (`registry:owner/name`), which takes the
+  newest version.
+
+To use a registry workflow as a child, fetch it with the registry's own
+script, then call the local file by path:
 
 ```bash
 git clone https://github.com/nika-open/nika-registry
@@ -433,8 +444,7 @@ Without the script, take the file directly: each registry entry
 (`registry/workflows/<publisher>/<name>/<version>.toml`) names its source
 file under `[source]` (repository, revision, path) and its digest under
 `[integrity]`. Download that file at that revision, compare its SHA-256 with
-the entry, and check it with `nika check`. This is a compatibility defect of
-the registry reader, still present in 0.125: work from the local file.
+the entry, and check it with `nika check`.
 
 ## Project files are checked, not run
 

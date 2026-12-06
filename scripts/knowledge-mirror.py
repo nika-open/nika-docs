@@ -95,7 +95,7 @@ def render(snapshot):
             if siblings:lines+=['\n**In the same object:** '+ ' · '.join(f'[{s}](/reference/language/words/{s})' for s in siblings)+'\n']
             lines+=[f'\n[Schema source (use the pointer above)](https://github.com/nika-open/nika-spec/blob/{rev}/schemas/workflow.schema.json)\n']
         if w['name']=='workflow':
-            lines.append('\nThe released 0.124.3 engine runs filesystem children only: a `registry:owner/name@version` target is refused at check (`NIKA-COMP-001`), and a first fetch of a registry coordinate is refused as well (`NIKA-REG-005`). Use the workflow file from the registry repository by path. See [Known limits](/changelog/known-limits#registry-coordinates-are-refused).\n')
+            lines.append('\nReleased engines run filesystem children only: a `registry:owner/name@version` target is refused at check (`NIKA-COMP-001`). A `registry:` coordinate given to `nika check` itself resolves; to call a registry workflow as a child, fetch its file from the registry repository and use it by path. See [Known limits](/changelog/known-limits#registry-children-are-refused).\n')
         if w['examples']:
             ex=w['examples'][0];lines+=['## In a source template\n',f'Excerpt from `{ex["path"]}`, source lines {ex["startLine"]}–{ex["endLine"]}. This is a fragment, not a runnable workflow.\n','```yaml illustration',ex['excerpt'],'```']
             if 'required: true' in ex['excerpt'] and 'default:' in ex['excerpt']:

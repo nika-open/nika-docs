@@ -26,7 +26,7 @@ Compose another workflow (spec 14) · a STATIC target: a filesystem path OR regi
 [Schema source (use the pointer above)](https://github.com/nika-open/nika-spec/blob/4e259e5b8012fcdf92f094142a52dfef24099b85/schemas/workflow.schema.json)
 
 
-Engines up to 0.126.1 run filesystem children only: a `registry:owner/name@version` target is refused at check (`NIKA-COMP-001`). A `registry:` coordinate given to `nika check` itself resolves; to call a registry workflow as a child, fetch its file from the registry repository and use it by path. See [Known limits](/changelog/known-limits#registry-children-are-refused).
+Released engines run filesystem children only: a `registry:owner/name@version` target is refused at check (`NIKA-COMP-001`). A `registry:` coordinate given to `nika check` itself resolves; to call a registry workflow as a child, fetch its file from the registry repository and use it by path. See [Known limits](/changelog/known-limits#registry-children-are-refused).
 
 ## Examples
 

@@ -407,10 +407,10 @@ history.
 
 ## Registry children are refused
 
-`nika check` resolves a `registry:` coordinate: each release from 0.123.1 to
-0.126.1 was run against the live registry. The public registry index answers
-in schema 1, the only index shape these engines read. With 0.125.2 or
-0.126.1, `nika check registry:supernovae-st/meeting-actions@0.2.0`
+`nika check` resolves a `registry:` coordinate on 0.123.1, 0.124.5, 0.125.2
+and 0.126.1, each run against the live registry. The public registry index
+answers in schema 1, the only index shape these engines read.
+`nika check registry:supernovae-st/meeting-actions@0.2.0`
 fetches the entry, verifies its sha256, caches the file at
 `~/.nika/registry/supernovae-st/meeting-actions/0.2.0.nika` (beside
 `0.2.0.meta.json`) and checks it. It prints `fetched + digest verified` and
@@ -421,8 +421,9 @@ things are still refused:
   (`invoke: { workflow: "registry:owner/name@version" }`) is refused at check
   with `NIKA-COMP-001`: only filesystem children run.
 - **The frozen `0.1.0` entries.** They are refused at check: the
-  registry's certificates say `parse_refused` for each of them. Ask for `@0.2.0`, or give a bare name
-  (`registry:owner/name`), which takes the newest version.
+  registry's certificates say `parse_refused` for each of them. Ask for
+  `@0.2.0`, or give a bare name (`registry:owner/name`), which takes the
+  newest version.
 
 To use a registry workflow as a child, fetch it with the registry's own
 script, then call the local file by path:

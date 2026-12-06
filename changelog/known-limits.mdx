@@ -421,7 +421,7 @@ things are still refused:
   (`invoke: { workflow: "registry:owner/name@version" }`) is refused at check
   with `NIKA-COMP-001`: only filesystem children run.
 - **The frozen `0.1.0` entries.** They are refused at check: the
-  registry's certificates say `parse_refused` for each of them. Ask for
+  registry index marks each of them `parse_refused`. Ask for
   `@0.2.0`, or give a bare name (`registry:owner/name`), which takes the
   newest version.
 

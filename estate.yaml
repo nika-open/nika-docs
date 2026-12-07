@@ -296,7 +296,7 @@ patterns:
 - glob: "**.mdx"
   class: authored
   match_count: 299
-  aggregate_sha256: d89e2405435878dc2efdaac0028f6926742223779ce579cb043332041a27aac8
+  aggregate_sha256: 2f930830a28eda74761d877cd8cca8727fb44fa83844cc20f871d25c16621077
   evidence: "hand-written MDX page (frontmatter + prose · no generation marker · volatile counts import the generated snippets per AGENTS.md rule 1)"
 - glob: "videos/**"
   class: authored

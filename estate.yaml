@@ -215,7 +215,7 @@ files:
   evidence: "hand-written gate · 'the count-rot ratchet' design prose header"
 - path: "scripts/estate.py"
   class: pinned-copy
-  sha256: 2debe1a407bfb6f84deb9fa6cdf1a7b84a5e5827c082d288c63ccf6c85543796
+  sha256: fd4aa38f78cfacfa2e003c2d3e1b10e74b4d16d9cb9b11e87acc5a1449d2016e
   evidence: "the shared estate tool, mirrored byte-for-byte from nika-open/nika-estate · editing it here is a lost gesture: change it upstream, bump ESTATE_PIN, re-mirror"
   derivation:
     tool: "curl the tool from nika-estate at the rev named in ESTATE_PIN"

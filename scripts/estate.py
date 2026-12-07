@@ -4,7 +4,7 @@
     Every artifact is AUTHORED bytes or a proven derivation
     (hashed inputs, tool, pin) -> output + proof.
 
-This file has ONE home: github.com/nika-open/nika-estate. Every repo that
+This file has ONE home: github.com/supernovae-st/nika-estate. Every repo that
 carries an estate runs a byte-identical copy of it, mirrored and gated exactly
 like the spec pack. If you are reading this inside another repository and feel
 the urge to edit it, that is the lost gesture: change it upstream, mirror it

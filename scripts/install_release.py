@@ -27,7 +27,7 @@ import time
 
 REPO = "nika-open/nika"
 # Build provenance names the repository a release was built in. Releases up to
-# v0.124.4 were built as supernovae-st/nika and keep that signer; later ones
+# v0.124.4 were built as nika-open/nika and keep that signer; later ones
 # are signed as REPO. Downloads and metadata always come from REPO.
 LEGACY_SIGNER = "supernovae-st/nika"
 LAST_LEGACY_RELEASE = (0, 124, 4)

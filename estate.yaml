@@ -70,7 +70,7 @@ files:
     - "https://www.gnu.org/licenses/agpl-3.0.txt (GNU AGPL-3.0, verbatim)"
 - path: "README.md"
   class: authored
-  sha256: b65f5059d08eeb040e7df974923c19a92a088806cdb2e5e46eb3b2535e862140
+  sha256: 0686a09475a317970a26a6733d88399a114b78d517f85b0cd36842d6a5436bf3
   evidence: "prose entry surface · no generation marker"
 - path: "SECURITY.md"
   class: authored
@@ -241,7 +241,7 @@ files:
   evidence: "hand-written gate · SPDX header + the copy-paste-invariant design prose"
 - path: "scripts/sdk_contract_gate.py"
   class: authored
-  sha256: 479b0c8bdb5a9526605a3633cec3ba8b960aab72ae6d8813985717e2f202cd5d
+  sha256: 598f832cb171ba6fd5381d557ff4614fe1a9d05e81c5cabc97334a77421c5f4b
   evidence: "authored source ratchet for retired SDK contracts, explicit shared-callout bindings and installation pins against the canonical SDK source version"
 - path: "scripts/teach-parity.py"
   class: authored
@@ -253,7 +253,7 @@ files:
   evidence: "authored isolated-tool regression that executes the actual push-hook command and preserves parser success, failure and explicitly reported absence; run by gate.yml"
 - path: "scripts/tests/test_sdk_contract_gate.py"
   class: authored
-  sha256: 248d516913be0aeaf8dbd25b4e54d2f6512ed5d5777fafa02e1e584d8362861b
+  sha256: 932c4a9a9730a3d00b139ebd57dbdecfbb8a2b1bd480b424bdd61b6dd461b2c6
   evidence: "authored offline positive and planted-negative regressions for the SDK source ratchet, run by gate.yml"
 - path: "snippets/_canon.mdx"
   class: generated
@@ -266,7 +266,7 @@ files:
     - "nika-open/nika-spec canon.yaml (the Nika language single source of truth)"
 - path: "snippets/_ecosystem.mdx"
   class: authored
-  sha256: d5cd6e2fc0fda4071fb990f6153bd81cac931a8bc9a1037d3b21b5491d72e1dd
+  sha256: 934814ebe7f0b62babfe2154da5d3e10448a67e79096d59b0dd39da25c0fd64a
   evidence: "its own header: 'Edit HERE, never per-page' — the one hand-edited snippet (a single-source link mesh, not a projection)"
 - path: "snippets/_showcase.mdx"
   class: generated
@@ -296,7 +296,7 @@ patterns:
 - glob: "**.mdx"
   class: authored
   match_count: 299
-  aggregate_sha256: c1f4e4d902f61e5bacd1bf1076a2930efe29f1b3153908a0b6e1efdc1f2801f4
+  aggregate_sha256: b87b19346774b91e567e710c94dd72cc1aac3671bb172259a863ea7e913da4f8
   evidence: "hand-written MDX page (frontmatter + prose · no generation marker · volatile counts import the generated snippets per AGENTS.md rule 1)"
 - glob: "videos/**"
   class: authored
@@ -325,7 +325,7 @@ patterns:
 - glob: "**"
   class: authored
   match_count: 47
-  aggregate_sha256: b011489205a4bccd7993ba442a50794db66e39186c87998842296f0b3a89a499
+  aggregate_sha256: 4aed88e81c5d0f9521bef67f470a478f38e7fac5fab9a6a05cb73876b52e3298
   evidence: "no generation marker or known role found"
   note: "unverified-default"
 unverified:

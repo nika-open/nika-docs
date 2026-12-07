@@ -29,7 +29,7 @@ class Rule:
 
 RULES = (
     Rule("split local class", re.compile(r"\bLocalNika\b")),
-    Rule("retired package name", re.compile(r"@supernovae-st/nika-client\b")),
+    Rule("retired package name", re.compile(r"@nika-open/nika-client\b")),
     Rule("split local import", re.compile(r"@(?:supernovae-st|nika-open)/nika(?:-client)?/local")),
     Rule("buffered terminal shortcut", re.compile(r"\brunToEnd\b")),
     Rule("invented plan method", re.compile(r"\bdryRunPlan\b")),

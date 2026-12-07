@@ -19,7 +19,7 @@ nika wire <client>   # adds Nika's read-only MCP oracle to one agent client's ow
 ```
 
 Driving Nika from an app instead of an editor? Install
-`@nika-open/nika@0.124.5`, write `hello.nika`, call `run()`, then
+`@nika-open/nika@0.126.1`, write `hello.nika`, call `run()`, then
 `run.result()` — [TypeScript quickstart](/sdk/start/quickstart). The
 agent loop below is for the editor/CLI door.
 
@@ -189,9 +189,7 @@ the contract**, the **human approves**, the **runtime enforces**.
 `nika lsp`, the language server built into the binary, gives any editor
 check-as-you-type diagnostics and quick fixes. The
 [VS Code extension](https://marketplace.visualstudio.com/items?itemName=supernovae.nika)
-adds a DAG view and trace replay on top. The editor extension, frozen at 0.120 and not qualified with 0.125: use `nika lsp` and the JSON Schema; if you keep it,
-set its `nika.server.path` to your installed `nika` and trust `nika check` if
-the two disagree. See [Editors](/getting-started/editors).
+added a DAG view and trace replay on top until it was retired at 0.120; use `nika lsp` and the JSON Schema. If you still run it, set its `nika.server.path` to your installed `nika` and trust `nika check` if the two disagree. See [Editors](/getting-started/editors).
 
 ## Read next
 

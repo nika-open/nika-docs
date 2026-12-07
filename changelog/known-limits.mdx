@@ -1,5 +1,5 @@
 ---
-title: "Known limits in 0.125"
+title: "Known limits in 0.126"
 description: "What the 0.125 release does not do, in plain words, with a way to work with each limit."
 sidebarTitle: "Known limits"
 icon: "triangle-exclamation"
@@ -365,10 +365,12 @@ English can show a French line, and the reverse. Some command messages, such
 as parts of the scheduling messages from `nika arm`, are in French only. The
 commands and their effects are the same in both languages.
 
-## The VS Code extension stays at 0.120
+## The VS Code extension is retired
 
-The editor extension, frozen at 0.120 and not qualified with 0.125: use `nika lsp` and the JSON Schema
-([Editor setup](/getting-started/editors)). The extension
+The extension is retired: it stopped at 0.120 and was never qualified with a
+later engine, and the repository is archived. `nika lsp` and the JSON Schema
+are the supported editor path ([Editor setup](/getting-started/editors)). The
+installed extension
 (`supernovae.nika` on the VS Code Marketplace and Open VSX) remains on its
 0.120 release. If you keep it, point its `nika.server.path` setting at your
 installed binary, and if the editor and the command line disagree, trust

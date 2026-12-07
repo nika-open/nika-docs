@@ -20,7 +20,7 @@ TAG = "v0.116.2"
 COMMIT = "c4cdbeafb" + "1" * 31
 REPO = "nika-open/nika"
 # Releases up to v0.124.4, TAG among them, were built and signed as nika-open/nika.
-LEGACY_SIGNER = "nika-open/nika"
+LEGACY_SIGNER = "supernovae-st/nika"
 WORKFLOW = f"{LEGACY_SIGNER}/.github/workflows/release.yml"
 # Since the move, GitHub returns their attestations only by organization; a lookup
 # by either repository name answers 404. Later releases are found by repository.

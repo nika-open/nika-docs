@@ -29,7 +29,7 @@ REPO = "nika-open/nika"
 # Build provenance names the repository a release was built in. Releases up to
 # v0.124.4 were built as nika-open/nika and keep that signer; later ones
 # are signed as REPO. Downloads and metadata always come from REPO.
-LEGACY_SIGNER = "nika-open/nika"
+LEGACY_SIGNER = "supernovae-st/nika"
 LAST_LEGACY_RELEASE = (0, 124, 4)
 WORKFLOW_PATH = ".github/workflows/release.yml"
 TAG_PATTERN = r"v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"

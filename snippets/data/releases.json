@@ -118,7 +118,7 @@
       "url": "https://github.com/nika-open/nika/releases/tag/v0.124.1",
       "assetCount": 8,
       "highlights": [
-        "The SDK guard reads what the published @supernovae-st/nika 0.124.0 closes.",
+        "The SDK guard reads what the published @nika-open/nika 0.124.0 closes.",
         "nika check no longer says a mock rehearsal dials nothing.",
         "A workflow saved with a byte-order mark is framed on the right line (#1608)."
       ],

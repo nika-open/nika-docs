@@ -62,7 +62,7 @@ list-notes.nika: refused NIKA-SEC-004 (status 2)
 >
   <source src="/videos/sdk-admitted-executed-sealed.mp4" type="video/mp4" />
 </video>
-<p className="mt-2 text-sm text-center opacity-80">**A refusal is not a run.** The poster is the first screen of the recording: `list-files.nika` runs `ls -1` under `permits: {}`, like `list-notes.nika`. `check()` returns the refusal (`exit 2`, `NIKA-SEC-004`) with its fix, and `run()` rejects with `NikaOperationError`, so no run, events or trace exist. Press play for the rest: the one-line fix, then an unsealed run, a sealed one and a tampered trace, which [Receipts](/sdk/runtime/receipts) explains. *Recorded in a terminal from `@supernovae-st/nika` 0.123.0 and its bundled engine `nika 0.123.0 (0bfde3765)`; every model call is `mock/echo`, the engine's offline rehearsal model, with no provider key and no network.*</p>
+<p className="mt-2 text-sm text-center opacity-80">**A refusal is not a run.** The poster is the first screen of the recording: `list-files.nika` runs `ls -1` under `permits: {}`, like `list-notes.nika`. `check()` returns the refusal (`exit 2`, `NIKA-SEC-004`) with its fix, and `run()` rejects with `NikaOperationError`, so no run, events or trace exist. Press play for the rest: the one-line fix, then an unsealed run, a sealed one and a tampered trace, which [Receipts](/sdk/runtime/receipts) explains. *Recorded in a terminal from `@nika-open/nika` 0.123.0 and its bundled engine `nika 0.123.0 (0bfde3765)`; every model call is `mock/echo`, the engine's offline rehearsal model, with no provider key and no network.*</p>
 
 <Accordion title="Transcript: every screen of the recording, in order">
   ```text

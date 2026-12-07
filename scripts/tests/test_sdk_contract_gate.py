@@ -84,9 +84,9 @@ class SdkContractGateTest(unittest.TestCase):
 
     def test_retired_package_name_is_rejected_in_commands_and_imports(self) -> None:
         for text in (
-            "npm install @supernovae-st/nika-client@9.8.7",
-            "import { Nika } from '@supernovae-st/nika-client'",
-            'package: "@supernovae-st/nika-client",',
+            "npm install @nika-open/nika-client@9.8.7",
+            "import { Nika } from '@nika-open/nika-client'",
+            'package: "@nika-open/nika-client",',
         ):
             with self.subTest(text=text):
                 self.assertTrue(any("retired package name" in item
@@ -95,7 +95,7 @@ class SdkContractGateTest(unittest.TestCase):
             "import { Nika } from '@nika-open/nika'"
         ))
         self.assertEqual([], self.check_document(
-            "https://github.com/supernovae-st/nika-client"
+            "https://github.com/nika-open/nika-client"
         ))
 
     def test_clean_one_sdk_document_passes(self) -> None:
@@ -128,7 +128,7 @@ class SdkContractGateTest(unittest.TestCase):
 
     def test_historical_package_name_is_not_rewritten(self) -> None:
         self.assertEqual([], self.check_document(
-            "LEGACY: npm install @supernovae-st/nika-client@0.115.0",
+            "LEGACY: npm install @nika-open/nika-client@0.115.0",
             "sdk/history/migration.mdx",
         ))
 
@@ -137,7 +137,7 @@ class SdkContractGateTest(unittest.TestCase):
             root = pathlib.Path(directory)
             (root / "sdk").mkdir()
             (root / "sdk" / "legacy.mdx").write_text(
-                "import { LocalNika } from '@supernovae-st/nika-client/local'\n",
+                "import { LocalNika } from '@nika-open/nika-client/local'\n",
                 encoding="utf-8",
             )
             failures = GATE.findings(root)

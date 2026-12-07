@@ -95,7 +95,7 @@ reads `{ kind: 'paused', pauseUntil, reason }` once paused.
 
 ## List, remove and run by hand
 
-A 0.125 server also lists its schedules (`GET /v1/schedules`), removes one
+A server of 0.125 or later also lists its schedules (`GET /v1/schedules`), removes one
 under `If-Match` (`DELETE /v1/schedules/{id}`) and runs one now, once, without
 moving its cadence (`POST /v1/schedules/{id}/trigger`). A schedule may state
 an `owner` and `labels` that every job it starts carries. This SDK release

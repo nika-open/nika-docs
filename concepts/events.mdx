@@ -86,8 +86,11 @@ A few that explain themselves in practice:
 - `task_failed` carries the typed error (`code`, message, whether it is
   transient), the shape `on_error:` routes on. A turn an agent application
   reports as failed on a [harness seat](/guides/harness-access) lands here,
-  as `NIKA-1804` (transient) or `NIKA-1805`, never as a `task_completed`
-  whose output is the error text.
+  never as a `task_completed` whose output is the error text. Since 0.126.0
+  a seat failure's code is `NIKA-INFER-001`, which `retry.on_codes` and
+  `on_error.on_codes` can name; where the workflow declares its access, the
+  record also holds the failure's class (`turn_failed` for such a turn) and
+  its diagnostic number under `error.details.access`.
 - `task_cache_hit` marks a task a `--resume` run skipped because a journaled
   success matched it.
 - `permit_checked` records a boundary decision the engine made at run time.

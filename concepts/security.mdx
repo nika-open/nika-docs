@@ -121,7 +121,12 @@ verbatim from the engine (`nika-http`):
   <Step title="Per-hop redirect re-check">
     Client-level redirects are disabled; the engine follows redirects
     itself and re-runs layers 1+2 on **every hop**. A public host
-    cannot 302 the client into your VPC.
+    cannot 302 the client into your VPC. Since 0.126.1, a redirect to
+    another origin keeps the run's secrets to the origin the request named:
+    `nika:fetch` and `nika:notify` drop every header that carries a secret,
+    whatever its name, and refuse with `NIKA-SEC-004` a redirect that would
+    resend a secret in its body or carry one in its URL. A redirect on the
+    same origin is unchanged.
   </Step>
 </Steps>
 

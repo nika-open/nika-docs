@@ -185,9 +185,9 @@ Over ACP (`run.access.protocol: acp`), what a seat cannot carry on an
 `max_tokens`, an enabled `thinking` budget and a `vision:` URL. On an
 `agent:` task, a `tools:` whitelist is a blocker on every seat, and since
 0.126.0 so are `temperature` on every seat and `max_turns` on every seat but
-`claude-code`, which receives the limit (`NIKA-465`; 0.125 dropped both
-without a word). `nika run --dry-run` refuses the same seat blockers
-(exit 2). Beyond that:
+`claude-code` (`NIKA-465`), where 0.125 dropped both without a word; the
+`claude-code` seat receives the `max_turns` limit. `nika run --dry-run`
+refuses the same seat blockers (exit 2). Beyond that:
 
 - **The direct route drops the sampling settings without a word.** Without
   `protocol: acp`, an `infer:` task on a seat runs as the application's

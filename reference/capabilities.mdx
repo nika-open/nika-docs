@@ -17,7 +17,7 @@ The answer is a `ModelCapabilities` value, computed at runtime from
 matches wins. Zero regex, zero allocation, zero runtime dependencies.
 
 <Info>
-  **Canonical source:** [`crates/nika-catalog/data/model-capabilities.toml` at v0.123.0](https://github.com/nika-open/nika/blob/v0.123.0/crates/nika-catalog/data/model-capabilities.toml).
+  **Canonical source:** [`crates/nika-catalog/data/model-capabilities.toml` at v0.126.1](https://github.com/nika-open/nika/blob/v0.126.1/crates/nika-catalog/data/model-capabilities.toml).
   Schema: `nika/model-capabilities@1.0`. The build checks every rule against
   `llm-providers.toml` (an unknown provider fails the build, so a typo cannot
   ship) and requires every `any` rule to come last within its provider scope.
@@ -117,7 +117,7 @@ What a rule can set:
 | `supports_system_messages` | bool | `false` sends the system text as a developer message |
 | `reasoning` | bool | `true` for a reasoning model, whose thinking counts against its output cap |
 | `reasoning_efforts` | string[] | the efforts the model accepts, for example `["low", "high", "max"]` |
-| `reasoning_facts` | table | how thinking behaves: `by_default`, `in_output_cap`, `off` (`never` · `not-reached` · `by-default` · `budget-zero`) |
+| `reasoning_facts` | table | how thinking behaves: `by_default`, `in_output_cap`, `off` (`never` · `not-reached` · `by-default` · `budget-zero`), and `refuses`, what the provider's own API answers with HTTP 400 on every request (`forced-tool-choice` · `thinking-disabled` · `thinking-between-tools`, recorded for Anthropic's API) |
 | `tokenizer` | string | the tokenizer family used for estimates (`o200k`, `claude-v3`, `gemini` …) |
 | `input_modalities` | string[] | `["text", "image", "audio", "pdf"]` |
 | `output_modalities` | string[] | `["text"]` · `["speech"]` · `["image-gen"]` |
@@ -162,14 +162,20 @@ What a rule can set:
 [[rules]]
 name  = "claude-5-always-thinking-on-anthropic"
 scope = { providers = ["anthropic"] }
-match = { kind = "exact_any", models = ["claude-fable-5-1", "claude-fable-5", "claude-opus-5-5"] }
-caps  = { supports_temperature = false, reasoning = true, tokenizer = "claude-v3", input_modalities = ["image", "pdf", "text"], output_modalities = ["text"], supported_parameters = ["prompt-caching", "reasoning-effort", "streaming-thinking"], json_mode = "schema", reasoning_efforts = ["low", "high", "max"], reasoning_facts = { by_default = true, in_output_cap = true, off = "never" } }
+match = { kind = "exact_any", models = ["claude-fable-5-2", "claude-mythos-5-2", "claude-fable-5-1", "claude-mythos-5-1", "claude-opus-5-5"] }
+caps  = { supports_temperature = false, reasoning = true, tokenizer = "claude-v3", input_modalities = ["image", "pdf", "text"], output_modalities = ["text"], supported_parameters = ["prompt-caching", "reasoning-effort", "streaming-thinking"], json_mode = "schema", reasoning_efforts = ["low", "high", "max"], reasoning_facts = { by_default = true, in_output_cap = true, off = "never", refuses = ["forced-tool-choice", "thinking-disabled", "thinking-between-tools"] } }
 
 [[rules]]
-name  = "claude-5-adaptive-thinking-on-anthropic"
+name  = "claude-fable-5-on-anthropic"
 scope = { providers = ["anthropic"] }
-match = { kind = "exact_any", models = ["claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5", "claude-sonnet-5"] }
-caps  = { supports_temperature = false, reasoning = true, tokenizer = "claude-v3", input_modalities = ["image", "pdf", "text"], output_modalities = ["text"], supported_parameters = ["prompt-caching", "reasoning-effort", "streaming-thinking"], json_mode = "schema", reasoning_efforts = ["low", "high", "max"], reasoning_facts = { by_default = true, in_output_cap = true, off = "not-reached" } }
+match = { kind = "exact", model = "claude-fable-5" }
+caps  = { supports_temperature = false, reasoning = true, tokenizer = "claude-v3", input_modalities = ["image", "pdf", "text"], output_modalities = ["text"], supported_parameters = ["prompt-caching", "reasoning-effort", "streaming-thinking"], json_mode = "schema", reasoning_efforts = ["low", "high", "max"], reasoning_facts = { by_default = true, in_output_cap = true, off = "never", refuses = ["thinking-disabled", "thinking-between-tools"] } }
+
+[[rules]]
+name  = "claude-sonnet-5-5-on-anthropic"
+scope = { providers = ["anthropic"] }
+match = { kind = "exact", model = "claude-sonnet-5-5" }
+caps  = { supports_temperature = false, reasoning = true, tokenizer = "claude-v3", input_modalities = ["image", "pdf", "text"], output_modalities = ["text"], supported_parameters = ["prompt-caching", "reasoning-effort", "streaming-thinking"], json_mode = "schema", reasoning_efforts = ["low", "high", "max"], reasoning_facts = { by_default = true, in_output_cap = true, off = "not-reached", refuses = ["forced-tool-choice", "thinking-disabled"] } }
 
 [[rules]]
 name  = "claude-on-anthropic"
@@ -180,15 +186,17 @@ caps  = { reasoning = true, tokenizer = "claude-v3", input_modalities = ["image"
 
 ```text Resolved (anthropic, claude-sonnet-5-5)
 rule 1   claude-5-always-thinking-on-anthropic     no match
-rule 2   claude-5-adaptive-thinking-on-anthropic   match: the scan stops
+rule 2   claude-fable-5-on-anthropic               no match
+rule 3   claude-sonnet-5-5-on-anthropic            match: the scan stops
          (claude-on-anthropic would also match, but it is never reached)
 
-supports_temperature     false                    rule 2
-reasoning                true                     rule 2
-reasoning_efforts        low · high · max         rule 2
-input_modalities         image · pdf · text       rule 2
-json_mode                schema                   rule 2
+supports_temperature     false                    rule 3
+reasoning                true                     rule 3
+reasoning_efforts        low · high · max         rule 3
+input_modalities         image · pdf · text       rule 3
+json_mode                schema                   rule 3
 supported_parameters     prompt-caching · reasoning-effort · streaming-thinking
+reasoning_facts.refuses  forced-tool-choice · thinking-disabled
 token_limit_param        max-tokens               defaults
 supports_stop_sequences  true                     defaults
 supports_system_messages true                     defaults

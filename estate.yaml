@@ -70,7 +70,7 @@ files:
     - "https://www.gnu.org/licenses/agpl-3.0.txt (GNU AGPL-3.0, verbatim)"
 - path: "README.md"
   class: authored
-  sha256: 0686a09475a317970a26a6733d88399a114b78d517f85b0cd36842d6a5436bf3
+  sha256: b210b6ca9fce48313f61b9ed96b30019fbb9bda12f071b3a4cd811d5ba528e2a
   evidence: "prose entry surface · no generation marker"
 - path: "SECURITY.md"
   class: authored
@@ -279,7 +279,7 @@ files:
     - "nika-open/nika-spec examples/showcase/ (tier counts derive · never hand-typed)"
 - path: "snippets/_status-snapshot.mdx"
   class: authored
-  sha256: 0e45579739596b841257d4590f0630a35a5daa697b83ee3b059e79e801277df8
+  sha256: ffa4bc2e81287757249f1a93ec884dc527e7598b66030cb76800fe096058201a
   evidence: "its own MIXED PROVENANCE header: version, engineSha, providers, firstCommand and lastUpdated derive from one selected published release; remaining historical engine-main fields are hand-maintained"
   note: "lastUpdated is the selected release's publication date, not the projection date. count-drift-gate checks the provider count and first command against the installed binary. Historical engine-main counts are not re-proved by that gate or by engine hygiene vector 23, which cannot see this repo."
 - path: "snippets/data/releases.json"
@@ -296,7 +296,7 @@ patterns:
 - glob: "**.mdx"
   class: authored
   match_count: 299
-  aggregate_sha256: b87b19346774b91e567e710c94dd72cc1aac3671bb172259a863ea7e913da4f8
+  aggregate_sha256: 07040e499ee17712341c7cce66a63eae78389454c252ea28f0ee3bae18acd3c0
   evidence: "hand-written MDX page (frontmatter + prose · no generation marker · volatile counts import the generated snippets per AGENTS.md rule 1)"
 - glob: "videos/**"
   class: authored

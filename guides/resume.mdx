@@ -125,6 +125,13 @@ $ nika run brief.nika --var topic="sovereign memory" --resume .nika/traces/brief
   resumed · 0 skipped (cache hit) · 1 ran live
 ```
 
+Since 0.126.0, a resume must give again every input the recorded run's
+caller gave (`--var`, `--var name=@env:VAR`, `--inputs-json`). One left out is
+refused before any task runs and before any trace is written: exit `3`
+(`resume_input_missing`), and the message names the input. Values are not
+compared: an input given again with another value proceeds, and the tasks
+that read it run again.
+
 An `infer:` / `agent:` task that matches replays its recorded output —
 that is the point: crash-resume without re-spending tokens. There are no
 determinism rules, no replay constraints, no workflow versioning:
@@ -329,7 +336,7 @@ Run the printed `resume:` line within 15 minutes and `ship` runs.
 | `0` | Run completed |
 | `1` | Run executed and a task failed unrecovered |
 | `2` | Validation findings — the file never ran (also: a trace whose chain is broken) |
-| `3` | Environment error (also: unknown `--var` / `--from` key, a trace written by another project) |
+| `3` | Environment error (also: unknown `--var` / `--from` key, a resume that leaves out an input the recorded run was given, a trace written by another project) |
 | `4` | **Paused** on a human gate — resume with `--resume <trace> --answer <task>=<value>` within 15 minutes of the pause |
 | `130` | Cancelled by the operator (Ctrl-C · SIGTERM) — the trace is sealed and resumable |
 

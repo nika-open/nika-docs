@@ -49,8 +49,8 @@ export const RemoteContract = ({ sdk }) => (
     {" "}<code>run.artifacts()</code>), workflow listing, schedule read and
     write, stateless authoring (<code>POST /v1/compile</code>, behind
     {" "}<code>compile()</code>) and what a workflow's declared ACP route offers
-    (behind <code>accessOffer()</code>). <code>nika serve</code> 0.125 also
-    answers routes this SDK release does not wrap: the job list, a job's retry
+    (behind <code>accessOffer()</code>). Since 0.125, <code>nika serve</code>
+    also answers routes this SDK release does not wrap: the job list, a job's retry
     and attempts, the occupancy, and schedule list, removal and trigger; call
     them over HTTP (<a href="/sdk/operations/server-surfaces">Server surfaces</a>).
     The server has no <code>POST /v1/run</code> or schedule backfill route. It

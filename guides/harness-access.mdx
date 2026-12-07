@@ -169,9 +169,30 @@ On every seat:
   opens by itself: Codex keeps its sandboxed commands offline unless they ask,
   while a command Claude Code or Gemini CLI runs has the network the machine
   has.
-- The harness's own configuration still applies: its permission rules, its
-  hooks and the MCP servers it configures act without Nika's judgment unless
-  they ask.
+- On every seat but `claude-code`, the harness's own configuration still
+  applies: its permission rules, its hooks and the MCP servers it configures
+  act without Nika's judgment unless they ask.
+
+Since 0.126.0, a `claude-code` session starts without your Claude
+configuration: Nika turns off the user, project and local settings files,
+MCP servers, auto memory and claude.ai connectors. So the session loads none
+of the permission rules of those files (`allow`, `ask` and `deny` alike),
+their sandbox settings or hooks, nor `CLAUDE.md` files, skills, plugins or
+MCP servers; the agent keeps its built-in tools, judged by `permits:` through
+its asks. A restriction that must hold
+on this seat belongs in a managed policy, which still applies, as do the
+plugins built into Claude Code and the global `~/.claude.json`. A task that
+needs an MCP tool calls it from the workflow (`invoke:` with
+`tool: "mcp:<server>/<tool>"`). A sign-in, proxy or certificate bundle set
+only in a settings file is not loaded either: sign in to Claude Code itself,
+and set `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` or `NODE_EXTRA_CA_CERTS` in
+the environment Nika runs in.
+
+A `codex` session does not open when it would see a project's `.codex`
+entry, in its directory or a parent up to the repository root: the task
+fails `NIKA-INFER-001` and the message names each entry found. Move the
+entry out of the project, or run the task from a directory that has none.
+Your own Codex home still applies to every session.
 
 If a task must not write anything, or must not read outside the project, do
 not rely on `permits:` alone on a harness seat. Run it on an API or local

@@ -1,20 +1,20 @@
 ---
 title: "Known limits in 0.126"
-description: "What the 0.125 release does not do, in plain words, with a way to work with each limit."
+description: "What the 0.126 release does not do, in plain words, with a way to work with each limit."
 sidebarTitle: "Known limits"
 icon: "triangle-exclamation"
 ---
 
 import { SDK } from "/snippets/_sdk-contract.mdx"
 
-These are the known limits of Nika 0.125. Each one says what happens and what
+These are the known limits of Nika 0.126. Each one says what happens and what
 you can do about it today. They describe this release, not a promise about the
 next one: the [roadmap](/changelog/roadmap) covers direction, and
 [releases](/changelog/releases) lists what each version changed.
 
 ## No video yet
 
-0.125 builds images (`nika:image_generate`, `nika:image_fx`, and contact
+0.126 builds images (`nika:image_generate`, `nika:image_fx`, and contact
 sheets with `nika:image_compose`) and narration (`nika:tts_generate`), but it
 does not assemble video. Native video assembly is planned for a later
 release. Until then, a video tool you install yourself can run from an
@@ -22,8 +22,8 @@ release. Until then, a video tool you install yourself can run from an
 
 ## `nika serve` jobs
 
-0.125 lets an application attribute, list, retain, share and start again the
-jobs of one resident ([Resident server](/sdk/operations/resident-server#jobs-an-application-finds-again)).
+Since 0.125, an application can attribute, list, retain, share and start
+again the jobs of one resident ([Resident server](/sdk/operations/resident-server#jobs-an-application-finds-again)).
 What it does not do:
 
 - **One store file holds every job.** The resident rewrites that file on
@@ -57,7 +57,7 @@ What it does not do:
   domain: whoever holds it reads, lists, cancels and retries every job,
   whatever its `owner`. Keep the token in your backend and apply your own
   authorization there.
-- **The TypeScript SDK does not expose the new routes.**
+- **The TypeScript SDK does not expose the routes 0.125 added.**
   {SDK.package}@{SDK.sourceVersion} sends no `owner`, `labels` or `retry`, and
   has no call for the job list, a retry, the attempts, the occupancy or the
   schedule list, removal and trigger: call them over HTTP. The published 0.124
@@ -182,9 +182,12 @@ it: `nika check --infer-permits` prints the block
 
 Over ACP (`run.access.protocol: acp`), what a seat cannot carry on an
 `infer:` task is a `nika check` blocker, not a surprise at run: `temperature`,
-`max_tokens`, an enabled `thinking` budget and a `vision:` URL. A `tools:`
-whitelist on an `agent:` task is a blocker on every seat, and
-`nika run --dry-run` refuses the same seat blockers (exit 2). Beyond that:
+`max_tokens`, an enabled `thinking` budget and a `vision:` URL. On an
+`agent:` task, a `tools:` whitelist is a blocker on every seat, and since
+0.126.0 so are `temperature` on every seat and `max_turns` on every seat but
+`claude-code` (`NIKA-465`), where 0.125 dropped both without a word; the
+`claude-code` seat receives the `max_turns` limit. `nika run --dry-run`
+refuses the same seat blockers (exit 2). Beyond that:
 
 - **The direct route drops the sampling settings without a word.** Without
   `protocol: acp`, an `infer:` task on a seat runs as the application's
@@ -210,10 +213,12 @@ whitelist on an `agent:` task is a blocker on every seat, and
   it passes `nika check` and fails `NIKA-AGENT-007` at run.
 - A `vision:` file sent to a seat must start with a PNG, JPEG, GIF or WebP
   signature.
-- On the Codex seat, token counts are journaled as 0, a task under
-  `max_tokens_total` is costed at API rates (`nika check` no longer suggests
-  that cap on a seat), and the messages of a turn are joined with no
-  separator.
+- On the Codex seat, a task under `max_tokens_total` is costed at API rates
+  (`nika check` no longer suggests that cap on a seat). A seat's token
+  counts are the application's own report, which Nika does not verify: a
+  turn that reports none, as Codex does for a turn that failed, leaves the
+  task's tokens unknown (`usage_source: unreported`) and its
+  `max_tokens_total` unjudged (`token_ceiling: unjudged`).
 - `nika check` can plan a `deepseek/…` `infer:` task onto the Codex seat: pin
   the access you mean with `--access` or `run.access`.
 - A run paused on a seat's question is answered from the command line
@@ -241,33 +246,6 @@ and that answer is not tracked as secret. The SECRETS rung says so
 (`model echo untracked`). Send a model only the secrets its task needs: a
 secret reaches a model only through an `egress:` rule you declare on it
 (`egress: [{ to: "infer" }]`).
-
-## The SECRETS row offers one rule as the whole `egress:` list
-
-When `nika check` accepts a secret sent to a host through a tool, its SECRETS
-row can print an exact form for `egress:`. It does so in two cases:
-
-- No rule for the tool pins a host:
-  `egress.to <tool> pins no host (any host the tool reaches) · exact form: egress: [{ to: "<tool>", host: "<host>" }]`
-- A rule pins another host, and a rule beside it pins none:
-  `egress.to <tool> pins <a>, not <b>, and a rule with no host clears any host the tool reaches · exact form: egress: [{ to: "<tool>", host: "<b>" }]`
-
-The form is a single rule, offered as the whole `egress:` list. Replacing your
-list with it is safe only when that one rule covers every send of the secret.
-In the second case it drops the rule for `<a>`. When the secret is sent from
-more than one task, or through more than one tool, a send that the new list no
-longer covers is refused with `NIKA-SEC-006` at the next check. The check fails
-closed: it lets nothing through.
-
-What you can do:
-
-- Keep your other `egress:` rules. Adding the printed rule beside them never
-  breaks the file, but it narrows nothing by itself: a rule with no host still
-  lets the secret reach any host the tool reaches.
-- To pin the secret, replace the rule with no host by one `host:` rule for each
-  destination the secret goes to through that tool, in every task that sends
-  it. Keep the rules that already pin a host, then run `nika check` again. A
-  send left without a rule is refused with `NIKA-SEC-006`, which names it.
 
 ## What the security checks do not follow
 
@@ -469,13 +447,12 @@ pausing and resuming.
 ## The built-in model server loads Qwen3 files only
 
 `nika model serve` loads Qwen3-family GGUF files; a file of another family
-is refused when it loads. The local pick `nika welcome` proposes on a 16 to
-23 GB machine (Nika Gear One, standard tier) is a Gemma 3 file, so the
-built-in server cannot serve it: pull the lite pick
-(`unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M`) for the built-in server, or
-serve the Gemma file with llama.cpp's `llama-server`, LM Studio or Ollama
-([Local models](/guides/local-models)). None of the Gear One picks is marked
-verified in 0.125.
+is refused when it loads: serve it with llama.cpp's `llama-server`, LM
+Studio or Ollama ([Local models](/guides/local-models)). Since 0.126.0 every
+pick `nika welcome` and `nika doctor` propose (Nika Gear One) is a Qwen3
+file. The standard, default and workstation picks are thinking models: the
+built-in server sends them plain ChatML and strips no think block from what
+they answer. None of the Gear One picks is marked verified in 0.126.
 
 ## The TypeScript SDK
 

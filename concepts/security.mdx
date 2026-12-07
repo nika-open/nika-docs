@@ -121,7 +121,12 @@ verbatim from the engine (`nika-http`):
   <Step title="Per-hop redirect re-check">
     Client-level redirects are disabled; the engine follows redirects
     itself and re-runs layers 1+2 on **every hop**. A public host
-    cannot 302 the client into your VPC.
+    cannot 302 the client into your VPC. Since 0.126.1, a redirect to
+    another origin keeps the run's secrets to the origin the request named:
+    `nika:fetch` and `nika:notify` drop every header that carries a secret,
+    whatever its name, and refuse with `NIKA-SEC-004` a redirect that would
+    resend a secret in its body or carry one in its URL. A redirect on the
+    same origin is unchanged.
   </Step>
 </Steps>
 
@@ -343,7 +348,7 @@ reaches any sink without a matching `egress:` entry is refused
 **security@supernovae.studio** (please not via public issues).
 Acknowledgement ≤72h, triage ≤7 days, disclosure ≤90 days. Security fixes
 land on `main`, the only maintenance branch, and ship in the next release:
-0.124.x is maintained, and the 0.123.x line, the previous one, receives no
+0.126.x is maintained, and the 0.125.x line, the previous one, receives no
 further patches. Report against the latest release or `main`. Full policy,
 disclosure process and the out-of-scope list:
 [SECURITY.md](https://github.com/nika-open/nika/blob/main/SECURITY.md).

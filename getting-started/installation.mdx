@@ -12,7 +12,9 @@ import { SDK } from "/snippets/_sdk-contract.mdx";
   **Latest engine release: v{STATUS.version}.** 0.126 is the current release
   line. Work stays focused on maintenance, security and the media
   capabilities workflows need; native video is planned for a later release. The
-  0.125.x line is the previous one. Homebrew, the install script, the release
+  0.125.x line is the previous one. 0.126.0 and 0.126.1 fix
+  [published security advisories](https://github.com/nika-open/nika/security/advisories)
+  that affect earlier releases. Homebrew, the install script, the release
   archives and the container image all give you this version. The npm package
   <code>{SDK.package}@{SDK.sourceVersion}</code> bundles its own engine build,
   so an npm install never depends on the CLI you installed another way.
@@ -84,7 +86,7 @@ import { SDK } from "/snippets/_sdk-contract.mdx";
     ```
 
     The images of releases up to 0.124.4 are published as
-    `ghcr.io/nika-open/nika:<release>`, under the repository's name before
+    `ghcr.io/supernovae-st/nika:<release>`, under the repository's name before
     it moved to `nika-open`.
 
     The image carries the base shell and coreutils, nothing more; build your
@@ -332,17 +334,17 @@ names the waiver. An unknown value refuses to start (`NIKA-1711`), and since
   Replace `macos-arm64` with `macos-x64`, `linux-x64` or `linux-arm64` for
   your platform. `--ignore-missing` checks only the archives you downloaded.
 
-  Releases up to 0.124.4 were built as `nika-open/nika`, the repository's
+  Releases up to 0.124.4 were built as `supernovae-st/nika`, the repository's
   name before it moved to `nika-open`. Their provenance keeps that name, and
   GitHub serves their attestations through the `supernovae-st` organization
   only, so steps 2 and 3 verify them with:
 
   ```bash
   gh attestation verify nika-macos-arm64-<release>.tar.gz \
-    --owner supernovae-st --signer-repo nika-open/nika
+    --owner supernovae-st --signer-repo supernovae-st/nika
   slsa-verifier verify-artifact nika-macos-arm64-<release>.tar.gz \
     --provenance-path multiple.intoto.jsonl \
-    --source-uri github.com/nika-open/nika --source-tag v<release>
+    --source-uri github.com/supernovae-st/nika --source-tag v<release>
   ```
 </Check>
 

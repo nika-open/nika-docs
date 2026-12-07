@@ -118,7 +118,7 @@ itself (`200`), and a job that already ended answers `accepted: false`,
 `status: 'already_settled'`.
 
 This SDK release neither lists jobs nor sends `owner` or `labels`, so keep
-your own index of the jobs your code submits. A 0.125 server lists jobs over
+your own index of the jobs your code submits. A server of 0.125 or later lists jobs over
 HTTP (`GET /v1/jobs`, [Server surfaces](/sdk/operations/server-surfaces)).
 
 A server started with `--retry-interrupted` can start a job again after its

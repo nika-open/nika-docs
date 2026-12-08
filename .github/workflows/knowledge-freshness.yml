@@ -19,14 +19,37 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
+      # The reference describes the language of the latest published engine:
+      # the spec revision that release pins in its SPEC_PIN, not the spec's
+      # main, which moves ahead of every release.
+      - name: Resolve the spec revision the latest published engine pins
+        id: owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$(gh api repos/nika-open/nika/releases/latest --jq .tag_name)"
+          if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::unexpected latest engine release: ${tag}"
+            exit 1
+          fi
+          pin="$(gh api -H 'Accept: application/vnd.github.raw' \
+            "repos/nika-open/nika/contents/SPEC_PIN?ref=${tag}" \
+            | grep -E '^[0-9a-f]{40}$' || true)"
+          if ! [[ "$pin" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::could not read exactly one revision from SPEC_PIN at ${tag}"
+            exit 1
+          fi
+          echo "nika ${tag} pins nika-spec ${pin}"
+          echo "revision=${pin}" >>"$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: nika-open/nika-spec
-          ref: main
+          ref: ${{ steps.owner.outputs.revision }}
           fetch-depth: 0
           path: .knowledge-owner
           persist-credentials: false
-      - name: Compare public reference to the current owner, not only its old pin
+      - name: Compare the public reference to the language of that release
         run: |
           python3 - <<'PY'
           import json,re,subprocess

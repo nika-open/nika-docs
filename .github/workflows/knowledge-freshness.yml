@@ -41,6 +41,7 @@ jobs:
             exit 1
           fi
           echo "nika ${tag} pins nika-spec ${pin}"
+          echo "tag=${tag}" >>"$GITHUB_OUTPUT"
           echo "revision=${pin}" >>"$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -59,5 +60,24 @@ jobs:
           PY
           python3 scripts/verify-knowledge-source.py --spec-root .knowledge-owner --current-source
           python3 scripts/knowledge-mirror.py
+      # The API reference is the document the released server describes itself
+      # with: crates/nika-serve/openapi.json at that release's tag, byte for
+      # byte. This runs even when the language comparison above has failed, so
+      # one run reports both.
+      - name: Compare the API reference to the document of that release
+        if: ${{ !cancelled() && steps.owner.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.owner.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw' \
+            "repos/nika-open/nika/contents/crates/nika-serve/openapi.json?ref=${TAG}" \
+            >"$RUNNER_TEMP/openapi.json"
+          if ! cmp -s "$RUNNER_TEMP/openapi.json" api-reference/openapi.json; then
+            echo "::error::api-reference/openapi.json is not the document of nika ${TAG}"
+            exit 1
+          fi
+          echo "api-reference/openapi.json is the document of nika ${TAG}"
       # Failure is a synchronization incident, never authorization to rewrite
       # the baseline, edit language meaning, commit, or publish documentation.

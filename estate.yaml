@@ -36,7 +36,7 @@ files:
   evidence: "hand-written grouped-bumps policy (comments narrate the nika-spec PR #135 desync lesson)"
 - path: ".github/workflows/gate.yml"
   class: authored
-  sha256: 5eccf77b9590d140c449f7dd57185b141cb84a5f07ad4b69756bb79ae0137145
+  sha256: e69597dd153cb33ee56e9a4f6732f3cf44d441f892e38503639c0474f047d1a0
   evidence: "hand-written CI trust model (comments narrate the judge choices — released-binary oracle · wire-asserted counts)"
 - path: ".github/workflows/release-heal.yml"
   class: authored
@@ -70,7 +70,7 @@ files:
     - "https://www.gnu.org/licenses/agpl-3.0.txt (GNU AGPL-3.0, verbatim)"
 - path: "README.md"
   class: authored
-  sha256: b210b6ca9fce48313f61b9ed96b30019fbb9bda12f071b3a4cd811d5ba528e2a
+  sha256: 36b218116874bfff3f04ff47299b2518379df57e222914d9eac370306ae04fdf
   evidence: "prose entry surface · no generation marker"
 - path: "SECURITY.md"
   class: authored
@@ -325,7 +325,7 @@ patterns:
 - glob: "**"
   class: authored
   match_count: 47
-  aggregate_sha256: 4aed88e81c5d0f9521bef67f470a478f38e7fac5fab9a6a05cb73876b52e3298
+  aggregate_sha256: 1592bc9570819189d4a2ed844ca4e55daca9b9f9b100af6c8a5f12deb597cc00
   evidence: "no generation marker or known role found"
   note: "unverified-default"
 unverified:

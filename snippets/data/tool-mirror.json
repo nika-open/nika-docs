@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8",
+  "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293",
   "inputs": {
     "canon/builtins.yaml": "1717de41ffc656db939f3fe74c0a6b8cf143ec5f9ed8692241584d50613221d6",
-    "stdlib/builtins-v0.1.md": "87ad370b95cd985bd190cdc318f8c1cb1ce5416d8cf5c3a67d4b7bfe524ca706"
+    "stdlib/builtins-v0.1.md": "7d6039c2160f04091b4aaed5db4954c45dd9459aa94201f1f47a90350f2031e8"
   },
   "entries": [
     {
@@ -14,9 +14,9 @@
       "legacyPaths": [
         "/language/stdlib/assert"
       ],
-      "sha256": "a3e90d1832d2184960037fdf97f9c477e523c408e00503e53ec3d1b26084d432",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L82",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "2a773767c839b58dbacec6e1c14476e41efa97b83679354b9c948a7b4c6a2ae5",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L82",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/chart",
@@ -26,9 +26,9 @@
       "legacyPaths": [
         "/language/stdlib/chart"
       ],
-      "sha256": "8e063af04432bcca063279bf96935d36e0f5808af36acbe08886c929960e0fa1",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L697",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "b81744640b8af2a064a92555a71b8cea9cc9ca825f50105fd169e87baf936334",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L784",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/compose",
@@ -38,9 +38,9 @@
       "legacyPaths": [
         "/language/stdlib/compose"
       ],
-      "sha256": "26cc38ab260eaeb3861f65054f85cc28d677fa6486e0457eee2cb3e27b9c3e47",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L636",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "1e2ea4a4cef8cda7f9f2d469860ec719c9ce82a2b082d3c221fcf72279b3601f",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L723",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/convert",
@@ -50,9 +50,9 @@
       "legacyPaths": [
         "/language/stdlib/convert"
       ],
-      "sha256": "ff948037e00f2101399dd705d54fd7383aa35b3c864a64e090348dfadabf5bcb",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L357",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "536fa8d36009e87440b1e720a067b71fda772313c9102d5821f5b8e060952d3c",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L357",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/date",
@@ -62,9 +62,9 @@
       "legacyPaths": [
         "/language/stdlib/date"
       ],
-      "sha256": "ebe82e72b03feb8df6b5476a14012ed41e131836469c1b6aecb29ee55aaace33",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L401",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "005388cf193a7f3ea3e265e1d69ea48592b879fae41dc4b0bbeacc73b9ec1d0f",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L401",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/decide",
@@ -74,9 +74,9 @@
       "legacyPaths": [
         "/language/stdlib/decide"
       ],
-      "sha256": "dcc86fc724213d97ead5201252f7a78663bd4b21e2cba5fd52befc64e058a258",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L390",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "e296a23488303f2c50806a4477a38407581439052c8c7f31ea852e3e355fcbf6",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L390",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/done",
@@ -86,9 +86,9 @@
       "legacyPaths": [
         "/language/stdlib/done"
       ],
-      "sha256": "45f2fb2ccb81f0afe7eef46c41bd89e4e425ed512ec236177bc2d27141c52df5",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L133",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "8609729aa84692cd928f7fe876e66ccef9832ab215c341a833d4df6edca06113",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L133",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/edit",
@@ -98,9 +98,9 @@
       "legacyPaths": [
         "/language/stdlib/edit"
       ],
-      "sha256": "8290e1992e064a88aaab0eaa12cf2d013248428c018f4e0584c044a08be5c20b",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L187",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "c3d54bebc5273ff1a728f17a88e8fc787a152181306ced3a06affc0df6529800",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L187",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/emit",
@@ -110,9 +110,9 @@
       "legacyPaths": [
         "/language/stdlib/emit"
       ],
-      "sha256": "a20919f550ae0f9de1939e484a0d018eeaec6ee8b9f3043e334a1f87f03c7e3e",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L60",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "d7c08e130a4163d29c195a78a8cacd017de164adeea0bfc688f60bd8bc65af74",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L60",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/fetch",
@@ -122,9 +122,9 @@
       "legacyPaths": [
         "/language/stdlib/fetch"
       ],
-      "sha256": "d632e183bad1f983188a2254f0267b450dcb8c5576d3e677c6f514b7a0e17b43",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L475",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "07e7e35b2218e2617e0a4227fbee80705a44e46b7687876bf837cb1a15ff2700",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L475",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/glob",
@@ -134,9 +134,9 @@
       "legacyPaths": [
         "/language/stdlib/glob"
       ],
-      "sha256": "f32318cd83ef369ee3064261373c4f89550c47f157680ffef5cfe8d9aba04b9c",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L273",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "499d4e29caa4d77ed688c45a0f7bb4ec5c6d8fd28462eed2a37efbb63212ac63",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L273",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/grep",
@@ -146,9 +146,9 @@
       "legacyPaths": [
         "/language/stdlib/grep"
       ],
-      "sha256": "3f91452bc46a235b71f7e814dbb04dcbea4f47ebf68d00958bf363ea1a34e215",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L284",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "34e2badb49b37b5ed9a013e7868dee03eece304087925d72b021acc385f4299d",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L284",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/hash",
@@ -158,9 +158,9 @@
       "legacyPaths": [
         "/language/stdlib/hash"
       ],
-      "sha256": "4d4c28b22f90134f676bef22f70c3f2530ed4db0e1b6583b1dacae43f0721ef4",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L408",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "e1bb49c992ec31e99d2a471b0442bf96048456bace63618aab884bee6ca1894e",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L408",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/image_compose",
@@ -170,9 +170,9 @@
       "legacyPaths": [
         "/language/stdlib/image_compose"
       ],
-      "sha256": "c4204364211b8fe0762b51552c373a04b958a555f755480cfe338c3a719ea418",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L979",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "bb61da3d1a68966fa91a78db25c5b89173f4ec2d5c02bcb87d6ed4d6103424f9",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L1099",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/image_fx",
@@ -182,9 +182,9 @@
       "legacyPaths": [
         "/language/stdlib/image_fx"
       ],
-      "sha256": "0fe3856108b24bc2849ab0c20bd1102e272713aa304544b199a7cc6c2e3ec838",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L899",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "d1fa54cc94598f9841b0c7bc2fa60993143475ee8e3b09a2b0e8db46eae3f406",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L1019",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/image_generate",
@@ -194,9 +194,9 @@
       "legacyPaths": [
         "/language/stdlib/image_generate"
       ],
-      "sha256": "39606fb656a0a3dfeb1c3a27ff6538d97d0fbf1b03de2ef59e081ccfd74ef3d8",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L737",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "8d3f32b95306d141675113b131316c9e9f7f7a3d5ed8e9eb6e1acc1543b6ff8a",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L824",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/inspect",
@@ -206,9 +206,9 @@
       "legacyPaths": [
         "/language/stdlib/inspect"
       ],
-      "sha256": "5fe483fd9964c4da1062b18cae64f4905c4b2dff83cb8b82e19a0060949ce067",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L667",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "bf5e561a6951f29ca64e660b25302b169bd44e965d714b48aceec17015aa801d",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L754",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/jq",
@@ -218,9 +218,9 @@
       "legacyPaths": [
         "/language/stdlib/jq"
       ],
-      "sha256": "5c43be8f39ec0ca909fa8f8906f0ae730cd5e3b6b6cd2710d90e27a98e192220",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L313",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "29fd22bc683460951301f0912a70cf892f9fe9df3949c84b5a7f8136e1b1a92a",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L313",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/json_diff",
@@ -230,9 +230,9 @@
       "legacyPaths": [
         "/language/stdlib/json_diff"
       ],
-      "sha256": "64000f29619df2b19a83bb9cc34cb6ab4fb928f44a60494cac0cc0976dc3d8a7",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L338",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "cbbda472c0e252b05f85be130f612acb363c6fef21b1f0056f52e6cfc10b0c1f",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L338",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/json_merge_patch",
@@ -242,9 +242,9 @@
       "legacyPaths": [
         "/language/stdlib/json_merge_patch"
       ],
-      "sha256": "eb52a2cb6076046b7a3f136ea11301cd64323900f6e8a9e2692b55d7658321fc",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L351",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "0ce9092989bdabcd229403d0a64ee189b82837a0867904e2707fc6bf947c665d",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L351",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/log",
@@ -254,9 +254,9 @@
       "legacyPaths": [
         "/language/stdlib/log"
       ],
-      "sha256": "d388ba80865e9a296473d91d27d58b4e76109d2ebb91a28281337e57225f68cf",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L52",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "52e1610a345f149e54f5608b5e644a614e56f686425066e8f57b4d75a2219d2a",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L52",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/notify",
@@ -266,9 +266,9 @@
       "legacyPaths": [
         "/language/stdlib/notify"
       ],
-      "sha256": "49febdb31ccb727ab23160fb160a57bf077c6359e6cd64f972c70fa370dc8e9e",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L613",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "dfe240dffffc5fdd3dbf697219c071d0cb02ecbd6fd2f14e741a8fabac859429",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L700",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/prompt",
@@ -278,9 +278,9 @@
       "legacyPaths": [
         "/language/stdlib/prompt"
       ],
-      "sha256": "3fba6af7e4f186d9dfbe8ff0424938c744ecf273e1ee8dd3e76dab974e6abcea",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L91",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "4fc1555d59a9aa4bd193f92771f0c5c698aea23e6658ecf8187198a44d3630e1",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L91",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/read",
@@ -290,9 +290,9 @@
       "legacyPaths": [
         "/language/stdlib/read"
       ],
-      "sha256": "b0837ae2a8b0d67f0b88d0cf09050099adf4d06b8fe310b650bb6d7bc4e9230a",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L161",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "f1355d7b394beaed65c87fc93957bf336799d52c4ec47fe359c1f913b772bb01",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L161",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/remove_file",
@@ -302,9 +302,9 @@
       "legacyPaths": [
         "/language/stdlib/remove_file"
       ],
-      "sha256": "ae5df45f2e8a76d288d783539bf4988fa1836c9ef03ee9f93b21aff75b374570",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L204",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "631a2878d40ee5c331835863160e2eacbd253f6e521b2d20723cf3b08ec2d6fa",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L204",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/tts_generate",
@@ -314,9 +314,9 @@
       "legacyPaths": [
         "/language/stdlib/tts_generate"
       ],
-      "sha256": "4c002460b7d3897bb8d706e7cb92a3459ada5e6e4b94b5a0f360740702eaa7ed",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L1082",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "eeb8437b10e1c2a921ee188078d786e526be7f6ad627198227859f1feb370912",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L1202",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/uuid",
@@ -326,9 +326,9 @@
       "legacyPaths": [
         "/language/stdlib/uuid"
       ],
-      "sha256": "14780432fff133456a4481634c0466eb2e58ef9665f06eb69de67ba66e359cfe",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L384",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "fae2e34d507f1b80be17058fc7b367b80709761ba14fe6ef714ab88bfe9e0962",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L384",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/validate",
@@ -338,9 +338,9 @@
       "legacyPaths": [
         "/language/stdlib/validate"
       ],
-      "sha256": "c7e6921d26b4ac4c13a16c714c72385583f6fe86416899f50757d027630b8ada",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L344",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "d61a0c69aaca70cd00a327d578cdfc878f6bf0497707b3c006c350bf2e2d91ed",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L344",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/wait",
@@ -350,9 +350,9 @@
       "legacyPaths": [
         "/language/stdlib/wait"
       ],
-      "sha256": "6bb448f6a6ca37cbc5b0ce632ce4cb7b5f9584bbef0de607a6bca47710cf7b14",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L141",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "048528d53489e94d718f6030f67eccce01cce2fb3f7930735c691535f8e426a0",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L141",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     },
     {
       "path": "reference/tools/write",
@@ -362,9 +362,9 @@
       "legacyPaths": [
         "/language/stdlib/write"
       ],
-      "sha256": "38b425f236bf9c9370eed5447532deab68635d83c80e19ac8b6e46dbcf53f670",
-      "source": "https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L173",
-      "revision": "5cd95cd25c0ff453be266794a03666e5e3f2d7a8"
+      "sha256": "db17debe03e0082365ff49d9dab12c42ed0c041d38d34153c9a9e0a5305a8975",
+      "source": "https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L173",
+      "revision": "cf296b9e0156d7f02a102a9139b317fd56ecf293"
     }
   ]
 }

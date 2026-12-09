@@ -64,6 +64,22 @@ outputs** (no base64 in `tasks.X.output`, logs, or traces · normative).
 | `timeout_ms` | per-request deadline · default 180000 (local: 300000 — CPU renders run minutes) · 1000..=600000 |
 | `debug` | echo the sanitized raw provider response (base64 payloads STRIPPED · headers never included) |
 
+**The engine's own call (normative)** · when the engine serves the image
+tool of an `agent:` task's `images.draw`
+([02 §Harness images](https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/spec/02-verbs.md#harness-images--images-normative)),
+it calls this builtin itself, with an argument that only the engine gives.
+Such a call names no `output_dir`, takes no `save` and no `manifest`,
+writes no file and no manifest, and gives its references as the bytes the
+engine already read, never as paths (`edit` mode when it has some). Its
+value holds each image's bytes as base64 text beside its `mime_type`,
+`size_bytes` and `sha256`, and no `path`, `filename`, `output_dir` or
+`manifest_path`; `cost_usd` and its `cost_basis` read as above. That
+value is the engine's alone: its base64 text never reaches a trace frame
+(02 §Harness images). A call
+that carries that argument and is not the engine's own (a workflow's
+`invoke:`, a model's tool call) is refused as a call with invalid
+arguments (`NIKA-BUILTIN-IMAGE_GENERATE-001`), before any request.
+
 **Filenames (normative grammar)** ·
 `{stem}-{provider}-{modelslug}-{index}-{sha8}.{ext}` · every component
 sanitized to `[a-z0-9._-]` with no separators; name collisions probe
@@ -98,12 +114,29 @@ price page (`YYYY-MM-DD`). When neither the provider's report nor the
 catalog yields a figure (a model the catalog does not price, or one it
 prices by tokens only whose response reports no usage), `cost_usd` is
 `null` and both markers are absent — never an estimate dressed as truth,
-never a zero. The catalog itself is engine
+never a zero — and a call to a paid provider enters the run's cost
+ledger as unpriced.
+The catalog itself is engine
 data, not language surface (spend-honesty law ·
-[07](https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/spec/07-conformance.md)). **Invoke-cost metering (normative)** · a
-tool whose structured output carries a top-level numeric `cost_usd`
-reports real spend; engines SHOULD meter it into the run's cost ledger
-through the same honest-spend channel `infer:` rides.
+[07](https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/spec/07-conformance.md)). **Invoke-cost metering (normative)** · a
+builtin meters its call when its own output contract has the top-level
+numeric `cost_usd` ride a `cost_basis`: `provider_reported`, the exact
+bill a provider the engine called with the operator's key returned, or a
+catalog basis (`catalog_rate_x_usage` · `catalog_price_x_images` ·
+`catalog_rate_x_characters`), the engine's dated rates applied to what
+the call used. `nika:image_generate` and `nika:tts_generate` are those
+builtins; engines SHOULD meter that `cost_usd` into the run's cost ledger
+through the same honest-spend channel `infer:` rides. When such a
+builtin's call to a paid provider returns a `null` `cost_usd`, the call
+enters the ledger as unpriced, never as zero, as the keyless `system`
+voice's does (`cost_unpriced: local_model`). A `cost_usd` any other tool
+returns is data, never metered, whatever `cost_basis` rides beside it: a
+builtin that passes on a figure from its input (`nika:jq`,
+`nika:json_merge_patch`) prices nothing, and an `mcp:` tool's figure is
+its server's word about itself
+([02 §the cost of an MCP call](https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/spec/02-verbs.md#the-cost-of-an-mcp-call-normative)).
+The engine's own price for an `mcp:` call rides its task's frame, never
+the tool's output, with the catalog basis `catalog_price_x_calls`.
 
 **Security (engine MUST)** · provider endpoints are ENGINE-FIXED constants
 (never workflow data — the provider egress is engine transport, exactly like
@@ -192,8 +225,8 @@ mismatch · dimension/byte bounds · `tool_error`). Plus the boundary
 
 ## Contract provenance
 
-[Read the pinned specification](https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/stdlib/builtins-v0.1.md#L737) · [Canonical registry](https://github.com/nika-open/nika-spec/blob/5cd95cd25c0ff453be266794a03666e5e3f2d7a8/canon/builtins.yaml).
+[Read the pinned specification](https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L824) · [Canonical registry](https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/canon/builtins.yaml).
 
-Tool identity: `nika:image_generate`. Specification revision: `5cd95cd25c0f`.
+Tool identity: `nika:image_generate`. Specification revision: `cf296b9e0156`.
 
 <Ecosystem />

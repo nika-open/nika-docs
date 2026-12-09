@@ -329,6 +329,46 @@ $ nika run gated-ship.nika --resume .nika/traces/gated-late.ndjson --answer appr
 
 Run the printed `resume:` line within 15 minutes and `ship` runs.
 
+### Keep a yes for later runs
+
+Since 0.127.0 a person can keep the yes they typed at a confirm gate, and
+later runs of the unchanged workflow pass that gate on it. After a yes typed
+at the terminal, `nika run` says the command that keeps it:
+
+```bash
+nika consent grant --from <trace> --gate approve
+```
+
+The command refuses when no terminal is attached or when an agent host is
+detected, shows the record's card and asks for the word `keep`. The run must
+be sealed, of this project, with a `permits:` block and a finite cost
+ceiling, and the gate's last decision must be a yes typed at the terminal
+ask, never an `--answer` or a manual resume. A workflow that calls a child
+workflow, or whose model is an expression, keeps no record.
+
+- **What a record binds.** The workflow, the gate, what the gate showed, the
+  files the workflow can read and the operator who granted it. A new grant
+  for the same gate revokes the one before it. `nika consent list` shows
+  the project's records and their state, and `nika consent revoke <id>`
+  takes one back.
+- **How long it lasts.** 31 days by default, and never more:
+  `--expires-in <duration>` (`45s`, `30m`, `12h`, `7d`) sets a shorter life.
+  Every kept record is held at the *sends out* level or above, which always
+  keeps its expiry, so `--no-expiry` is refused.
+- **Where it applies.** A fresh `nika run` or an armed beat passes a confirm
+  gate on the record, and the lowest ceiling of the records in use caps the
+  run. A supplied answer, a `default:`, a `choice` or `input` gate, a gate
+  under `for_each:`, a resumed run, a `--task` run and a run where an agent
+  host is detected never use a record. A refusal always wins.
+- **If something changes after the gate, the run stops.** Once a read finds
+  a file changed, missing, unreadable or not held by the record, no new task
+  starts, a started task the change refused fails `NIKA-SEC-010`, and the
+  run settles failed. Such a run is not resumed: review the change, then
+  start a new run.
+- **What the journal says.** A gate passed on a record is journaled with the
+  source `standing` and a `consent_reused` frame that names the record, and
+  the run receipt says nobody was asked.
+
 ## Exit codes
 
 | Exit | Meaning |
@@ -336,7 +376,7 @@ Run the printed `resume:` line within 15 minutes and `ship` runs.
 | `0` | Run completed |
 | `1` | Run executed and a task failed unrecovered |
 | `2` | Validation findings — the file never ran (also: a trace whose chain is broken) |
-| `3` | Environment error (also: unknown `--var` / `--from` key, a resume that leaves out an input the recorded run was given, a trace written by another project) |
+| `3` | Environment error (also: unknown `--var` / `--from` key, a resume that leaves out an input the recorded run was given, a trace written by another project, a run whose project file or MCP state files changed while it ran, `NIKA-1713`, and a resume of such a run) |
 | `4` | **Paused** on a human gate — resume with `--resume <trace> --answer <task>=<value>` within 15 minutes of the pause |
 | `130` | Cancelled by the operator (Ctrl-C · SIGTERM) — the trace is sealed and resumable |
 

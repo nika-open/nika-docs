@@ -82,7 +82,9 @@ check does not attest a server installation or handshake. Before a run may
 call any of its tools, review them and pin them: `nika mcp approve <server>`
 pins the tool definitions the server serves now. A run refuses a server with
 no pinned tools (`NIKA-MCP-006`) and a tool whose definition changed since
-(`NIKA-MCP-003`) until you approve again. `mock/echo` keeps model calls
+(`NIKA-MCP-003`) until you approve again; since 0.127.0 the approval is also
+kept on record for the project
+([below](#approval-on-record-and-remote-servers)). `mock/echo` keeps model calls
 offline and echoes the prompt; choose a configured language model for an
 actual summary.
 
@@ -99,8 +101,65 @@ nika run workflow.nika
   The MCP child environment is scrubbed. A catalog's credential names do not
   automatically reach a server process, and arbitrary `env` entries in this
   registry are not a supported credential transport. Configure a server's
-  supported authentication before selecting a remote service.
+  supported authentication before selecting a remote service. Since 0.127.0
+  a remote entry can name a project connection, whose credential the
+  transport attaches
+  ([below](#approval-on-record-and-remote-servers)).
 </Note>
+
+## Approval on record, and remote servers
+
+Since 0.127.0 `nika mcp approve <server>` also records the approval for the
+project, under `~/.nika/guard/` (owner-only, one folder per project root):
+the server's entries in `.nika/mcp_servers.json` and `.nika/mcp_pins.json`,
+and both files as it left them. A run calls a server's tool only while all
+of these still match. Otherwise the call is refused with `NIKA-MCP-006`
+before any process starts or any request leaves, and the server's tools are
+not offered. A change to one server's entry refuses that server; any other
+change to either file refuses every server. `nika check` gives a server
+whose approval is not on record an `mcp-pins` hint, with
+`nika mcp approve <server>` as the repair. A project approved before 0.127.0
+approves each server once more.
+
+A registry entry holds exactly one transport: `command` (with `args`) for a
+stdio server, or `url` for a remote one. A remote entry of
+`.nika/mcp_servers.json`, bound to a project connection:
+
+```json
+{
+  "mcp_servers_format": 1,
+  "servers": {
+    "search": { "url": "https://mcp.example.com/mcp", "connection": "api" }
+  }
+}
+```
+
+- **Reached over MCP Streamable HTTP.** Approval and the run talk to a
+  remote server at protocol revision 2025-11-25, under the same network
+  floor as `nika:fetch`. They follow no redirect, and each tool's full
+  definition is pinned under the server's URL.
+- **The URL rules.** An `https` URL (plain `http` only on an exact loopback
+  host) with no userinfo, query or fragment. Any other entry is refused
+  before any request (`NIKA-MCP-007`), at check, at approve and at run.
+  Before contacting a server on a loopback host, approval asks on a
+  terminal, or needs `--yes`.
+- **The host is a grant.** The workflow's `permits.net.http` must cover the
+  server's host, as a fetch to that host would: `nika check` refuses a host
+  outside it (`NIKA-SEC-004`), and `nika check --infer-permits` writes the
+  grant.
+- **A connection carries the credential.** An entry that names a
+  [project connection](/sdk/project/nika-yaml#connections) beside its `url`
+  gets that connection's credential on every request of its session, sent
+  to the connection's origin only. `nika mcp approve` names the binding (the
+  connection, its store, its origin and its header, never the value) before
+  any request. Only the root workflow binds a connection: a child workflow
+  that reaches such a server is refused at check (`NIKA-AUTH-012`).
+- **A price binds to a catalog entry.** An entry, stdio or remote, can name
+  an entry of this catalog with `catalog: <id or alias>`: a price binds to
+  that entry, never to the server's name. Changing the binding refuses that
+  server (`NIKA-MCP-006`) until you approve it again. The engine ships no
+  MCP price yet, so a bound server reads unpriced too
+  ([Cost honesty](/guides/cost-honesty#mcp-calls-named-never-yet-priced)).
 
 ## By category
 

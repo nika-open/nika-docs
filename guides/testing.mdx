@@ -284,7 +284,43 @@ rubric change belongs.
   proves nothing about the *extraction*: the facts were handed to it. Keep the
   model out of the cases, bind the evidence as inputs, and prove the rubric.
   Extraction quality is a separate exercise against real models, where it
-  costs money and is worth what it costs.
+  costs money and is worth what it costs. Since 0.127.0 a case file can
+  hand a model step the answer a branch needs
+  ([below](#answer-model-steps-from-a-case-file)).
+
+## Answer model steps from a case file
+
+Since 0.127.0 `nika test` reads a case file beside the workflow:
+`<file>.case.json`, or `<file>.<name>.case.json` under `--case <name>`, named
+by the same stem as the golden. It is data, never a program:
+
+```json triage.nika.case.json
+{
+  "nika_case": 1,
+  "samples": {
+    "classify": { "answer": { "category": "billing", "urgent": true } }
+  }
+}
+```
+
+A sample answers an `infer:` or `agent:` step in place of the mock model, so
+a branch the mock default never takes can be tested offline. `items`
+answers one `for_each` item by its zero-based index
+(`"items": { "0": … }`), and a step with no sample keeps the mock default.
+An `agent:` sample is the loop's final result: no turn is played and no tool
+runs. A served step calls no provider.
+
+Before any task runs, each sample is checked against its task's schema
+(`schema:`, else `returns:`, else text). A sample that breaks it
+(`NIKA-INFER-002`, naming the task, the item and the JSON pointer), a sample
+for a task that does not exist or asks no model, an item the task never has,
+another key or another `nika_case` value exits 2, and no task runs.
+
+Every verdict then has a second line that counts the model steps answered
+from samples and by the mock default, and says what was not judged: what a
+real model answers. Each sample the run did not serve is named on stderr.
+Without a case file the run and its golden are unchanged, and `nika run`
+never reads a case file.
 
 ## Exit codes · the CI contract
 
@@ -292,7 +328,7 @@ rubric change belongs.
 |---|---|
 | `0` | Outputs match the golden (or `--update` pinned one) |
 | `1` | The mock run failed, or outputs drifted from the golden |
-| `2` | The file has validation findings (`nika check` would fail — fix those first) |
+| `2` | The file has validation findings (`nika check` would fail — fix those first), or a case file is refused before any task runs |
 | `3` | No golden yet (create with `--update`), the file is missing, or `--var` without `--case` |
 
 `nika test` refuses to run a dirty file the same way `nika run` does: a

@@ -487,8 +487,12 @@ nika run brief-with-stats.nika --var topic="local-first AI"
 - **Zero implicit authority** — a child never gains a capability its parent
   lacks (`NIKA-COMP-002`).
 - **Acyclic** — a static cycle or self-launch is refused (`NIKA-COMP-003`).
-- **Judged through the call** — the lethal trifecta (`NIKA-SEC-009`) and the
-  consent law (`NIKA-SEC-014`) judge a call as the tasks its child stands
+- **Bounded** — since 0.127.0 a workflow whose static call graph reaches more
+  than 64 files is refused `NIKA-COMP-001` at each call the walk could not
+  verify whole.
+- **Judged through the call** — the lethal trifecta (`NIKA-SEC-009`), the
+  consent law (`NIKA-SEC-014`) and, since 0.127.0, the order law
+  (`NIKA-SEC-015`) judge a call as the tasks its child stands
   for: a parent that reads private data and sends it out through a child is
   refused unless a blocking `nika:prompt` of its own gates the path, and a
   child the check cannot resolve counts as doing all of it

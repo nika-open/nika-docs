@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: Apache-2.0
 # Copyright (C) 2026 SuperNovae Studio <contact@supernovae.studio>
 #
 # Per-repo estate rules. The tool is shared and lives in nika-estate; these
@@ -69,7 +69,7 @@ _GENERATED = {
 # The named roles. Schema 2 gained two words schema 1 did not have, and one
 # of these rows finally gets the right one: LICENSE is a verbatim upstream
 # text placed here byte for byte, which is what `pinned-copy` means. Calling
-# it `authored` claimed a human wrote the AGPL, which no human here did.
+# it `authored` claimed a human wrote the license, which no human here did.
 _AUTHORED = {
     "README.md": "prose entry surface · no generation marker",
     "AGENTS.md": "hand-written agent entry per the AGENTS.md convention · it STATES the projection rules the snippets follow",
@@ -105,7 +105,7 @@ _NOTES = {
     "reference/mcp-catalog.mdx": "the body carries authored catalog and category counts with a dated snapshot, not an in-repo projection; the engine's served MCP tool-count check does not prove the separate server-catalog cardinality",
 }
 
-_LICENSE_EVIDENCE = ("verbatim GNU AGPL-3.0 text from the FSF, placed here byte for byte "
+_LICENSE_EVIDENCE = ("verbatim Apache License 2.0 text from the ASF, placed here byte for byte "
                      "· no human in this repo wrote it, which is why it is not authored")
 
 
@@ -147,9 +147,9 @@ for _rel, _ev in _AUTHORED.items():
 FILES.append({
     "path": "LICENSE", "class": "pinned-copy", "evidence": _LICENSE_EVIDENCE,
     "derivation": {
-        "tool": "hand-placed from the FSF canonical text",
+        "tool": "hand-placed from the ASF canonical text",
         "gate": "NONE — no step re-fetches the upstream text; the SPDX identifier in every source header is the only cross-check",
-        "inputs": ["https://www.gnu.org/licenses/agpl-3.0.txt (GNU AGPL-3.0, verbatim)"],
+        "inputs": ["https://www.apache.org/licenses/LICENSE-2.0.txt (Apache License 2.0, verbatim)"],
     },
 })
 

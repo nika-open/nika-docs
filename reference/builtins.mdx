@@ -10,8 +10,9 @@ import { CANON } from "/snippets/_canon.mdx";
 
 The language stays {CANON.verbs} verbs. Everything else is a tool, and the
 standard library ships **{CANON.builtins} builtins** under the `nika:*`
-namespace, engine-native (no MCP round-trip, no subprocess), all invoked
-the same way:
+namespace, engine-native (no MCP round-trip, no external program; since
+0.127.0 the `nika` binary evaluates jq programs in helper processes of its
+own), all invoked the same way:
 
 ```yaml
 read_config:

@@ -15,6 +15,8 @@ You still need the harness **installed and signed in**, and a `model:`
 that seat can serve. `nika doctor` listing a CLI is detection, not a
 completed generation. Retired ACP wrapper ids (`claude-agent-acp` ·
 `codex-acp`) are not seats and refuse with `NIKA-1802`.
+The OpenCode seat is the exception: it needs no sign-in, and `nika check`
+refuses its own `opencode/…` model ids ([What you need](#what-you-need)).
 </Warning>
 
 `model:` picks the intelligence. **Access** picks the path the run
@@ -28,9 +30,19 @@ that path with a witness. Unsatisfied pins refuse (`NIKA-1801` ·
 The harness, signed in the way IT expects. Nika never holds its
 credential: a harness seat runs on the account signed into that
 application, so check that provider's terms before running one on a shared
-server. `nika doctor` prints one `runtime` row per seat (detected, signed in
-or not) and the fix for each one that is not ready. The seats in
-{STATUS.version}:
+server. OpenCode is the exception: it needs no account, and without one it
+answers on a free model whose provider may use what it receives to improve
+it ([OpenCode's model page](https://opencode.ai/docs/console/models)), so
+Nika runs that seat only when you name it. `nika doctor` prints one `runtime`
+row per seat and the fix for each one that is not ready. The row says what
+told the doctor the seat is signed in: its own login command, or a sign-in
+file that is present and never read. OpenCode reads "needs no account · used
+only when named". A Gemini CLI sign-in file is a warning, not a ready seat:
+Google stopped serving Gemini CLI to personal accounts on 2026-06-18, the
+file does not say which kind the account is, and the row names Antigravity
+(`--access antigravity`) for a personal account. An adapter whose release is
+outside the range this Nika measured is said so, with the release to install
+where one was measured. The seats in {STATUS.version}:
 
 | `--access` seat | The harness | Routed to it when nothing is pinned | `infer:` tasks |
 |---|---|---|---|
@@ -41,12 +53,24 @@ or not) and the fix for each one that is not ready. The seats in
 | `gemini-cli` | Gemini CLI | `gemini/…` models | no: `agent:` tasks only |
 | `kimi-code` | Kimi Code | `moonshot/…` models | no: `agent:` tasks only |
 | `qwen-code` | Qwen Code | `qwen/…` models, which this build does not resolve | no: `agent:` tasks only |
-| `opencode` | OpenCode | its own routing | no: `agent:` tasks only |
+| `opencode` | OpenCode | never: it runs only when named (`run.access.via: opencode` or `--access opencode`) | no: `agent:` tasks only |
+| `antigravity` | Google Antigravity | never: it is reached by its pin alone, and the model keeps its provider's name (`gemini/<id>`) | no: `agent:` tasks only |
 
 Every seat runs `agent:` tasks over the Agent Client Protocol. An `infer:`
 task needs a one-shot, tool-free answer, which only the four seats marked
 `yes` are admitted for. With `--access <seat>`, every model in the file
 goes to that seat, and only the run proves the seat can serve it.
+
+`--access harness` and a plan that names no seat never pick OpenCode. With
+OpenCode the only ready seat, `--access harness` is refused and names
+`--access opencode`. `nika check` refuses an `opencode/…` model, which this
+build does not resolve, so name the seat and leave the model to OpenCode: the
+check then passes, with a `MODELS` warning that no `model:` reaches the task.
+A Gemini CLI seat ranks after every other ready seat
+wherever a default reads the seat order; alone, it is still picked, and a
+named `--access gemini-cli` runs as before. Antigravity accepts releases 1.5
+through every 1.x (measured on 1.5.22), signs in with `agy acp --login` and
+runs through its own ACP server (`agy acp`).
 
 Classes also pin: `local` · `mock` · `harness` · `oauth` · `api`.
 
@@ -61,18 +85,32 @@ nika run flow.nika --access codex
 that is missing, signed out or unfit for an `infer:` task is named before
 anything runs. On every `agent:` task a seat will run, `nika check` also
 prints a `[harness]` hint: what `permits:` does not cover on that seat
-(`nika explain harness`).
+(`nika explain harness`). Two more hints speak before any run. A file with
+an `agent:` task on the Codex seat, checked in a folder whose path up to its
+repository root holds a `.codex` entry, gets the `codex-project` hint naming
+the entry the seat would refuse the session for. A declared
+`run.access.profile` that no agent definition of the project carries gets
+the `agent-profile` hint, because Antigravity would run its default agent
+with no error ([below](#the-antigravity-seat)).
 
 Codex, Claude Code, OpenCode and GitHub Copilot CLI name themselves on
 `initialize`, the first answer of an ACP session. A task on one of these
 seats starts the adapter once and judges that answer before `session/new`:
 the adapter's name, and its release against the seat's version pin. An
-adapter that does not answer within 30 seconds, exits before answering,
-answers as another program or sits outside its pin is unavailable
-(`NIKA-1803`) and is not retried. `nika doctor` asks
+adapter that exits before answering, answers as another program or sits
+outside its pin is unavailable (diagnostic `NIKA-1803`) and is not retried.
+One that does not answer `initialize` in time, 30 seconds by default, is
+unanswered, never absent: a session failure (diagnostic `NIKA-1804`) that a
+task's plain `retry:` replays. `nika doctor` asks
 `initialize` on its own to print the adapter's release, and the `ACCESS` row
-of `nika check` reads only whether the application is installed and signed
-in.
+of `nika check` reads only whether the application is installed and, where
+the seat has a sign-in, signed in (by its login command or its sign-in
+file). `nika doctor --seats` goes one step further: it opens one session per
+detected, signed-in seat and ends it before any prompt, then lists the
+seat's adapter, its models with the current one marked, and that model's
+efforts and service tiers. No turn is spent, though the application may keep
+the empty session in its history; `nika doctor --seats antigravity` reads
+one seat.
 
 ## What `permits:` covers on a harness seat
 
@@ -98,11 +136,19 @@ holds the session with two levers.
   (the `sessionFailure` extension, which codex-acp and claude-agent-acp
   implement). A rejected model or an exhausted retry limit then fails the task
   with the harness's own error, instead of succeeding with that error as its
-  answer: transient (`NIKA-1804`, so `retry:` may replay the task) when the
-  harness offers a retry, an expired sign-in when it asks you to sign in
-  again, a refusal (`NIKA-1805`) otherwise. A harness without that report
-  still returns its error as text, and Nika does not read answer text to guess
-  a failure.
+  answer. The task's code is `NIKA-INFER-001`, the one `retry.on_codes` and
+  `on_error.on_codes` can name; `NIKA-1803`, `NIKA-1804` and `NIKA-1805` are
+  diagnostics that `nika explain` describes, never the code of a task that
+  fails on a seat. (A run refused before its first task has no task, so its
+  refusal carries the number itself, and a task that calls a child workflow
+  refused that way fails with the child's number.) A failure the harness
+  offers to retry is transient, so `retry:` may replay the task. One that
+  answers `auth_required` is a refused account (its sign-in has expired or
+  was revoked, or its plan or client is not served): final, never retried.
+  Any other is final too. A harness without that report still returns its
+  error as text, and Nika does not read answer text to guess a failure.
+  Antigravity sends no such report either: there, Nika reads a turn that did
+  not run from its result ([below](#the-antigravity-seat)).
 
 **On every permission the harness asks** (journaled as `permit_checked`):
 
@@ -147,7 +193,10 @@ holds the session with two levers.
   because `permits.tools` names your workflow's MCP tools, not the harness's:
   no grant covers it, `permits.exec: true` and `permits.tools` included. Codex
   asks it as a command with no command line; Claude Code and Gemini CLI ask
-  theirs as another kind of ask, which pauses too.
+  theirs as another kind of ask, which pauses too. One tool is not the
+  harness's: `draw_image`, which Nika itself serves a `claude-code` task that
+  declares `images.draw` ([below](#images-and-structured-answers-on-a-seat)).
+  An ask about it is allowed and journaled.
 
 ### What `permits:` does not cover
 
@@ -159,7 +208,7 @@ Nika, so `permits:` does not bound it:
 | `codex` (codex-acp 1.13.1, Codex 0.156.1) | `agent`: Codex's own reviewer approves | `read-only`: every approval goes to Nika | reads any file; writes the project, `/tmp`, `$TMPDIR` and its own `~/.codex` (generated images, session logs, state); runs any program inside its own sandbox, and runs its tools through a JavaScript "code mode"; calls its configured MCP tools marked `readOnlyHint: true`, remote ones included, so a Codex MCP approval rarely reaches Nika; opens pages with its hosted web tool, even under `permits: {}`, so untrusted web content reaches the model; starts every configured MCP server when the session begins; applies your global `~/.codex/AGENTS.md` and your Codex plugins. This adapter has no read-only sandbox: **even with no `fs.write` grant, the project stays writable.** Network stays off for its commands unless it asks |
 | `claude-code` (claude-agent-acp 0.81.1, Claude Code 2.1.280) | your `permissions.defaultMode` (`auto` lets a classifier decide) | `default` ("Manual"): edits and commands ask | reads files in the project; runs commands Claude Code classifies as read-only; fetches documentation hosts it pre-approves. `bypassPermissions` is withheld |
 | `gemini-cli` (0.62.0) | `default`, or your `--approval-mode` or settings | `default` | reads files in the project (its file tools refuse paths outside it); runs shell commands it judges safe reads; Google web searches |
-| `qwen-code` · `kimi-code` · `opencode` · `copilot` · `grok-build` | — | none: no mode is measured, so none is selected; a current mode that visibly approves on its own refuses the run | everything it does without asking: Nika judges only what it asks |
+| `qwen-code` · `kimi-code` · `opencode` · `copilot` · `grok-build` · `antigravity` | — | none: no mode is measured, so none is selected; a current mode that visibly approves on its own refuses the run | everything it does without asking: Nika judges only what it asks |
 
 On every seat:
 
@@ -201,8 +250,15 @@ or a throwaway checkout.
 
 ### Reading the trace
 
-Each harness `agent:` task journals, in order:
+Each harness `agent:` task journals:
 
+- one `agent_session_opened` per session an attempt opens, once the
+  application answered with the session's id and before the first prompt
+  (since 0.127.0). It holds that id and nothing else; an attempt refused
+  before its session opened writes none;
+- one `agent_vision_sent` per reference image a `vision:` entry sent with
+  the first prompt (since 0.127.0): digest, size, type, dimensions and a
+  path relative to the project, never the bytes;
 - one `permit_checked` with plane `agent`, gate `session mode · <mode>` and
   decision `confine` (the measured mode was selected) or `unmeasured` (the
   harness's own mode was only observed), whose `why` states what the harness
@@ -220,13 +276,25 @@ Each harness `agent:` task journals, in order:
   before its `workflow_paused` frame;
 - one `permit_checked` with decision `deny` for each file or terminal method
   the harness called and Nika refused;
-- one `agent_image_observed` per image the seat sent (see below): the digest
-  and size of the received bytes, the path the harness reported (never
-  opened) and, under `images: { save: }`, the `saved_path` Nika wrote.
+- one `agent_image_observed` per image the task received (see below): the
+  digest and size of the bytes, the path the harness reported (never opened)
+  and, under `images: { save: }`, the `saved_path` Nika wrote. An image read
+  from Antigravity's session folder carries `source: seat_session_folder`;
+- on Antigravity, for a task that declares `images:`, one
+  `agent_image_folder_read` per attempt whose session opened (since
+  0.127.0): the read's state, its counts and its first 16
+  skipped entries, never a path, the session id or the home;
+- one `agent_image_request_observed` right after the row of a call that made
+  an image (since 0.127.0): what the seat said it asked its image tool, up
+  to 32 KiB, with the run's secrets masked. It is the seat's own report,
+  never proof of what the image model received, and it never enters
+  `.output`.
 
-A turn the harness reports as failed ends the task with `task_failed` and its
-code (`NIKA-1804` or `NIKA-1805`), never a `task_completed` whose output is
-the error text.
+A turn the harness reports as failed ends the task with `task_failed` and
+the code `NIKA-INFER-001`, never a `task_completed` whose output is the error
+text. Where the workflow declares its access, the record also holds the
+failure's class and its diagnostic number (`NIKA-1804` or `NIKA-1805`) under
+`error.details.access`.
 
 ## Images and structured answers on a seat
 
@@ -252,16 +320,25 @@ halftone:
   `sha256`, `size_bytes`, `mime_type`, `width` and `height`. `nika check`
   types it that way, so `.output.images[0].path` and `.output.message.<key>`
   resolve, and a schema key read at the top is refused.
-- Only the bytes the application sent on **this task's own session** count.
-  The path it reports for its own copy (Codex: a folder under
-  `~/.codex/generated_images` that every session on the machine shares) is
-  never opened, so a task cannot pick up another session's image. Do not ask
-  the application to copy its image into the project; declare `save:`.
+- Only the images of **this task's own session** count. On Codex they are
+  the bytes the application sent on the session: the path it reports for its
+  own copy (a folder under `~/.codex/generated_images` that every session on
+  the machine shares) is never opened, so a task cannot pick up another
+  session's image. Antigravity sends no bytes: it writes each image in a
+  folder that holds that session's files alone, and Nika reads that folder
+  once the turns ran ([below](#the-antigravity-seat)). Do not ask the
+  application to copy its image into the project; declare `save:`.
 - With `save:`, Nika writes the received bytes at that path through
   `nika:write`, inside `permits.fs.write` (`NIKA-SEC-004` outside it). A
   second image lands at `banner-2.png`, a third at `banner-3.png`, up to
-  four: only images whose bytes arrived count, and a save that received more
-  than four is refused before any file is written. Every path is judged
+  four: only images whose bytes arrived count, and a fifth image fails
+  `NIKA-AGENT-007` on every seat before any file is written (on Codex it
+  failed `NIKA-INFER-001` before 0.127.0, so a `retry.on_codes` or
+  `on_error` that names that code no longer matches it). Without `save:`
+  there is no count on a seat that sends its images on the session: every
+  image delivered is listed. On Antigravity, whose images are read from the
+  session's folder, Nika keeps at most four and counts the files left as not
+  examined. Every path is judged
   before any file is written: `nika check` judges all four for a literal path
   (grant the directory, or the four files `--infer-permits` lists), refuses a
   computed `save:` path when `permits.fs.write` grants no path at all, and the
@@ -273,18 +350,47 @@ halftone:
   path, a `for_each` task that saves one path, or a save beside a
   `nika:write` of one of its files are refused (`NIKA-SEC-012`). Order them
   with `after:` or give each its own path.
-- Nika recognises the image tool of Codex. On another application,
+- The extension of the `save:` path names a type (`.png`, `.jpg` or `.jpeg`,
+  `.gif`, `.webp`, in any letter case), and each image's `mime_type` is read
+  from its bytes on every seat. An image of another type fails
+  `NIKA-INFER-006` before any file is written: Nika never converts the
+  bytes, so name the file after the type the seat draws. A path with another
+  extension, or none, names no type and is written as received.
+- Nika recognises the image tool of Codex and reads the images Antigravity
+  writes in its session's own folder. On another application,
   `images: { save: }` receives nothing: `nika check` does not block it, and
-  the run fails `NIKA-AGENT-007`.
+  the run fails `NIKA-AGENT-007`. On `claude-code`, the images come from the
+  tool Nika serves a task that declares `images.draw` (next point).
+- `images.draw: { model: "<provider>/<model>", max: 1..4 }` (since 0.127.0)
+  gives the agent an image tool that Nika itself serves. The model is a
+  literal whose provider is one `nika:image_generate` takes, and `max` is
+  the most images one attempt draws (1 when absent). On the `claude-code`
+  seat, each attempt opens one MCP server on the loopback interface, serving
+  one tool, `draw_image`, and stops it when the attempt ends. Each call runs
+  `nika:image_generate` once on that model, under the run's cost ceiling, so
+  `permits.tools` must admit `nika:image_generate`; it writes no file but
+  the task's `save:`. A seat that brings an image channel of its own
+  (`codex`, `antigravity`) keeps that one path: a draw declared there is
+  refused (`NIKA-INFER-006`).
 - `images:` belongs to a task on a seat. On an API or local model,
   `nika check` names it as a blocker and the run refuses it: there,
   `nika:image_generate` makes the images.
 
 A `schema:` on a seated `agent:` task is validated by Nika on the final
 message, and the validated object becomes the output (`message` under
-`images:`). There is no repair turn on a seat, because a new session would
-replay the agent's work: a final message that does not validate fails
-`NIKA-INFER-002`.
+`images:`). A final message that does not validate gets one repair prompt in
+the same session, which still holds the agent's work (since 0.126.0): the
+trace shows it as an `agent_nudge` with reason `schema_repair`, and it is
+one more prompt on your subscription. A repaired message that still does not
+validate fails `NIKA-INFER-002`.
+
+A seated `agent:` task can also send reference images with `vision:` (since
+0.127.0): 1 to 8 entries, each `{ source: file, path: <path> }`. Nika reads
+each file inside `permits.fs.read` before the session opens and sends the
+bytes unchanged with the session's first prompt only. A `source: url` entry,
+a file past 6 MiB (8 MiB together) or bytes that are not PNG, JPEG, GIF or
+WebP are refused before any prompt (`NIKA-INFER-006`), and so is `vision:`
+on an `agent:` task that runs on the engine's own loop.
 
 An `infer:` task over ACP (`run.access.protocol: acp`) runs one tool-free
 turn and carries:
@@ -347,6 +453,50 @@ The direct route still neither sends nor refuses `temperature`, `max_tokens`
 and `thinking`, and `nika check` does not flag them: declare an API route on
 a task that needs them.
 
+## The Antigravity seat
+
+Since 0.127.0, `run: { access: { via: antigravity, protocol: acp } }` or
+`--access antigravity` runs an `agent:` task on Google Antigravity, through
+its own ACP server (`agy acp`) and on the application's own sign-in.
+
+- **It is reached by its pin alone.** The model keeps its provider's name
+  (`gemini/<id>`), and a `gemini/…` model is never routed to this seat
+  without the pin. It is an `agent:` seat only: a run that asks it for an
+  `infer:` task is refused before its first task.
+- **Releases.** Nika accepts Antigravity 1.5 through every 1.x release
+  (measured on 1.5.22). An older `agy` has no `acp` subcommand and is
+  refused before any session.
+- **Sign-in.** `agy acp --login`. Antigravity has no local command that
+  states its sign-in, so Nika looks only for the file its ACP server keeps
+  once a sign-in method was used, never opens it and calls no service. A
+  sign-in that expired is reported by Antigravity when the session opens.
+- **Mode.** None is measured on this seat: Nika selects none, judges only
+  what Antigravity asks, and refuses a session whose current mode approves
+  on its own (`accept-edits`, `auto`).
+- **A turn Antigravity does not run.** Without a licence, on an exhausted
+  quota or on an overloaded model, Antigravity ends the turn as finished,
+  with no error, after one message that is its own notice. Nika reads that
+  turn from its result, never from its text: a turn that ends `end_turn` and
+  counts no token did not run, and the task fails `NIKA-INFER-001` with the
+  turn's text quoted. A plain `retry:` does not replay it;
+  `retry.on_codes: [NIKA-INFER-001]` does.
+- **Images.** Antigravity writes each image it draws in a folder that holds
+  that session's files alone. For a task that declares `images:`, Nika reads
+  that folder once the turns ran and before the session closes: only files
+  new to the turn, each a whole PNG, JPEG or WebP of at most 6 MiB, never
+  through a symbolic link. The seat draws JPEG and the bytes are never
+  converted, so declare `.jpg` under `save:`.
+- **A named agent.** `run.access.profile: draw` starts the ACP server as
+  `agy acp --agent draw`, so the session runs the agent whose definition is
+  named `draw` instead of the default one. The name is a kebab-case literal.
+  A profile is configuration, never a permission: `permits:` and `tools:`
+  bound the session as before. Any route other than Antigravity refuses a
+  declared profile before the first task (`NIKA-1800`). Antigravity does not
+  refuse a name it does not define: it runs its default agent with no error,
+  so `nika check` adds an `agent-profile` hint when no
+  `.agents/agents/<file>.md` or `.agents/agents/<folder>/agent.md` of the
+  project carries that `name:`.
+
 ## Ask a seat for its fast tier
 
 A workflow can ask its route how fast to serve, beside the model and the
@@ -388,8 +538,10 @@ It needs Codex installed and signed in, with its ACP adapter codex-acp 1.13.1.
   `fast-mode: on`, `standard` as `off`.
 - **The session decides whether the model offers a fast tier.** Codex lists
   the option only for a model that supports one. When the option is missing,
-  or the read-back does not hold the value, the task fails `NIKA-1805` before
-  any prompt is sent. Nika never serves `fast` at the regular tier.
+  or the read-back does not hold the value, the task fails `NIKA-INFER-001`
+  before any prompt is sent, with the class `selection` and the diagnostic
+  `NIKA-1805` under `error.details.access`. Nika never serves `fast` at the
+  regular tier.
 - **The binding is held for codex-acp 1.13.1.** Another release of the
   adapter refuses a declared tier until it is measured: install 1.13.1, or
   remove the key.
@@ -427,6 +579,10 @@ the run exits 1:
 `codex-acp` standing in for the application and listing no `fast-mode`
 option.</sub>
 
+That capture predates 0.126.0. Since that release the task fails
+`NIKA-INFER-001`, and `NIKA-1805` is its diagnostic under
+`error.details.access`.
+
 ### What the receipt says about the tier
 
 A file that declares `run.access` or `run.reasoning` leaves two rows in the
@@ -436,6 +592,9 @@ and the terminal event of each `infer:` or `agent:` task carry it.
 task that reached its route: for the model and the effort, the value asked,
 the option it travelled through, the value sent and the value the session
 read back. With a declared tier, the selection gains a `service_tier` block.
+With a declared profile, it keeps the name requested and the name sent under
+`profile`, and never claims the profile was applied, because the session
+reports no agent.
 Read it from the run's `--json` stream, or from its trace file under
 `.nika/traces/`, which holds the same lines:
 

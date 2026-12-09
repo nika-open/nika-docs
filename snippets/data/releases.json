@@ -3,6 +3,15 @@
   "repository": "nika-open/nika",
   "releases": [
     {
+      "tag": "v0.127.0",
+      "name": "v0.127.0",
+      "publishedAt": "2026-12-09T17:10:36Z",
+      "url": "https://github.com/nika-open/nika/releases/tag/v0.127.0",
+      "assetCount": 9,
+      "highlights": [],
+      "notesSha256": "63c3c2559d4bdfd02098600cff20aa81a1dc73d2e18e46a104182b7329c823d9"
+    },
+    {
       "tag": "v0.126.1",
       "name": "v0.126.1",
       "publishedAt": "2026-12-03T03:58:54Z",

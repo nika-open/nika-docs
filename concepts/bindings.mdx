@@ -158,6 +158,9 @@ operand taints the whole interpolation.
 Content fetched from the network never reaches a shell, whatever the
 channel: an `exec:` task downstream of a `nika:fetch` (or `nika:notify`) task
 is refused at check by the order law (`NIKA-SEC-015`), even through `stdin:`.
+Since 0.127.0 the law also refuses an `exec:` downstream of an `agent:` whose
+`tools:` reach the network, and judges a child workflow call as the tasks its
+child stands for.
 
 ```yaml
 pull_user_input:

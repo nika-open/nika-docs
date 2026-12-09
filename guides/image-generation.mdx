@@ -150,8 +150,12 @@ mean. Each response of a Gemini `n:` batch is billed on its own, and a render
 that fails after its provider billed (a later request of the batch, a decode,
 a save) keeps that spend.
 
-Any invoke tool reporting a top-level `cost_usd` in its structured output is
-metered the same way. A call with no price Nika can apply shows `null` —
+Since 0.127.0 a tool's own figure is spend only for the media builtins the
+engine bills: `nika:image_generate` and `nika:tts_generate` count their own
+`cost_usd`. A `cost_usd` in any other tool's output (an MCP tool's, or one a
+data builtin such as `nika:jq` passed on) stays in the task output unchanged
+and is not spend: it is not in the run's total and not counted against
+`--max-cost-usd`. A call with no price Nika can apply shows `null` —
 never an estimate dressed as truth.
 
 Under a cost cap (`--max-cost-usd`, a project `ceiling:` or a beat's
@@ -165,7 +169,7 @@ Under a cost cap (`--max-cost-usd`, a project `ceiling:` or a beat's
   per image: they run billed from the usage they report (`METERED` in
   `nika check`), and only a zero cap refuses them.
 - xAI images keep their `$0.02` floor per image and the spend xAI reports.
-- `gpt-image-1.5`, `gpt-image-1-mini` (which OpenAI shuts down on 2026-12-01)
+- `gpt-image-1.5`, `gpt-image-1-mini` (which OpenAI scheduled for shutdown on 2026-12-01)
   and any id the table does not list are refused before any request
   (`NIKA-1709`, or `NIKA-1704` when only the run decides the model): switch to
   `gpt-image-2` or a 2.5 model. Without a cap they run and count as unpriced

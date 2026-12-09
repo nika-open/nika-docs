@@ -49,7 +49,7 @@ files:
   evidence: "hand-pinned Node major for the local mint preview"
 - path: "AGENTS.md"
   class: authored
-  sha256: 7b3b50fd493d6252e7898c2498a0fcd7221cf802f151c0f3749938e763722867
+  sha256: cdf6f4ce83a164284ef305b95164d20438ce007bf296ac0f0b120f5ab00adb89
   evidence: "hand-written agent entry per the AGENTS.md convention · it STATES the projection rules the snippets follow"
 - path: "DEPLOY.md"
   class: authored
@@ -61,16 +61,16 @@ files:
   evidence: "its own header: 'Bump deliberately: edit this' · the rev the shared estate tool is mirrored from, and the INPUT the mirror gate compares against"
 - path: "LICENSE"
   class: pinned-copy
-  sha256: 8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
-  evidence: "verbatim GNU AGPL-3.0 text from the FSF, placed here byte for byte · no human in this repo wrote it, which is why it is not authored"
+  sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+  evidence: "verbatim Apache License 2.0 text from the ASF, placed here byte for byte · no human in this repo wrote it, which is why it is not authored"
   derivation:
-    tool: "hand-placed from the FSF canonical text"
+    tool: "hand-placed from the ASF canonical text"
     gate: "NONE — no step re-fetches the upstream text; the SPDX identifier in every source header is the only cross-check"
     inputs:
-    - "https://www.gnu.org/licenses/agpl-3.0.txt (GNU AGPL-3.0, verbatim)"
+    - "https://www.apache.org/licenses/LICENSE-2.0.txt (Apache License 2.0, verbatim)"
 - path: "README.md"
   class: authored
-  sha256: b6cde24a8c6f46177e7d845ed755737a91a5e5466289e966cb25e3fc9ee2c2c0
+  sha256: 71c9a8c2746be57cc1ebab08016f123bfa37d74e6c2549ab7feac857de0a2dca
   evidence: "prose entry surface · no generation marker"
 - path: "SECURITY.md"
   class: authored
@@ -88,7 +88,7 @@ files:
     - "scripts/release_catalog.py"
 - path: "docs.json"
   class: authored
-  sha256: 0b47a92e5e7a076864d50c0349b4eaf3a686328bc956be90b4033adcdd05c376
+  sha256: 1404abdf6feae4b1ea577cb978e7cfd42230902f6fec113295b67c70946c1bf6
   evidence: "hand-written Mintlify config (nav + theme + metadata) · no generation marker"
   note: "theme colors follow the nika-spec design-tokens SSOT — advisory parity gate: gate.yml step 'docs.json theme parity vs the design-tokens SSOT (advisory)' (continue-on-error)"
 - path: "global.css"
@@ -225,7 +225,7 @@ files:
     - "nika-open/nika-estate@<ESTATE_PIN>:scripts/estate.py"
 - path: "scripts/estate_rules.py"
   class: authored
-  sha256: dce3a9436e3f21d3585e6fb2becdb50669ea7cec9a764d7935846a25027960d4
+  sha256: 81927db921073b356428cb47fc2abf832c7e17d962f4d34d63a0442fd5aa9ae3
   evidence: "hand-written per-repo estate rules (this file) · the tool is shared, these declarations are ours"
 - path: "scripts/link-audit.py"
   class: authored
@@ -266,7 +266,7 @@ files:
     - "nika-open/nika-spec canon.yaml (the Nika language single source of truth)"
 - path: "snippets/_ecosystem.mdx"
   class: authored
-  sha256: 934814ebe7f0b62babfe2154da5d3e10448a67e79096d59b0dd39da25c0fd64a
+  sha256: 4d36af5fdc3ff3bf38fdaaaf4d658380a6a573bf4190f60e768a26b14f75486e
   evidence: "its own header: 'Edit HERE, never per-page' — the one hand-edited snippet (a single-source link mesh, not a projection)"
 - path: "snippets/_showcase.mdx"
   class: generated
@@ -296,7 +296,7 @@ patterns:
 - glob: "**.mdx"
   class: authored
   match_count: 299
-  aggregate_sha256: 39f38cb80ac65f6ba67513f1493ed0e5dd6a1f3948086014b5d4460de1c53122
+  aggregate_sha256: 4f07931d3e70a6c6832953ef1def7185d41887b2914458a7529fe9d0b506512a
   evidence: "hand-written MDX page (frontmatter + prose · no generation marker · volatile counts import the generated snippets per AGENTS.md rule 1)"
 - glob: "videos/**"
   class: authored

@@ -62,10 +62,10 @@ Each seat needs its adapter, a separate npm package, on your `PATH`:
 | `claude-code` | `claude-agent-acp` | `npm i -g @agentclientprotocol/claude-agent-acp` | 0.23 and later in the 0.x line |
 
 - **Give Codex's adapter its version.** Without one, npm installs a 2.x
-  release, which the seat does not accept: the task is unavailable
-  (`NIKA-1803`) and the message names the release to install. 1.13.1 is the
-  release the `codex` row of [the table below](#what-permits-does-not-cover)
-  was measured on.
+  release, which the seat does not accept: the seat is unavailable
+  (diagnostic `NIKA-1803`) and the message names the release to install.
+  1.13.1 is the release the `codex` row of
+  [the table below](#what-permits-does-not-cover) was measured on.
 - **A release the seat accepts but was not measured on still runs.** Nika
   selects the same mode and reads it back. The `why` of the session's
   `permit_checked` then names the release that was measured and the one the

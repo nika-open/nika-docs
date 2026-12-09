@@ -336,12 +336,13 @@ reaches any sink without a matching `egress:` entry is refused
 - `unsafe_code = "forbid"` workspace-wide · zero `.unwrap()` in `src/` (CI-enforced)
 - `cargo deny` on every PR · `cargo audit` on every dependency change
 - Sealed kernel traits · external code cannot impersonate engine I/O
-- An AGPL engine of {STATUS.cratesAdmitted} admitted crates plus
+- An open-source engine of {STATUS.cratesAdmitted} admitted crates plus
   {STATUS.wipCrates.length} still pre-admission, some of which ship in the
   binary (the Session, the terminal workspace, `nika serve`)
 - Every release ships SHA256 sums, a GitHub build attestation and SLSA
   provenance ([Verify a download](/getting-started/installation#verify-a-download))
-- AGPL-3.0-or-later · the source travels with the binary, always auditable
+- Apache-2.0 from 0.127.0 (earlier versions stay under AGPL-3.0-or-later) ·
+  the source of every release is public, always auditable
 
 ## Reporting a vulnerability
 

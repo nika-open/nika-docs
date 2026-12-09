@@ -21,7 +21,7 @@
 <p align="center">
   <a href="https://docs.nika.sh"><img src="https://img.shields.io/badge/docs-docs.nika.sh-2650ff.svg" alt="Read the docs at docs.nika.sh"></a>
   <a href="https://github.com/nika-open/nika-docs/actions/workflows/gate.yml"><img src="https://github.com/nika-open/nika-docs/actions/workflows/gate.yml/badge.svg?branch=main" alt="Docs gate status"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg" alt="AGPL-3.0-or-later"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
 <p align="center">
@@ -294,7 +294,7 @@ maintained by hand, and they are not evidence about the released binary.
 <summary><b>Writing style</b></summary>
 
 - **Headings** in sentence case, never title case.
-- **Voice:** direct, technical, AGPL-proud, never try-hard.
+- **Voice:** direct, technical, open-source-proud, never try-hard.
 - **Vocabulary**: say what a reader can do with the released binary; name
   the version a capture comes from; never promise a future release.
 - **The butterfly** 🦋 appears once, in the closing line of
@@ -435,12 +435,13 @@ response times.
 
 ## License
 
-The documentation is licensed `AGPL-3.0-or-later`, like the engine
-([LICENSE](LICENSE)). The language specification is Apache-2.0, in
-[nika-spec](https://github.com/nika-open/nika-spec).
+The documentation is licensed `Apache-2.0` ([LICENSE](LICENSE)), like the
+engine and the language specification
+([nika-spec](https://github.com/nika-open/nika-spec)). Nika is under Apache-2.0
+from 0.127.0; earlier versions stay under AGPL-3.0-or-later.
 
 <p align="center">
   <sub>Start from a template: <a href="https://github.com/nika-open/nika-actions-starter">nika-actions-starter</a> (workflow + editor wiring + CI receipts)<br>
-  Docs: <a href="https://docs.nika.sh">docs.nika.sh</a> · Engine (AGPL-3.0): <a href="https://github.com/nika-open/nika">nika</a><br>
+  Docs: <a href="https://docs.nika.sh">docs.nika.sh</a> · Engine (Apache-2.0): <a href="https://github.com/nika-open/nika">nika</a><br>
   🦋 Nika is created and maintained by Thibaut Mélen (<a href="https://github.com/ThibautMelen">@ThibautMelen</a>) · <a href="https://supernovae.studio">SuperNovae Studio</a></sub>
 </p>

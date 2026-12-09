@@ -172,8 +172,8 @@ which every beat has):
   times its text. A paid call the table cannot price is refused with
   `NIKA-1709` before the run starts, and no request is sent: OpenAI's default
   voice `gpt-4o-mini-tts` (OpenAI prices it per token, and its speech response
-  reports no usage), `gpt-image-1.5` and `gpt-image-1-mini` (which OpenAI shuts
-  down on 2026-12-01), and any model id the table does not list, in the
+  reports no usage), `gpt-image-1.5` and `gpt-image-1-mini` (which OpenAI
+  scheduled for shutdown on 2026-12-01), and any model id the table does not list, in the
   workflow itself or in a child or grandchild workflow it calls.
 - **Billed from usage only.** `gpt-image-2.5-sunburst` and
   `gpt-image-2.5-flare` publish no price per image, and speech whose text only
@@ -263,6 +263,34 @@ media: `nika arm` shows such a beat `UNREADY` with `NIKA-1709`
 call instead: `model: tts-1` or `tts-1-hd`, a priced ElevenLabs model or the
 `system` voice for speech, `gpt-image-2` or a GPT Image 2.5 model for images,
 or `local` / `mock`.
+
+## MCP calls: named, never yet priced
+
+Since 0.127.0 `nika check` reads what each `mcp:` call costs when it reads
+the project's `.nika/mcp_servers.json`. The cost envelope lists every call a
+task makes to a server the registry names, each priced, declared free,
+unpriced, or local when the server's sandbox leaves it no network. The calls
+stay outside the token totals, as paid media does, the COST rung adds an
+`mcp` row, and an unpriced call never reads `$0`. The engine ships no MCP
+price yet, so today a call reads local or unpriced.
+
+Under a cap (`--max-cost-usd`, a project `ceiling:` or a beat's `plafond:`),
+an MCP call with no known price is not counted: the cap bounds what Nika can
+price. The call runs, counts as unpriced, and what the service bills comes
+on top. `nika run` names these calls before it starts, a server granted no
+network aside, and a total beside them reads as a floor (`≥`). Bound a
+fan-out over a billed tool yourself, with `for_each.max_items`.
+
+After the run, a task whose call reached a remote server, or a stdio server
+the engine's own jail does not cut from the network, names
+`cost_unpriced: missing_catalog_price`, and the settlement counts the call
+outside the total: it reads `partially_priced`, with a total that is a
+floor, or `unpriced`, with no total at all, when no other call was priced.
+Neither is a proven figure. A
+stdio server with no `network` grant in a jail that leaves it no network at
+all names `cost_unpriced: local_tool`; today only bubblewrap on Linux is
+such a jail, so on macOS every MCP server reads unpriced. A failed call that
+certainly reached no server counts nothing.
 
 ## After the run: the totals stay honest
 

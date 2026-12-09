@@ -9,7 +9,8 @@ icon: "fire-extinguisher"
 > parallel, a typed timeline, then the honest part: `nika:wait` a settle
 > window, re-poll the status API, and `nika:assert` refuses to draft a
 > « resolved » postmortem while prod still burns. `after: { save: terminal }`
-> sends the armed on-call ping NO MATTER WHAT happened to the draft.
+> sends the armed on-call ping NO MATTER WHAT happened to the draft of an
+> approved run.
 
 ## The job
 
@@ -57,7 +58,9 @@ flowchart TD
   recheck --> confirmed
   timeline --> postmortem
   confirmed -.->|success| postmortem
+  approve --> save
   postmortem --> save
+  approve --> alert
   save --> alert
   save -.->|terminal| alert
   classDef infer fill:#5b8cff22,stroke:#5b8cff,color:#5b8cff
@@ -296,7 +299,9 @@ tasks:
 
   save:
     with:
+      go: ${{ tasks.approve.output }}   # every effect reads the decision
       postmortem: ${{ tasks.postmortem.output }}
+    when: ${{ with.go == true }}
     invoke:
       tool: "nika:write"
       args:
@@ -304,11 +309,12 @@ tasks:
         content: "${{ with.postmortem }}"
         create_dirs: true
 
-  # ── the record · lands on EVERY outcome, including the refused one ──
+  # ── the record · one per approved run ──
   #
-  # `after: {save: terminal}` admits all four settled states, so this task runs
-  # when the draft lands AND when `confirmed` refused it and `save` was
-  # cancelled — which is precisely the outcome on-call needs to hear about.
+  # `after: {save: terminal}` admits all four settled states: this task runs when
+  # the draft lands AND when `confirmed` refused it and `save` was cancelled,
+  # which is the outcome on-call needs to hear about. The edge says WHEN to look;
+  # `go` reads the answer and says WHETHER: a « no » sends nothing.
   # It rides `terminal`, not `unwind`: cleanup errors are LOGGED and DO
   # NOT PROPAGATE (03 §unwind · best-effort lane), so a webhook that dies
   # on that edge dies in silence — measured, the run stays green with nothing
@@ -318,8 +324,9 @@ tasks:
       save: terminal
     with:
       armed: ${{ inputs.alert }}
+      go: ${{ tasks.approve.output }}
       outcome: ${{ tasks.save.status }}   # observe WHAT happened · same pass-set as the after edge
-    when: ${{ with.armed == true }}       # OFF by default · a rehearsal touches no webhook
+    when: ${{ with.armed == true && with.go == true }}   # OFF by default · a rehearsal touches no webhook
     invoke:
       tool: "nika:notify"
       args:
@@ -353,10 +360,12 @@ outputs:
     rehearsal can reach the draft; point `--var status_url=` at your status
     API for the real check.
   </Step>
-  <Step title="The ping always reports">
+  <Step title="The ping reports every approved run">
     Armed with `--var alert=true`, `alert` fires on the `terminal` edge of
     `save`, whether the draft landed, failed or was cancelled, and its
-    message carries `${{ tasks.save.status }}`. A task that must fail loudly
+    message carries `${{ tasks.save.status }}`. Since 0.127.0 `save` and
+    `alert` also read the gate's answer (`go`): a « no » writes nothing and
+    sends nothing. A task that must fail loudly
     rides `terminal`, not `unwind`: unwind errors are logged and do not
     propagate.
   </Step>
@@ -416,9 +425,9 @@ outputs:
 
 - Pull the incident channel export as a fourth evidence source and let the timeline cite humans, not just machines.
 - Auto-file the retro: `nika:fetch method: POST` to your calendar/issue API with `${{ tasks.timeline.output.events[0].at }}` as the anchor.
-- Track MTTR over time: the always-fires `alert` stream is already your dataset.
+- Track MTTR over time: the `alert` stream of approved runs is already your dataset.
 
 <Card title="Next · CEO Monday brief" icon="briefcase" href="/examples/ceo-monday-brief">
   The closer: a three-branch gather, jq arithmetic, one human decision
-  at the root, and a ping that reports every outcome.
+  at the root, and a ping that reports every approved brief.
 </Card>

@@ -82,7 +82,8 @@ reaches and counts a connection fetch as private data for the lethal
 trifecta unless the connection declares `reads_private: false`.
 
 A workflow's connections come from the nearest `nika.yaml` from the workflow
-file's own directory up, at check and at run alike.
+file's own directory up, at check and at run alike. That start point differs
+from the one described below, which begins at the current working directory.
 
 ## Discover the governing file
 

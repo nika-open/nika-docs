@@ -59,8 +59,8 @@ task needs a one-shot, tool-free answer, which only the four seats marked
 `yes` are admitted for. With `--access <seat>`, every model in the file
 goes to that seat, and only the run proves the seat can serve it.
 
-`--access harness` and a plan that names no seat never pick OpenCode: with
-OpenCode the only ready seat, the run is refused and names
+`--access harness` and a plan that names no seat never pick OpenCode. With
+OpenCode the only ready seat, `--access harness` is refused and names
 `--access opencode`. A Gemini CLI seat ranks after every other ready seat
 wherever a default reads the seat order; alone, it is still picked, and a
 named `--access gemini-cli` runs as before. Antigravity accepts releases 1.5
@@ -80,12 +80,13 @@ nika run flow.nika --access codex
 that is missing, signed out or unfit for an `infer:` task is named before
 anything runs. On every `agent:` task a seat will run, `nika check` also
 prints a `[harness]` hint: what `permits:` does not cover on that seat
-(`nika explain harness`). Two more hints name a refusal before any run: a
-file with an `agent:` task on the Codex seat, checked in a folder whose path
-up to its repository root holds a `.codex` entry, gets the `codex-project`
-hint naming that entry, and a declared `run.access.profile` that no agent
-definition of the project carries gets the `agent-profile` hint
-([below](#the-antigravity-seat)).
+(`nika explain harness`). Two more hints speak before any run. A file with
+an `agent:` task on the Codex seat, checked in a folder whose path up to its
+repository root holds a `.codex` entry, gets the `codex-project` hint naming
+the entry the seat would refuse the session for. A declared
+`run.access.profile` that no agent definition of the project carries gets
+the `agent-profile` hint, because Antigravity would run its default agent
+with no error ([below](#the-antigravity-seat)).
 
 Codex, Claude Code, OpenCode and GitHub Copilot CLI name themselves on
 `initialize`, the first answer of an ACP session. A task on one of these
@@ -93,7 +94,7 @@ seats starts the adapter once and judges that answer before `session/new`:
 the adapter's name, and its release against the seat's version pin. An
 adapter that does not answer within 30 seconds, exits before answering,
 answers as another program or sits outside its pin is unavailable
-(`NIKA-1803`) and is not retried. `nika doctor` asks
+(diagnostic `NIKA-1803`) and is not retried. `nika doctor` asks
 `initialize` on its own to print the adapter's release, and the `ACCESS` row
 of `nika check` reads only whether the application is installed and, where
 the seat has a sign-in, signed in (by its login command or its sign-in
@@ -129,8 +130,11 @@ holds the session with two levers.
   implement). A rejected model or an exhausted retry limit then fails the task
   with the harness's own error, instead of succeeding with that error as its
   answer. The task's code is `NIKA-INFER-001`, the one `retry.on_codes` and
-  `on_error.on_codes` can name; `NIKA-1804` and `NIKA-1805` are diagnostics
-  that `nika explain` describes, never a task's code. A failure the harness
+  `on_error.on_codes` can name; `NIKA-1803`, `NIKA-1804` and `NIKA-1805` are
+  diagnostics that `nika explain` describes, never the code of a task that
+  fails on a seat. (A run refused before its first task has no task, so its
+  refusal carries the number itself, and a task that calls a child workflow
+  refused that way fails with the child's number.) A failure the harness
   offers to retry is transient, so `retry:` may replay the task. One that
   answers `auth_required` is a refused account (its sign-in has expired or
   was revoked, or its plan or client is not served): final, never retried.
@@ -269,8 +273,9 @@ Each harness `agent:` task journals:
   digest and size of the bytes, the path the harness reported (never opened)
   and, under `images: { save: }`, the `saved_path` Nika wrote. An image read
   from Antigravity's session folder carries `source: seat_session_folder`;
-- on Antigravity, one `agent_image_folder_read` per attempt whose session
-  opened (since 0.127.0): the read's state, its counts and its first 16
+- on Antigravity, for a task that declares `images:`, one
+  `agent_image_folder_read` per attempt whose session opened (since
+  0.127.0): the read's state, its counts and its first 16
   skipped entries, never a path, the session id or the home;
 - one `agent_image_request_observed` right after the row of a call that made
   an image (since 0.127.0): what the seat said it asked its image tool, up
@@ -323,7 +328,10 @@ halftone:
   `NIKA-AGENT-007` on every seat before any file is written (on Codex it
   failed `NIKA-INFER-001` before 0.127.0, so a `retry.on_codes` or
   `on_error` that names that code no longer matches it). Without `save:`
-  there is no count: every image the session delivered is listed. Every path is judged
+  there is no count on a seat that sends its images on the session: every
+  image delivered is listed. On Antigravity, whose images are read from the
+  session's folder, Nika keeps at most four and counts the files left as not
+  examined. Every path is judged
   before any file is written: `nika check` judges all four for a literal path
   (grant the directory, or the four files `--infer-permits` lists), refuses a
   computed `save:` path when `permits.fs.write` grants no path at all, and the
@@ -523,8 +531,10 @@ It needs Codex installed and signed in, with its ACP adapter codex-acp 1.13.1.
   `fast-mode: on`, `standard` as `off`.
 - **The session decides whether the model offers a fast tier.** Codex lists
   the option only for a model that supports one. When the option is missing,
-  or the read-back does not hold the value, the task fails `NIKA-1805` before
-  any prompt is sent. Nika never serves `fast` at the regular tier.
+  or the read-back does not hold the value, the task fails `NIKA-INFER-001`
+  before any prompt is sent, with the class `selection` and the diagnostic
+  `NIKA-1805` under `error.details.access`. Nika never serves `fast` at the
+  regular tier.
 - **The binding is held for codex-acp 1.13.1.** Another release of the
   adapter refuses a declared tier until it is measured: install 1.13.1, or
   remove the key.

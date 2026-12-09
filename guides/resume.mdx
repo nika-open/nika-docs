@@ -347,10 +347,14 @@ ask, never an `--answer` or a manual resume. A workflow that calls a child
 workflow, or whose model is an expression, keeps no record.
 
 - **What a record binds.** The workflow, the gate, what the gate showed, the
-  files the workflow can read and the operator who granted it. It expires
-  within 31 days, and a new grant for the same gate revokes the one before
-  it. `nika consent list` shows the project's records and their state, and
-  `nika consent revoke <id>` takes one back.
+  files the workflow can read and the operator who granted it. A new grant
+  for the same gate revokes the one before it. `nika consent list` shows
+  the project's records and their state, and `nika consent revoke <id>`
+  takes one back.
+- **How long it lasts.** 31 days by default, and never more:
+  `--expires-in <duration>` (`45s`, `30m`, `12h`, `7d`) sets a shorter life.
+  Every kept record is held at the *sends out* level or above, which always
+  keeps its expiry, so `--no-expiry` is refused.
 - **Where it applies.** A fresh `nika run` or an armed beat passes a confirm
   gate on the record, and the lowest ceiling of the records in use caps the
   run. A supplied answer, a `default:`, a `choice` or `input` gate, a gate

@@ -11,8 +11,9 @@ import { STATUS } from "/snippets/_status-snapshot.mdx";
 Experimental. Engine {STATUS.version} ships the adapters in the default CLI
 build (`default = ["access-harness"]` in
 [`nika-cli` at `v0.123.0`](https://github.com/nika-open/nika/blob/v0.123.0/crates/nika-cli/Cargo.toml#L72)).
-You still need the harness **installed and signed in**, and a `model:`
-that seat can serve. `nika doctor` listing a CLI is detection, not a
+You still need the harness **installed and signed in**, its ACP adapter for
+Codex and Claude Code ([below](#the-adapter-codex-and-claude-code-need)), and
+a `model:` that seat can serve. `nika doctor` listing a CLI is detection, not a
 completed generation. Retired ACP wrapper ids (`claude-agent-acp` ·
 `codex-acp`) are not seats and refuse with `NIKA-1802`.
 The OpenCode seat is the exception: it needs no sign-in, and `nika check`
@@ -73,6 +74,28 @@ through every 1.x (measured on 1.5.22), signs in with `agy acp --login` and
 runs through its own ACP server (`agy acp`).
 
 Classes also pin: `local` · `mock` · `harness` · `oauth` · `api`.
+
+### The adapter Codex and Claude Code need
+
+Codex and Claude Code do not speak the Agent Client Protocol themselves.
+Each seat needs its adapter, a separate npm package, on your `PATH`:
+
+| Seat | Adapter | Install | Releases the seat accepts |
+|---|---|---|---|
+| `codex` | `codex-acp` | `npm i -g @agentclientprotocol/codex-acp@1.13.1` | 0.16 up to the last 1.x |
+| `claude-code` | `claude-agent-acp` | `npm i -g @agentclientprotocol/claude-agent-acp` | 0.23 and later in the 0.x line |
+
+- **Give Codex's adapter its version.** Without one, npm installs a 2.x
+  release, which the seat does not accept: the seat is unavailable
+  (diagnostic `NIKA-1803`) and the message names the release to install.
+  1.13.1 is the release the `codex` row of
+  [the table below](#what-permits-does-not-cover) was measured on.
+- **A release the seat accepts but was not measured on still runs.** Nika
+  selects the same mode and reads it back. The `why` of the session's
+  `permit_checked` then names the release that was measured and the one the
+  adapter reports.
+- **The application without its adapter is not a ready seat.** The message
+  names the package to install.
 
 ## Check, then run
 

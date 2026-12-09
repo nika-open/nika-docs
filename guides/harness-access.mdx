@@ -61,7 +61,10 @@ goes to that seat, and only the run proves the seat can serve it.
 
 `--access harness` and a plan that names no seat never pick OpenCode. With
 OpenCode the only ready seat, `--access harness` is refused and names
-`--access opencode`. A Gemini CLI seat ranks after every other ready seat
+`--access opencode`. `nika check` refuses an `opencode/…` model, which this
+build does not resolve, so name the seat and leave the model to OpenCode: the
+check then passes, with a `MODELS` warning that no `model:` reaches the task.
+A Gemini CLI seat ranks after every other ready seat
 wherever a default reads the seat order; alone, it is still picked, and a
 named `--access gemini-cli` runs as before. Antigravity accepts releases 1.5
 through every 1.x (measured on 1.5.22), signs in with `agy acp --login` and

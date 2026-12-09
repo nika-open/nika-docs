@@ -51,10 +51,13 @@ Three surfaces sound like servers but accept different clients.
 The contract has no `POST /v1/run` or schedule backfill route, and no artifact
 upload or deletion.
 `GET /v1/jobs/{id}/trace/verify` answers in the CLI's words, lower case: `ok`
-(intact, but unsigned or sealed with a key the server does not weigh: `reason`
-reads `unsealed` or `unattributable`), `sealed`, `anchored` and `replayed`
-hold; `incomplete`, `tampered` and `broken` do not; `unavailable` means the
-server holds no journal for that job. Without a query it verifies the latest
+(intact but unsigned: `reason` reads `unsealed`), `sealed`, `anchored` and
+`replayed` hold; `incomplete`, `tampered` and `broken` do not; `unavailable`
+means the server holds no journal for that job. Read `exit` with the word: a
+seal whose signature does not verify still reads `ok`, with `exit` 2 and
+`reason` `forged`, and a seal by a key the server cannot attribute reads `ok`,
+with `exit` 3 and `reason` `unattributable`, its signature not judged.
+Without a query it verifies the latest
 attempt; `?attempt=N` verifies attempt `N` (`400 invalid_trace_query` for any
 other query, `404 attempt_not_found` for an attempt the job has not taken).
 Both artifact routes answer only for a settled job whose journal verifies

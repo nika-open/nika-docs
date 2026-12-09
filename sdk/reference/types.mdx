@@ -363,8 +363,9 @@ interface NikaTraceVerifyResult {
                      // nika serve: 'ok' · 'sealed' · 'anchored' · 'replayed' (hold)
                      //             'incomplete' · 'tampered' · 'broken' (do not) · 'unavailable'
                      //             refusals: 'unchained' · 'empty' · 'unreadable' · 'refused' · 'line-over-long' · 'unknown'
-  reason?: string    // 'receipt_mismatch' · 'unsealed' · 'sealed' · 'trace_journal_unavailable' …
+  reason?: string    // 'receipt_mismatch' · 'unsealed' · 'sealed' · 'forged' · 'trace_journal_unavailable' …
   trace_id?: string
+  exit?: number      // nika serve: the verifier's exit class, 0 when the tier holds
   exitCode?: number
   output?: string
   [key: string]: unknown
@@ -377,9 +378,12 @@ read). Over HTTP it is the CLI verifier's tier in lower case: `ok` means intact
 but unsigned (`reason: 'unsealed'`), and `unavailable` means the server holds
 no journal for the job. The published {SDK.sourceVersion} declarations list the same
 words, with the CLI verifier's refusal classes (`unchained` · `empty` ·
-`unreadable` · `refused` · `line-over-long` · `unknown`), and over HTTP a
-verdict that holds always carries its seal tier as `reason` (`sealed` or
-`unsealed`). [Receipts](/sdk/runtime/receipts) has the measured table.
+`unreadable` · `refused` · `line-over-long` · `unknown`). Over HTTP, `exit` is
+the verifier's exit class, 0 when the tier holds, and a tier that holds
+carries its seal tier as `reason` (`sealed` or `unsealed`). A seal whose
+signature does not verify still reads `ok`, with `exit` 2 and
+`reason: 'forged'`; since 0.127.0, `verified` is then false.
+[Receipts](/sdk/runtime/receipts) has the measured table.
 
 ## Errors
 

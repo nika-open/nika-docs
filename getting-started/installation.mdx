@@ -376,7 +376,7 @@ it never prints a key's value.
   | `~/.nika/keys/` | `nika key init`, `nika key align` on Linux | run-signing keys (private key mode `0600`) |
   | `~/.nika/models/` | `nika model pull` | downloaded model files |
   | `~/.nika/approval-claims/` | runs with a human gate | which approvals were already used |
-  | `~/.nika/guard/` | `nika mcp approve`, `nika consent grant`, a run refused `NIKA-1713` (since 0.127.0) | one owner-only folder per project root: the approval on record for the project's MCP servers, the operator's copy of its standing consent records, and the hold on a project file that a refused run found changed |
+  | `~/.nika/guard/` | `nika mcp approve`, `nika consent grant` and `revoke`, a run of a workflow whose confirm gate can keep a yes, a run refused `NIKA-1713` (since 0.127.0) | one owner-only folder per project root: the approval on record for the project's MCP servers, the key its standing consent records hash their values with and the operator's copy of those records, and the hold on a project file that a refused run found changed |
   | `~/.nika/bin/nika` | the install script, without Homebrew | the binary |
 
 - **In a project directory:** `.nika/traces/` (run records) and other

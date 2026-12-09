@@ -284,8 +284,9 @@ fan-out over a billed tool yourself, with `for_each.max_items`.
 After the run, a task whose call reached a remote server, or a stdio server
 the engine's own jail does not cut from the network, names
 `cost_unpriced: missing_catalog_price`, and the settlement counts the call
-outside the total: the total reads as a floor, `partially_priced`, or
-`unpriced` when no other call was priced, never a proven figure. A
+outside the total: it reads `partially_priced`, with a total that is a
+floor, or `unpriced`, with no total at all, when no other call was priced.
+Neither is a proven figure. A
 stdio server with no `network` grant in a jail that leaves it no network at
 all names `cost_unpriced: local_tool`; today only bubblewrap on Linux is
 such a jail, so on macOS every MCP server reads unpriced. A failed call that

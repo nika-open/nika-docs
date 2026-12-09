@@ -92,9 +92,11 @@ Codex, Claude Code, OpenCode and GitHub Copilot CLI name themselves on
 `initialize`, the first answer of an ACP session. A task on one of these
 seats starts the adapter once and judges that answer before `session/new`:
 the adapter's name, and its release against the seat's version pin. An
-adapter that does not answer within 30 seconds, exits before answering,
-answers as another program or sits outside its pin is unavailable
-(diagnostic `NIKA-1803`) and is not retried. `nika doctor` asks
+adapter that exits before answering, answers as another program or sits
+outside its pin is unavailable (diagnostic `NIKA-1803`) and is not retried.
+One that does not answer `initialize` in time, 30 seconds by default, is
+unanswered, never absent: a session failure (diagnostic `NIKA-1804`) that a
+task's plain `retry:` replays. `nika doctor` asks
 `initialize` on its own to print the adapter's release, and the `ACCESS` row
 of `nika check` reads only whether the application is installed and, where
 the seat has a sign-in, signed in (by its login command or its sign-in
@@ -571,6 +573,10 @@ the run exits 1:
 <sub>Captured offline from nika 0.124.2 on `fast-brief.nika`, a scripted
 `codex-acp` standing in for the application and listing no `fast-mode`
 option.</sub>
+
+That capture predates 0.126.0. Since that release the task fails
+`NIKA-INFER-001`, and `NIKA-1805` is its diagnostic under
+`error.details.access`.
 
 ### What the receipt says about the tier
 

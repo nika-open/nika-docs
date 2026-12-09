@@ -20,7 +20,8 @@ The tables below are the specification's registry. The reference engine adds
 two kinds of codes on top of it:
 
 - **Runtime codes** `NIKA-<NNNN>`: `17xx` for admission and budget
-  (`NIKA-1708` a missing required input, `NIKA-1709` a run refused before it
+  (`NIKA-1708` a missing required input, the one runtime code the tables
+  list too, `NIKA-1709` a run refused before it
   starts because its cost floor exceeds the budget or a paid image or speech
   call has no price under a cap, `NIKA-1704` a budget stop mid-run or a paid
   media call refused just before its request, `NIKA-1707` a run whose check
@@ -35,13 +36,12 @@ two kinds of codes on top of it:
   `NIKA-1805` also a `service_tier` the session cannot confirm before the
   prompt; `NIKA-1806` a pause on an agent application's question).
   `nika explain NIKA-1709` teaches each one.
-- **Engine-specific codes** outside the spec registry. `NIKA-MCP-004` (an
+- **Engine codes the tables below do not list.** `NIKA-MCP-004` (an
   untrusted `.nika/mcp_pins.json`) prints its remedy, and `nika explain`
   answers it, `nika mcp approve <server>` included. The message itself
   explains others, such as `NIKA-REG-005` (a registry index this engine
   cannot read). The other MCP refusals (`NIKA-MCP-003`, and `NIKA-MCP-005`
-  to `NIKA-MCP-007`) are in the registry as of 0.127.0: the tables below
-  describe them.
+  to `NIKA-MCP-007`) are in the tables as of 0.127.0.
 
 <Info>
   **Canonical source:** [`spec/05-errors.md`](https://github.com/nika-open/nika-spec/blob/main/spec/05-errors.md)

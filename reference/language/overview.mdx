@@ -17,7 +17,7 @@ This reference is generated from the specification schema. Fields with the same 
 | --- | --- |
 | [const](/reference/language/words/const) | / |
 | [inputs](/reference/language/words/inputs) | / |
-| [model](/reference/language/words/model) | / · /$defs/agent · /$defs/infer |
+| [model](/reference/language/words/model) | / · /$defs/agent · /$defs/agent/properties/images/properties/draw · /$defs/infer |
 | [nika](/reference/language/words/nika) | / |
 | [outputs](/reference/language/words/outputs) | / |
 | [permits](/reference/language/words/permits) | / |
@@ -62,28 +62,30 @@ This reference is generated from the specification schema. Fields with the same 
 | [command](/reference/language/words/command) | /$defs/exec |
 | [cwd](/reference/language/words/cwd) | /$defs/exec |
 | [decode](/reference/language/words/decode) | /$defs/exec |
+| [draw](/reference/language/words/draw) | /$defs/agent/properties/images |
 | [enabled](/reference/language/words/enabled) | /$defs/infer/properties/thinking |
 | [env](/reference/language/words/env) | /$defs/exec · /properties/permits |
 | [file](/reference/language/words/file) | /$defs/promptText/oneOf/1 · /$defs/schemaContract/oneOf/0 |
 | [images](/reference/language/words/images) | /$defs/agent |
+| [max](/reference/language/words/max) | /$defs/agent/properties/images/properties/draw · /$defs/typeExpr/oneOf/2/properties/integer · /$defs/typeExpr/oneOf/2/properties/number |
 | [max_tokens](/reference/language/words/max_tokens) | /$defs/infer |
 | [max_tokens_total](/reference/language/words/max_tokens_total) | /$defs/agent |
 | [max_turns](/reference/language/words/max_turns) | /$defs/agent |
-| [path](/reference/language/words/path) | /$defs/infer/properties/vision/items · /properties/secrets/additionalProperties |
+| [path](/reference/language/words/path) | /$defs/agent/properties/vision/items · /$defs/infer/properties/vision/items · /properties/secrets/additionalProperties |
 | [prompt](/reference/language/words/prompt) | /$defs/agent · /$defs/infer |
 | [save](/reference/language/words/save) | /$defs/agent/properties/images |
 | [schema](/reference/language/words/schema) | /$defs/agent · /$defs/infer |
 | [shell](/reference/language/words/shell) | /$defs/exec |
 | [skills](/reference/language/words/skills) | /$defs/agent |
-| [source](/reference/language/words/source) | /$defs/infer/properties/vision/items · /properties/secrets/additionalProperties · /properties/secrets/additionalProperties/allOf/0/if |
+| [source](/reference/language/words/source) | /$defs/agent/properties/vision/items · /$defs/agent/properties/vision/items/allOf/0/if · /$defs/agent/properties/vision/items/allOf/1/if · /$defs/infer/properties/vision/items · /properties/secrets/additionalProperties · /properties/secrets/additionalProperties/allOf/0/if |
 | [stdin](/reference/language/words/stdin) | /$defs/exec |
 | [system](/reference/language/words/system) | /$defs/agent · /$defs/infer |
 | [temperature](/reference/language/words/temperature) | /$defs/agent · /$defs/infer |
 | [thinking](/reference/language/words/thinking) | /$defs/infer |
 | [tool](/reference/language/words/tool) | /$defs/invoke |
 | [tools](/reference/language/words/tools) | /$defs/agent · /properties/permits |
-| [url](/reference/language/words/url) | /$defs/infer/properties/vision/items |
-| [vision](/reference/language/words/vision) | /$defs/infer |
+| [url](/reference/language/words/url) | /$defs/agent/properties/vision/items · /$defs/infer/properties/vision/items |
+| [vision](/reference/language/words/vision) | /$defs/agent · /$defs/infer |
 | [workflow](/reference/language/words/workflow) | /$defs/invoke |
 
 ## Retries and recovery
@@ -123,7 +125,8 @@ This reference is generated from the specification schema. Fields with the same 
 | [effort](/reference/language/words/effort) | /properties/run/properties/reasoning |
 | [entropy](/reference/language/words/entropy) | /properties/run |
 | [fallback](/reference/language/words/fallback) | /properties/run/properties/access |
-| [protocol](/reference/language/words/protocol) | /properties/run/properties/access |
+| [profile](/reference/language/words/profile) | /properties/run/properties/access |
+| [protocol](/reference/language/words/protocol) | /properties/run/properties/access · /properties/run/properties/access/not |
 | [reasoning](/reference/language/words/reasoning) | /properties/run |
 | [seeded](/reference/language/words/seeded) | /properties/run/properties/entropy/anyOf/1 |
 | [service_tier](/reference/language/words/service_tier) | /properties/run/properties/access |
@@ -140,7 +143,6 @@ This reference is generated from the specification schema. Fields with the same 
 | [enum](/reference/language/words/enum) | /$defs/typeExpr/oneOf/2 |
 | [integer](/reference/language/words/integer) | /$defs/typeExpr/oneOf/2 |
 | [map](/reference/language/words/map) | /$defs/typeExpr/oneOf/2 |
-| [max](/reference/language/words/max) | /$defs/typeExpr/oneOf/2/properties/integer · /$defs/typeExpr/oneOf/2/properties/number |
 | [max_len](/reference/language/words/max_len) | /$defs/typeExpr/oneOf/2/properties/string |
 | [min](/reference/language/words/min) | /$defs/typeExpr/oneOf/2/properties/integer · /$defs/typeExpr/oneOf/2/properties/number |
 | [min_len](/reference/language/words/min_len) | /$defs/typeExpr/oneOf/2/properties/string |

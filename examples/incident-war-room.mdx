@@ -58,7 +58,9 @@ flowchart TD
   recheck --> confirmed
   timeline --> postmortem
   confirmed -.->|success| postmortem
+  approve --> save
   postmortem --> save
+  approve --> alert
   save --> alert
   save -.->|terminal| alert
   classDef infer fill:#5b8cff22,stroke:#5b8cff,color:#5b8cff

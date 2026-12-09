@@ -6,7 +6,7 @@ Vendor-neutral agent entry per the AGENTS.md convention (agents.md).
 
 Public documentation for Nika — the open workflow language for AI
 (spec: `nika-open/nika-spec`, Apache-2.0) and its reference engine
-(`nika-open/nika`, AGPL-3.0-or-later). Hosted via Mintlify
+(`nika-open/nika`, Apache-2.0). Hosted via Mintlify
 (`docs.json` is the nav source of truth).
 
 ## Editing rules

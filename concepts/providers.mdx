@@ -62,7 +62,7 @@ intelligence. **The access path** picks how Nika reaches it:
 |---|---|
 | `local` | a server on this machine: Ollama, LM Studio, llama.cpp, LocalAI, vLLM, or Nika's own `nika model serve` |
 | `api` | the provider's API, with your key from the environment (`MISTRAL_API_KEY`, `NIKA_MISTRAL_API_KEY`…) |
-| `harness` | an agent app you are signed into: `claude-code` · `codex` · `copilot` · `gemini-cli` · `grok-build` · `kimi-code` · `opencode` · `qwen-code` |
+| `harness` | an agent app installed on this machine, on its own sign-in: `antigravity` · `claude-code` · `codex` · `copilot` · `gemini-cli` · `grok-build` · `kimi-code` · `opencode` · `qwen-code`. OpenCode needs no account and runs only when named (`via: opencode` or `--access opencode`) |
 | `mock` | the rehearsal model: no key and no model call; the run's other effects stay real |
 
 Every `nika check` prints an **ACCESS** line and a final
@@ -82,9 +82,10 @@ your machine has. Read [Local models](/guides/local-models) and
 [Harness access](/guides/harness-access) to set one up.
 
 A file can declare its route itself. `run.access` names the route (`via`),
-its protocol (`protocol`: `api` or `acp`) and the service tier asked of it
-(`service_tier`: `standard` or `fast`); `run.reasoning.effort` names the
-route's own effort value. A declared selection is honored exactly or refused
+its protocol (`protocol`: `api` or `acp`), the service tier asked of it
+(`service_tier`: `standard` or `fast`) and, since 0.127.0, a profile the
+agent application itself defines (`profile`, on the Antigravity seat only);
+`run.reasoning.effort` names the route's own effort value. A declared selection is honored exactly or refused
 before any model call, never replaced by another route. Only the Codex seat
 over ACP carries a service tier: every other route refuses the key, and
 leaving it out keeps the route's own tier, which is not `standard`

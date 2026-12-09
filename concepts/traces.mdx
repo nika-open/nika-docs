@@ -111,9 +111,12 @@ so its journal records what Nika judged rather than each tool call:
   reason on one sanitized line, and the task's decisions are journaled just
   before `workflow_paused`;
 - a turn the application reports as failed (a rejected model, an exhausted
-  retry limit) as `task_failed` with `NIKA-1804` (transient, so `retry:` may
-  replay it) or `NIKA-1805`, never as a `task_completed` whose output is the
-  error text;
+  retry limit) as `task_failed` with the code `NIKA-INFER-001`, never as a
+  `task_completed` whose output is the error text. Where the workflow
+  declares its access, the record holds the failure's class and its
+  diagnostic number (`NIKA-1804` or `NIKA-1805`) under
+  `error.details.access`, and a plain `retry:` replays the turn only when
+  the application offered to retry it;
 - one `agent_image_observed` per image the seat sent, with the digest of the
   received bytes and, under `images: { save: }`, the `saved_path` Nika wrote.
 

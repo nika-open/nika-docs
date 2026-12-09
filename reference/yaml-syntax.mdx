@@ -108,7 +108,8 @@ run:
 Every source of randomness and time is declared, never ambient. Absent, the
 run behaves as `entropy: ambient` + `clock: system`. `run:` also declares the
 access contract a run expects
-(`access: { via, protocol, fallback, service_tier }`) and a reasoning effort
+(`access: { via, protocol, fallback, service_tier, profile }`, the last one
+since 0.127.0) and a reasoning effort
 (`reasoning: { effort }`); see [access](/reference/language/words/access),
 [service_tier](/reference/language/words/service_tier) and
 [reasoning](/reference/language/words/reasoning). The two dimensions

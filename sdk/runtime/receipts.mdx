@@ -124,7 +124,10 @@ job and answers in the CLI's words, lower case: `ok`, `sealed`, `anchored` and
 `replayed` hold; `incomplete`, `tampered` and `broken` do not; `unavailable`
 means the server holds no journal for that job (refused before its first
 event, or still queued). The SDK sets `verified: true` only for a verdict that
-holds **and** names this receipt's `trace_id`.
+holds **and** names this receipt's `trace_id`. Since 0.127.0 the server's
+`exit` must also be 0: a seal whose signature does not verify keeps the word
+`ok`, with `exit` 2 and `reason: 'forged'`, which 0.126.1 read as verified.
+From a server that sends no `exit`, a `forged` or `tampered` reason fails.
 
 <Warning>
   `verified: true` therefore means different things on the two doors. When the

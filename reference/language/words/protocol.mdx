@@ -34,10 +34,22 @@ The connection protocol the route MUST use · api (the route's inference API) ·
 </details>
 
 
-**In the same object:** [fallback](/reference/language/words/fallback) · [service_tier](/reference/language/words/service_tier) · [via](/reference/language/words/via)
+**In the same object:** [fallback](/reference/language/words/fallback) · [profile](/reference/language/words/profile) · [service_tier](/reference/language/words/service_tier) · [via](/reference/language/words/via)
 
 
-[Schema source (use the pointer above)](https://github.com/nika-open/nika-spec/blob/4e259e5b8012fcdf92f094142a52dfef24099b85/schemas/workflow.schema.json)
+[Schema source (use the pointer above)](https://github.com/nika-open/nika-spec/blob/870777801c56f888b8e24abb8c1b57eccdcd492a/schemas/workflow.schema.json)
+
+###  → run → access · not
+
+The schema declares this field at the location below.
+
+| Property | Declaration |
+| --- | --- |
+| Requirement | Required in this object |
+| Schema location | `/properties/run/properties/access/not/properties/protocol` |
+| const | `"api"` |
+
+[Schema source (use the pointer above)](https://github.com/nika-open/nika-spec/blob/870777801c56f888b8e24abb8c1b57eccdcd492a/schemas/workflow.schema.json)
 
 ## Examples
 
@@ -47,6 +59,6 @@ No matching source-template occurrence is recorded in this projection. [Write a 
 
 This page projects the named specification revision. Check [released engine status](/reference/status) and [the validation workflow](/guides/agent-authoring) before running a file. An optional field is not evidence that every engine supports every value.
 
-Canonical identity: `language:word:protocol`. Spec revision: [`4e259e5b8012`](https://github.com/nika-open/nika-spec/tree/4e259e5b8012fcdf92f094142a52dfef24099b85).
+Canonical identity: `language:word:protocol`. Spec revision: [`870777801c56`](https://github.com/nika-open/nika-spec/tree/870777801c56f888b8e24abb8c1b57eccdcd492a).
 
 [How documentation stays connected](/reference/knowledge-system).

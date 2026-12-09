@@ -209,8 +209,11 @@ refuses the same seat blockers (exit 2). Beyond that:
   ([Harness access](/guides/harness-access#ask-a-seat-for-its-fast-tier)).
 - `images:` belongs to a task on a seat: an API or local model refuses it.
   Only the bytes a seat sends on the task's own session count, and
-  `images: { save: }` receives images from Codex only: on another application
-  it passes `nika check` and fails `NIKA-AGENT-007` at run.
+  `images: { save: }` receives images from Codex and, since 0.127.0, from
+  Antigravity, whose images are read from its session folder (declare `.jpg`
+  there). On `claude-code`, `images.draw` has Nika serve the image tool. On
+  another application a save passes `nika check` and fails `NIKA-AGENT-007`
+  at run.
 - A `vision:` file sent to a seat must start with a PNG, JPEG, GIF or WebP
   signature.
 - On the Codex seat, a task under `max_tokens_total` is costed at API rates
@@ -389,7 +392,9 @@ history.
 
 `nika check` resolves a `registry:` coordinate on 0.123.1, 0.124.5, 0.125.2
 and 0.126.1, each run against the live registry. The public registry index
-answers in schema 1, the only index shape these engines read.
+answers in schema 1, the only index shape these engines read. Since 0.127.0
+the engine reads index schemas 1 and 2, and still refuses any other value
+(`NIKA-REG-005`).
 `nika check registry:supernovae-st/meeting-actions@0.2.0`
 fetches the entry, verifies its sha256, caches the file at
 `~/.nika/registry/supernovae-st/meeting-actions/0.2.0.nika` (beside

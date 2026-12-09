@@ -108,6 +108,10 @@ Three rules shape the report:
   `--ping` (opt-in) probes the local servers you can configure: a connect to
   each loopback port, then a bounded `GET` of its model list. It runs no
   inference, downloads nothing and never contacts a vendor endpoint.
+  `--seats` (opt-in, since 0.127.0) opens one session per detected,
+  signed-in agent seat and ends it before any prompt, so no turn is spent,
+  then lists what each seat offers
+  ([Harness access](/guides/harness-access#check-then-run)).
 - **Diagnose only.** Doctor prints fixes and never runs them. `nika wire` and
   `nika key init` are the explicit commands that change something.
 
@@ -175,7 +179,7 @@ note.
 | `local` | The local servers that need no key, only a running process. |
 | `image` · `tts` | The media backends. `mock` always works, so media workflows can be tested without keys. |
 | `pricing` | The embedded price snapshot (rules, providers, date, digest): list rates, read with no network call. |
-| `runtime` | One row per agent app: installed or not, signed in or not, and the `--access` seat that uses it. |
+| `runtime` | One row per agent app: installed or not, signed in or not, and the `--access` seat that uses it. Since 0.127.0 the row says what told it a seat is signed in (its login command, or a sign-in file that is present and never read) and when an installed app's release is outside the range this nika measured; OpenCode reads « needs no account · used only when named ». |
 | `advisory` | Folded notes: unwired agents, unset keys (by presence), configuration defaults. |
 
 ## Probe the local servers

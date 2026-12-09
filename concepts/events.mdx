@@ -76,8 +76,8 @@ Engine {STATUS.version} emits {STATUS.eventKinds} kinds. Most runs only produce 
 | Workflow | `workflow_started` · `workflow_completed` · `workflow_failed` · `workflow_cancelled` · `workflow_paused` |
 | Task | `task_scheduled` · `task_started` · `task_completed` · `task_items` · `task_failed` · `task_skipped` · `task_retrying` · `task_recovered` · `task_cancelled` · `task_cache_hit` |
 | Verbs, cost and permits | `verb_invoked` · `tool_invoked` · `checkpoint_written` · `cost_incurred` · `infer_chunk` · `permit_checked` |
-| Agent | `agent_tools_selected` · `agent_nudge` · `agent_stalled` · `agent_compose_checked` · `agent_budget_checkpoint` · `agent_image_observed` · `agent_tool_call_observed` |
-| Seal, approval and taint | `run_sealed` · `declassify` · `approval_decided` |
+| Agent | `agent_tools_selected` · `agent_nudge` · `agent_stalled` · `agent_compose_checked` · `agent_budget_checkpoint` · `agent_session_opened` · `agent_vision_sent` · `agent_image_observed` · `agent_image_folder_read` · `agent_tool_call_observed` · `agent_image_request_observed` |
+| Seal, approval and taint | `run_sealed` · `declassify` · `approval_decided` · `consent_reused` |
 | Memory | `memory_entry_rejected` · `memory_rejections_summary` |
 | Notify and quarantine | `notify_delivered` · `notify_failed` · `quarantine_recorded` |
 
@@ -101,15 +101,36 @@ A few that explain themselves in practice:
   journals its synthesizer start on the `builtin` plane.
 - `agent_image_observed` records each image a harness seat sent: the digest
   and size of the received bytes, the path the application reported (never
-  opened) and, under `images: { save: }`, the `saved_path` Nika wrote.
+  opened) and, under `images: { save: }`, the `saved_path` Nika wrote. Since
+  0.127.0 an image read from Antigravity's session folder carries
+  `source: seat_session_folder`.
 - `agent_tool_call_observed` (since 0.126.0) records each tool call a
   harness seat reported over ACP: its id, kind, title and status, its first
   8 paths and how many others it named, the sizes of its input and output
   (never their content) and whether the application asked about it. It is
   the application's own report, never a decision: `permits:` still judges
   only what is asked.
+- `agent_session_opened` (since 0.127.0) records each session an attempt of
+  an `agent:` task opens on a harness seat, once the application answered
+  with the session's id and before the first prompt. It holds that id and
+  nothing else of the session; an attempt refused before its session opened
+  writes none.
+- `agent_vision_sent` (since 0.127.0) records each reference image a task's
+  `vision:` sent its seat: digest, size, type, dimensions and a path
+  relative to the project, never the bytes.
+- `agent_image_folder_read` (since 0.127.0) records, once per attempt, what
+  the read of a seat's session folder found on a seat that writes its images
+  there (Antigravity): its state, its counts and the first skipped entries,
+  never a path, the session id or the home.
+- `agent_image_request_observed` (since 0.127.0) records what a seat said it
+  asked its image tool, right after that call's `agent_tool_call_observed`
+  row. It is the seat's own report, never proof of what the image model
+  received, and it never enters a task's output.
 - `workflow_paused` records a human gate holding the run; `approval_decided`
   records the answer that resumed it.
+- `consent_reused` (since 0.127.0) follows an `approval_decided` frame whose
+  source is `standing`: the gate passed on a yes a person kept with
+  `nika consent grant`, and the frame names that record.
 - `run_sealed` is the last line of a signed journal: the signature over the
   chain head.
 

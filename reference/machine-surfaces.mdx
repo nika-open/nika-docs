@@ -22,6 +22,7 @@ import { STATUS } from "/snippets/_status-snapshot.mdx";
 | `nika run <file> --json` | NDJSON stream | the live event stream, one JSON object per line, the same events the trace records. The last line is `run_settled`: `status` (`succeeded` · `failed` · `paused` · `cancelled`), `cause`, `outputs`, the `tasks` tally, `spend` with its qualifier, the `receipt` (trace path, chain head, `sealed`), `evidence` (`sealed` · `unsealed` · `lost` · `none`: what the run left behind, said rather than implied), the `access_plan` that served, and the `error` of a failed run |
 | `nika explain <file> --json` | `explain_version` (`1`) | the narration of a workflow file as data: waves, cost before a token is spent, what it touches |
 | `nika doctor --json` | none (stable shape) | the environment diagnosis: findings with the exact fix command, access paths, local model probes, key presence (never values) |
+| `nika doctor --seats --json` | `nika/seat-offers@1` | since 0.127.0, what each signed-in agent seat offers: its adapter, its models with the current one marked, that model's efforts and service tiers, and each failed seat's `error` code and reason |
 | `nika welcome --json` | `welcome_version` (`1`) | the mirror: what this binary contains and what this machine has, presence only |
 | `nika welcome --deep --json` | `context_version` (`1`) | the whole workspace in one call: every workflow with its verdict, recent runs from the trace store, the environment, roll-ups; caps are always reported and paths stay relative |
 | `nika catalog --json` | `catalog_version` (`1`) | the provider and model vocabulary: models, capabilities, key env-var names, `resolves` (whether this build drives the provider) |
@@ -36,7 +37,7 @@ import { STATUS } from "/snippets/_status-snapshot.mdx";
 | `nika trace export` | OTLP | a recorded journal projected to OpenTelemetry spans with GenAI attributes (Jaeger, Grafana, Langfuse) |
 | `nika spec --canon` | `schema_version` | the embedded canon (counts and names: cite it, never a remembered number) |
 | `nika spec --schema` | JSON Schema `$id` | the embedded workflow schema, the same one editors validate against |
-| `nika spec --schema --project` | JSON Schema `$id` | the project file's schema (`nika.yaml` · `ceiling` · `traces` · `arm:` beats), emitted from the parser and proven against its closed key sets |
+| `nika spec --schema --project` | JSON Schema `$id` | the project file's schema (`nika.yaml` · `ceiling` · `traces` · `arm:` beats · `connections`, since 0.127.0), emitted from the parser and proven against its closed key sets |
 
 `nika check -` reads the workflow from **stdin** — editors and agents
 audit keystroke-fresh buffers without touching the disk.

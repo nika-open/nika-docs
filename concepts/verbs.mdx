@@ -122,6 +122,9 @@ build or deployment.
   `nika:notify`) may not reach any `exec:` task at all, whatever the
   channel: `NIKA-SEC-015`, the order law
   ([Security](/concepts/security#exec-the-order-law-nika-sec-015)).
+  Since 0.127.0 the law also refuses an `exec:` downstream of an `agent:`
+  whose `tools:` reach the network, and judges a child workflow call as
+  the tasks its child stands for.
   Transform it with a builtin such as `nika:jq` instead.
 
 Cross-link: [`ShellExecutor` trait](/architecture/layers#layer-table) (L0.5 kernel contract).
@@ -190,7 +193,11 @@ Calls a builtin (`nika:` namespace), a tool exposed by a connected **Model
 Context Protocol** server, or another workflow. MCP servers are declared in
 the project's `.nika/mcp_servers.json`, never in a workflow file: an
 undeclared server is `NIKA-INVOKE-001`, and `nika mcp approve <server>`
-pins its tools before a run may call them.
+pins its tools before a run may call them. Since 0.127.0 the approval is
+also recorded for the project under `~/.nika/guard/`, a run calls a server
+only while that record still matches (`NIKA-MCP-006` otherwise), and a
+registry entry may name a remote server by `url`
+([MCP catalog](/reference/mcp-catalog#approval-on-record-and-remote-servers)).
 
 **Required**: exactly one of `tool` (`nika:<name>` for a builtin, or
 `mcp:<server>/<tool>`) or `workflow` (a filesystem child workflow, see
@@ -323,14 +330,21 @@ until a completion signal fires or a budget exhausts.
 (whitelist · glob patterns · **default-deny**), `max_turns` (u32 · default 10),
 `max_tokens_total` (u32 · cumulative token budget), `temperature` (0.0–2.0),
 `schema` (JSON Schema · validates the final message), `images` (an agent
-application's images, on a harness seat only).
+application's images, on a harness seat only), `vision` (1 to 8 reference
+image files sent with the first prompt, on a harness seat only, since
+0.127.0).
 
 On a [harness seat](/guides/harness-access#images-and-structured-answers-on-a-seat)
 (an agent application you are signed into), an `agent:` task can declare
 `images:`: its `.output` becomes `{ message, images }`, and
 `images: { save: <path> }` writes each received image through `nika:write`,
 inside `permits.fs.write`. An API or local model refuses `images:`; there,
-`nika:image_generate` makes the images.
+`nika:image_generate` makes the images. Since 0.127.0, on the `claude-code`
+seat, `images: { draw: { model: "<provider>/<model>", max: 1..4 } }` has
+Nika serve the agent one image tool that runs `nika:image_generate` on the
+declared model, and `vision:` sends reference images to a seat; the engine's
+own loop refuses `vision:` (`NIKA-INFER-006`)
+([Harness access](/guides/harness-access#images-and-structured-answers-on-a-seat)).
 
 ```yaml
 investigate:

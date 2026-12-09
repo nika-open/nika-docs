@@ -50,6 +50,39 @@ would be more dangerous than an absent file, so the parser never drops one.
 | `arm` | Team registry of workflow beats | `nika arm` and `nika serve` |
 | `traces.keep` | Project rung for run-journal retention | Direct run path |
 | `registry.floor` | Minimum admitted artifact provenance | Direct workflow operations |
+| `connections` | Named API connections whose credential stays in the transport (since 0.127.0) | `nika:fetch` and remote MCP servers |
+
+## Connections
+
+Since 0.127.0 a project file can declare `connections:`: a literal `https`
+base URL, the `env` or `file` store a credential is read from, and how HTTP
+and MCP present it.
+
+```yaml
+connections:
+  api:
+    base_url: "https://api.example.com/v1"
+    credential: { source: env, key: API_TOKEN }
+    http: { header: "X-Api-Token" }
+    mcp:  { header: "Authorization", scheme: "Bearer" }
+```
+
+A `nika:fetch` names a connection with `connection:` and `path:`, and a
+remote MCP server names one beside its `url` in `.nika/mcp_servers.json`
+([MCP catalog](/reference/mcp-catalog#approval-on-record-and-remote-servers)).
+The run resolves the credential at start, only for the tasks the check
+listed, and the transport attaches it per hop, to the connection's origin
+only: a request that would leave that origin is refused before any contact.
+The credential is never a workflow value. No expression can name it, and no
+workflow of the project declares its store, passes its env key through
+`permits.env`, or reads or writes its file (`NIKA-AUTH-012`). The response is
+scanned for the credential before the workflow sees it: an echo is masked, or
+refused under `on_echo: fail`. `nika check` prints the origin each connection
+reaches and counts a connection fetch as private data for the lethal
+trifecta unless the connection declares `reads_private: false`.
+
+A workflow's connections come from the nearest `nika.yaml` from the workflow
+file's own directory up, at check and at run alike.
 
 ## Discover the governing file
 

@@ -21,7 +21,7 @@ typed `NIKA-SEC-*` error your workflow can read, not a stack trace.
 | `exec:` | argument values flowing from upstream tasks | shell floor (`NIKA-SEC-001`) + `permits.exec` allowlist + the order law (`NIKA-SEC-015`) |
 | `agent:` / tool use | the fetched content the model reads | agent tools whitelist (`NIKA-SEC-002`) + permit re-gate on tainted arguments (`NIKA-SEC-004`) + lethal-trifecta check with its human gate (`NIKA-SEC-009`) |
 | `secrets.*` bindings | log access | masked before events are written; a secret reaching a sink without `egress:` is refused (`NIKA-SEC-006`) |
-| `invoke: workflow:` (a child workflow) | content that crosses into or out of the child | the trifecta and the consent law judge each call as the tasks its child stands for (`NIKA-SEC-009` · `NIKA-SEC-014`) |
+| `invoke: workflow:` (a child workflow) | content that crosses into or out of the child | the trifecta, the consent law and, since 0.127.0, the order law judge each call as the tasks its child stands for (`NIKA-SEC-009` · `NIKA-SEC-014` · `NIKA-SEC-015`) |
 | `infer:` with `vision:` files | which file's bytes reach the provider | a `source: file` image is a read inside `permits.fs.read`, judged on its resolved path before it is opened, and at check when the path is literal (`NIKA-AUTH-006` · `NIKA-SEC-004`); a vision entry is a sink for secrets and for the trifecta (`NIKA-SEC-006` · `NIKA-SEC-009`) |
 
 ## Permits — declare the blast radius
@@ -142,6 +142,20 @@ task that sits downstream of a `nika:fetch` or `nika:notify` task, over a
 the channel: an argv element, `stdin:`, or no data at all. No `permits:`
 entry and no `lift:` can open this law.
 
+Since 0.127.0 the law also reads what an agent or a child workflow may have
+fetched. An `exec:` task downstream of an `agent:` whose `tools:` admit
+`nika:fetch`, `nika:notify` or an `mcp:` server is refused the same way. So
+is a child workflow call, when the check reads the child: a call whose
+closure holds an `exec:` downstream of a fetch, a shell downstream of a call
+whose closure reaches the network, and a call whose child breaks the law by
+itself. A child the check cannot resolve counts as both ends, and its
+refusal says the call may run a shell or may have fetched, never that it
+does. An agent's `tools:` are read with the matcher its calls are admitted
+through: `["nika:f*"]` and `["nika:**"]` reach `nika:fetch`, while
+`["nika:*", "!nika:fetch", "!nika:notify"]` and a bare `["*"]` do not
+reach the network, since the last matching rule decides and a bare `*`
+admits no namespaced tool.
+
 ```yaml fetch-then-shell.nika
 # Refused at check: NIKA-SEC-015, the order law
 nika: fetch-then-shell
@@ -258,9 +272,9 @@ whatever the model decides:
 | Permit re-gate | a tainted argument that resolves outside `permits:` at run time | `NIKA-SEC-004` |
 | SSRF floor | a fetch into loopback, private, link-local or metadata space | `NIKA-SEC-005` |
 | Secret flow | a secret reaching a sink with no matching `egress:` entry | `NIKA-SEC-006` |
-| Lethal trifecta | a boundary that grants private reads, untrusted ingress (a fetch, an MCP tool, an agent that can reach one) and external egress, where the untrusted content reaches the egress (directly, through a file a builtin reads back, or through a child workflow) and no blocking `nika:prompt` gate dominates it. A `confirm` gate counts by its position. Since 0.125 a `choice` or `input` gate counts only when the egress task's `when:` tests its answer, and a gate with `on_error:` or `for_each:` counts before no effect | `NIKA-SEC-009` |
+| Lethal trifecta | a boundary that grants private reads, untrusted ingress (a fetch, an MCP tool, an agent that can reach one) and external egress, where the untrusted content reaches the egress (directly, through a file a builtin reads back, or through a child workflow) and no blocking `nika:prompt` gate dominates it. A `confirm` gate counts by its position. Since 0.125 a `choice` or `input` gate counts only when the egress task's `when:` tests its answer, and a gate with `on_error:` or `for_each:` counts before no effect. Since 0.127.0 an `agent:` whose own `tools:` admit `nika:fetch`, a private read (`nika:read`, `nika:grep`, `nika:glob`, `nika:edit`) and egress, under a declared `fs.read`, holds the three legs by itself and is refused: place a blocking `nika:prompt` (`mode: confirm`, no `default:`) upstream, bind its answer with `with:` and test it in the agent's `when:` | `NIKA-SEC-009` |
 | Affirmative consent | a confirm gate (`nika:prompt`) in front of an egress, a child workflow call included, with a route that a « no » answer does not close | `NIKA-SEC-014` |
-| Order law | fetched or notified content reaching any `exec:` task | `NIKA-SEC-015` |
+| Order law | fetched or notified content reaching any `exec:` task, directly or, since 0.127.0, through an `agent:` whose `tools:` reach the network or through a child workflow call | `NIKA-SEC-015` |
 | Recursion bound | a self-launching workflow, or nested runs past the depth limit | `NIKA-SEC-003` |
 
 Every failure is a [typed error](/reference/error-codes) with a stable code

@@ -222,7 +222,7 @@ terminal, the engines your applications start through the
 `NIKA_KEYCHAIN=off` skips only the keychain. Without it, `nika key init`
 depends on the platform:
 
-- **macOS.** 0.126.1 opens no keychain, even from a terminal: `nika doctor`
+- **macOS.** 0.127.0 opens no keychain, even from a terminal: `nika doctor`
   says `the keychain is not opened by this ad-hoc build`, even for the signed
   release. A plain `nika key init` writes the same files, unless the keychain
   holds a run-key that Nika 0.122 or older stored there. Then it refuses, and
@@ -231,7 +231,7 @@ depends on the platform:
   `nika key init` mints a new key as files, a new signing identity beside the
   old keychain key.
 - **Linux.** Run from a terminal, `nika` also uses the desktop's Secret
-  Service, and 0.126.1 cannot tell whether it already holds a run-key. A
+  Service, and 0.127.0 cannot tell whether it already holds a run-key. A
   plain `nika key init` therefore refuses with
   `run-signing key material already exists`, even on a new machine. On a
   desktop, its `--force` stores the key in the Secret Service only, where SDK

@@ -284,7 +284,7 @@ files:
   note: "lastUpdated is the selected release's publication date, not the projection date. count-drift-gate checks the provider count and first command against the installed binary. Historical engine-main counts are not re-proved by that gate or by engine hygiene vector 23, which cannot see this repo."
 - path: "snippets/data/releases.json"
   class: generated
-  sha256: 96f24d5abcb1312001b686a393f3e9caf53e7b63e4bc9e689ce6e222e0705b7d
+  sha256: 60e56f00eaa49ec1b7e2806b72f027f3176a29877faf5b843645a2e9b0675202
   evidence: "schemaVersion and repository identify a normalized published release API snapshot"
   derivation:
     tool: "python3 scripts/release_catalog.py --refresh"

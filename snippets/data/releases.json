@@ -3,6 +3,19 @@
   "repository": "nika-open/nika",
   "releases": [
     {
+      "tag": "v0.128.0",
+      "name": "v0.128.0",
+      "publishedAt": "2026-12-14T10:31:01Z",
+      "url": "https://github.com/nika-open/nika/releases/tag/v0.128.0",
+      "assetCount": 9,
+      "highlights": [
+        "A paused approval answer no longer carries over to a task edited after the question.",
+        "nika check --json names the line and column of a parse refusal.",
+        "nika:hash digests the bytes a value carries."
+      ],
+      "notesSha256": "4388d9cb039d75a2125230756d5b6a624b8fe59e5186d7e3389a21d3302f515b"
+    },
+    {
       "tag": "v0.127.0",
       "name": "v0.127.0",
       "publishedAt": "2026-12-09T17:10:36Z",

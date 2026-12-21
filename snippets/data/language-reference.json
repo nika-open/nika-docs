@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "kind": "spec-language-knowledge",
   "owner": "nika-open/nika-spec",
-  "revision": "870777801c56f888b8e24abb8c1b57eccdcd492a",
+  "revision": "c9736dd9cfd5d3b1a31bd74300aaf23ec91ae241",
   "inputs": {
-    "schemas/workflow.schema.json": "83fdd3f547757e7645e7adecfe11ba74baaddb83096e57619162d95fef8540d3",
+    "schemas/workflow.schema.json": "e7ead4abd620fc34b1117f8d6359fa90ff040265cd38ac8568c644677d62db0d",
     "templates/agent-loop.nika": "9343b4d43c45c3f1cef68b5a2ec3c13449a09a272ca443a7561c98ba77e3f1bc",
     "templates/aggregate-by-key.nika": "a7a34d9415e3187ff32607d79272da49e790500f1998593730c5047dc8a111fd",
     "templates/api-upload-and-create.nika": "d78fe72bda643e088c9e992a33b32647d083f00c772c49babe7764efc353263b",
@@ -39,59 +39,57 @@
           "context": "/properties/run",
           "required": false,
           "declaration": {
-            "type": "object",
-            "additionalProperties": false,
-            "minProperties": 1,
-            "not": {
-              "type": "object",
-              "required": [
-                "profile",
-                "protocol"
-              ],
-              "properties": {
-                "protocol": {
-                  "const": "api"
-                }
-              }
-            },
-            "description": "How the run reaches its model, the service tier it asks of that route and the application profile it runs · dimensions distinct from the model's identity (`model:` stays the `<provider>/<name>` string). Every key is optional; an empty declaration selects nothing and is refused. A named profile beside `protocol: api` selects nothing that exists and is refused here. Beyond that, this shape is the whole static contract: whether the route exists, speaks the protocol, serves the model, defines the named profile or offers the tier is judged by the engine before any inference, never by this schema (spec/01-envelope.md §run).",
-            "properties": {
-              "via": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])",
-                "description": "The access route's id · an agent application (e.g. `codex` · `claude-code`) or an API provider id (e.g. `openai`) · ASCII kebab-case, nothing after it (the end is anchored with a lookahead so no validator admits a trailing newline). An open set: the engine's route registry judges it before inference, and no catalog is frozen here. A literal, never a `${{ }}` template."
-              },
-              "protocol": {
-                "enum": [
-                  "api",
-                  "acp"
-                ],
-                "description": "The connection protocol the route MUST use · api (the route's inference API) · acp (an Agent Client Protocol session with an agent application). Only an ACP session satisfies acp: a direct CLI invocation of the same application does not. There is no third value."
-              },
-              "fallback": {
-                "enum": [
-                  "none"
-                ],
-                "description": "What may replace the declared selection · none, also the meaning of an omitted fallback once access is declared: no other route, protocol, profile, model, effort or service tier, before admission or after it — an unavailable route refuses before inference and a route failing mid-run fails its task, never re-routed. Declared alternatives are unspecified; a later value is additive."
-              },
-              "service_tier": {
-                "enum": [
-                  "standard",
-                  "fast"
-                ],
-                "description": "The serving speed asked of the route · standard (the route's regular tier) · fast (its faster tier, where the route offers one for the selected model). The one closed vocabulary of this declaration: a route binds each word to its own native control and the engine applies that control exactly, or refuses before inference. A word is never translated into another model, another effort or another route's control, and fast is never served as standard. Omitted, the route keeps its own default tier, which may be either and may stay unknown: omission is not standard. A route's native words (`on` · `off` · a boolean) are not values here. There is no third value."
-              },
-              "profile": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])",
-                "description": "A named profile the selected agent application itself defines (an Antigravity custom agent, a Claude Code agent, a Codex profile where the route binds one), run for the session in place of its default · ASCII kebab-case, nothing after it · acp only: refused beside protocol: api · the engine never writes the definition and refuses a route that does not define the name before inference, never falling back to the default. A literal, never a `${{ }}` template."
-              }
-            }
+            "$ref": "#/$defs/accessSelection",
+            "description": "How the run reaches its model, the service tier it asks of that route and the application profile it runs, for every `infer:`/`agent:` task that selects none of its own."
           },
           "siblings": [
             "clock",
             "entropy",
             "reasoning"
+          ]
+        },
+        {
+          "pointer": "/$defs/infer/properties/access",
+          "context": "/$defs/infer",
+          "required": false,
+          "declaration": {
+            "$ref": "#/$defs/accessSelection",
+            "description": "The task's own route, beside its model · it replaces `run.access` whole: a key it leaves out is absent, never read from the run's. Absent, the run's route serves the task (spec/01-envelope.md §run · A task's own route)."
+          },
+          "siblings": [
+            "classify",
+            "max_tokens",
+            "model",
+            "prompt",
+            "reasoning",
+            "schema",
+            "system",
+            "temperature",
+            "thinking",
+            "vision"
+          ]
+        },
+        {
+          "pointer": "/$defs/agent/properties/access",
+          "context": "/$defs/agent",
+          "required": false,
+          "declaration": {
+            "$ref": "#/$defs/accessSelection",
+            "description": "The task's own route, beside its model · it replaces `run.access` whole: a key it leaves out is absent, never read from the run's. Absent, the run's route serves the task (spec/01-envelope.md §run · A task's own route)."
+          },
+          "siblings": [
+            "images",
+            "max_tokens_total",
+            "max_turns",
+            "model",
+            "prompt",
+            "reasoning",
+            "schema",
+            "skills",
+            "system",
+            "temperature",
+            "tools",
+            "vision"
           ]
         }
       ],
@@ -691,6 +689,7 @@
             "cwd",
             "decode",
             "env",
+            "ok_exit",
             "shell",
             "stdin"
           ]
@@ -706,6 +705,92 @@
           "matchKind": "literal-key-occurrence"
         }
       ]
+    },
+    {
+      "id": "language:word:classify",
+      "name": "classify",
+      "docsPath": "reference/language/words/classify",
+      "contracts": [
+        {
+          "pointer": "/$defs/infer/properties/classify",
+          "context": "/$defs/infer",
+          "required": false,
+          "declaration": {
+            "description": "A bounded classification · the answer is `{ choice, probabilities, confidence }` over the offered options, a fact that carries its uncertainty: `choice` one offered key, `probabilities` and `confidence` the numbers the model reported, or null when it reports none (the engine never makes one up). Any model answers it: a decision model through its choice interface, a generative one through a closed JSON Schema over the keys. Exclusive with `schema:`; beside `returns:` it is NIKA-TYPE-003 (spec/02-verbs.md §Classification).",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "options"
+            ],
+            "properties": {
+              "options": {
+                "description": "The options · 1 to 32 entries when `none` is offered (the default), 2 to 32 under `none: false`, each key an option (the task-id pattern, never `none`, the key the engine reserves), each value its criterion: what the input must be for the option to fit, a non-empty string that may interpolate `${{ }}` · or one whole `${{ }}` expression rendering to such a mapping, judged again at run before any provider call (NIKA-INFER-008).",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "minProperties": 1,
+                    "maxProperties": 32,
+                    "propertyNames": {
+                      "pattern": "^[a-z][a-z0-9_]*$",
+                      "not": {
+                        "const": "none"
+                      }
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\$\\{\\{(?:[^}]|\\}[^}])*\\}\\}(?![\\s\\S])"
+                  }
+                ]
+              },
+              "none": {
+                "type": "boolean",
+                "description": "Whether the option `none`, « none of the options fits », is offered after the task's own · default true · a literal."
+              },
+              "min_confidence": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1,
+                "description": "The least confidence the task accepts · a literal number, 0 < x <= 1 · an answer below it, or one with no confidence, fails the task NIKA-INFER-007 so `on_error:` or a `failure` edge takes over."
+              }
+            },
+            "if": {
+              "required": [
+                "none"
+              ],
+              "properties": {
+                "none": {
+                  "const": false
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "options": {
+                  "minProperties": 2
+                }
+              }
+            }
+          },
+          "siblings": [
+            "access",
+            "max_tokens",
+            "model",
+            "prompt",
+            "reasoning",
+            "schema",
+            "system",
+            "temperature",
+            "thinking",
+            "vision"
+          ]
+        }
+      ],
+      "examples": []
     },
     {
       "id": "language:word:clock",
@@ -795,6 +880,7 @@
             "cwd",
             "decode",
             "env",
+            "ok_exit",
             "shell",
             "stdin"
           ]
@@ -1058,8 +1144,34 @@
             "command",
             "decode",
             "env",
+            "ok_exit",
             "shell",
             "stdin"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "language:word:deadline",
+      "name": "deadline",
+      "docsPath": "reference/language/words/deadline",
+      "contracts": [
+        {
+          "pointer": "/$defs/task/properties/for_each/properties/deadline",
+          "context": "/$defs/task/properties/for_each",
+          "required": false,
+          "declaration": {
+            "type": "string",
+            "pattern": "^[0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h)([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))*$",
+            "description": "Bound the whole fan in time, from its start · a Go-duration string · when it passes no item starts, the running ones are cancelled, the settled ones keep their outcome, and the task fails NIKA-TIMEOUT-001, never retryable · `timeout:` bounds each item · spec/03-dag.md §for_each.deadline."
+          },
+          "siblings": [
+            "fail_fast",
+            "items",
+            "max_items",
+            "max_parallel",
+            "min_interval"
           ]
         }
       ],
@@ -1089,6 +1201,7 @@
             "command",
             "cwd",
             "env",
+            "ok_exit",
             "shell",
             "stdin"
           ]
@@ -1243,8 +1356,8 @@
       "docsPath": "reference/language/words/effort",
       "contracts": [
         {
-          "pointer": "/properties/run/properties/reasoning/properties/effort",
-          "context": "/properties/run/properties/reasoning",
+          "pointer": "/$defs/reasoningSelection/properties/effort",
+          "context": "/$defs/reasoningSelection",
           "required": true,
           "declaration": {
             "type": "string",
@@ -1483,6 +1596,7 @@
             "command",
             "cwd",
             "decode",
+            "ok_exit",
             "shell",
             "stdin"
           ]
@@ -1644,9 +1758,11 @@
             "description": "Whether the fan-out abandons the batch on the first failure · default true. False finishes every item and yields null at a failed index, so the batch reports what it could."
           },
           "siblings": [
+            "deadline",
             "items",
             "max_items",
-            "max_parallel"
+            "max_parallel",
+            "min_interval"
           ]
         }
       ],
@@ -1683,14 +1799,26 @@
       "docsPath": "reference/language/words/fallback",
       "contracts": [
         {
-          "pointer": "/properties/run/properties/access/properties/fallback",
-          "context": "/properties/run/properties/access",
+          "pointer": "/$defs/accessSelection/properties/fallback",
+          "context": "/$defs/accessSelection",
           "required": false,
           "declaration": {
-            "enum": [
-              "none"
-            ],
-            "description": "What may replace the declared selection · none, also the meaning of an omitted fallback once access is declared: no other route, protocol, profile, model, effort or service tier, before admission or after it — an unavailable route refuses before inference and a route failing mid-run fails its task, never re-routed. Declared alternatives are unspecified; a later value is additive."
+            "if": {
+              "type": "array"
+            },
+            "then": {
+              "minItems": 1,
+              "maxItems": 4,
+              "items": {
+                "$ref": "#/$defs/accessAlternative"
+              }
+            },
+            "else": {
+              "enum": [
+                "none"
+              ]
+            },
+            "description": "What may replace the declared selection · none, also the meaning of an omitted fallback once access is declared: no other route, protocol, profile, model, effort or service tier, before admission or after it. Or a list of 1 to 4 alternatives, tried in order, each a route of its own of the selection's protocol: one takes over only when the route before it served nothing (refused before the task's first request on it, or that request refused before any content by an answer the route types as one that hands over), never once work began or its outcome is unknown. Needs a `via` and its protocol beside it."
           },
           "siblings": [
             "profile",
@@ -1698,6 +1826,15 @@
             "service_tier",
             "via"
           ]
+        },
+        {
+          "pointer": "/$defs/accessSelection/allOf/0/if/properties/fallback",
+          "context": "/$defs/accessSelection/allOf/0/if",
+          "required": true,
+          "declaration": {
+            "type": "array"
+          },
+          "siblings": []
         }
       ],
       "examples": [
@@ -1756,7 +1893,7 @@
             "required": [
               "items"
             ],
-            "description": "Fan this task out over a collection · ONE block, so the concurrency is visible where the fan-out is declared. `max_parallel`, `max_items` and `fail_fast` live here because they have no meaning without it.",
+            "description": "Fan this task out over a collection · ONE block, so the concurrency is visible where the fan-out is declared. `max_parallel`, `max_items`, `fail_fast`, `min_interval` and `deadline` live here because they have no meaning without it.",
             "properties": {
               "items": {
                 "type": [
@@ -1774,6 +1911,16 @@
                 "type": "integer",
                 "minimum": 1,
                 "description": "The fan's hard ceiling on the count axis · a longer collection fails the task before its first item (NIKA-VAR-006, naming the count and the cap), never a truncation · a literal list longer than the cap is refused at parse · spec/03-dag.md §for_each.max_items."
+              },
+              "min_interval": {
+                "type": "string",
+                "pattern": "^[0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h)([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))*$",
+                "description": "The least time between the starts of two items · a Go-duration string (the `timeout:` format) · an item waiting for its start has not started (`never_started` if the batch stops) · spec/03-dag.md §for_each.min_interval."
+              },
+              "deadline": {
+                "type": "string",
+                "pattern": "^[0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h)([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))*$",
+                "description": "Bound the whole fan in time, from its start · a Go-duration string · when it passes no item starts, the running ones are cancelled, the settled ones keep their outcome, and the task fails NIKA-TIMEOUT-001, never retryable · `timeout:` bounds each item · spec/03-dag.md §for_each.deadline."
               },
               "fail_fast": {
                 "type": "boolean",
@@ -2090,7 +2237,7 @@
           "context": "/$defs/agent",
           "required": false,
           "declaration": {
-            "description": "The images an agent application delivers during its turn, and those the engine draws for it (`draw`), as a value of the task: `.output` becomes `{ message, images }`, each image `{ index, path, sha256, size_bytes, mime_type, width, height }`. Only bytes received on this task's own session count; a path the application reports is never opened. A task that runs on a seat (`run.access.protocol: acp`) only (spec/02-verbs.md §Harness images).",
+            "description": "The images an agent application delivers during its turn, and those the engine draws for it (`draw`), as a value of the task: `.output` becomes `{ message, images }`, each image `{ index, path, sha256, size_bytes, mime_type, width, height }`. Only bytes received on this task's own session count; a path the application reports is never opened. A task whose route is a seat (`protocol: acp`) only (spec/02-verbs.md §Harness images).",
             "type": "object",
             "additionalProperties": false,
             "properties": {
@@ -2124,10 +2271,12 @@
             }
           },
           "siblings": [
+            "access",
             "max_tokens_total",
             "max_turns",
             "model",
             "prompt",
+            "reasoning",
             "schema",
             "skills",
             "system",
@@ -2588,9 +2737,11 @@
             "description": "The collection · a `${{ ... }}` reference OR a literal array. Evaluated EXACTLY ONCE, before the fan-out; no iteration feeds back into it (spec 03 §where this sits)."
           },
           "siblings": [
+            "deadline",
             "fail_fast",
             "max_items",
-            "max_parallel"
+            "max_parallel",
+            "min_interval"
           ]
         }
       ],
@@ -3022,9 +3173,11 @@
             "description": "The fan's hard ceiling on the count axis · a longer collection fails the task before its first item (NIKA-VAR-006, naming the count and the cap), never a truncation · a literal list longer than the cap is refused at parse · spec/03-dag.md §for_each.max_items."
           },
           "siblings": [
+            "deadline",
             "fail_fast",
             "items",
-            "max_parallel"
+            "max_parallel",
+            "min_interval"
           ]
         }
       ],
@@ -3066,9 +3219,11 @@
             "description": "Cap concurrent iterations · default unbounded · 1 = sequential."
           },
           "siblings": [
+            "deadline",
             "fail_fast",
             "items",
-            "max_items"
+            "max_items",
+            "min_interval"
           ]
         }
       ],
@@ -3115,8 +3270,11 @@
             "description": "Max output tokens · a literal non-negative integer: a `${{ }}` reference is refused at parse (spec/02-verbs.md §infer)."
           },
           "siblings": [
+            "access",
+            "classify",
             "model",
             "prompt",
+            "reasoning",
             "schema",
             "system",
             "temperature",
@@ -3247,10 +3405,12 @@
             "minimum": 0
           },
           "siblings": [
+            "access",
             "images",
             "max_turns",
             "model",
             "prompt",
+            "reasoning",
             "schema",
             "skills",
             "system",
@@ -3287,10 +3447,12 @@
             "description": "Loop limit · a literal integer from 1 to 1000 · default 10 (spec/02-verbs.md §agent)."
           },
           "siblings": [
+            "access",
             "images",
             "max_tokens_total",
             "model",
             "prompt",
+            "reasoning",
             "schema",
             "skills",
             "system",
@@ -3351,6 +3513,54 @@
       ]
     },
     {
+      "id": "language:word:min_confidence",
+      "name": "min_confidence",
+      "docsPath": "reference/language/words/min_confidence",
+      "contracts": [
+        {
+          "pointer": "/$defs/infer/properties/classify/properties/min_confidence",
+          "context": "/$defs/infer/properties/classify",
+          "required": false,
+          "declaration": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1,
+            "description": "The least confidence the task accepts · a literal number, 0 < x <= 1 · an answer below it, or one with no confidence, fails the task NIKA-INFER-007 so `on_error:` or a `failure` edge takes over."
+          },
+          "siblings": [
+            "none",
+            "options"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "language:word:min_interval",
+      "name": "min_interval",
+      "docsPath": "reference/language/words/min_interval",
+      "contracts": [
+        {
+          "pointer": "/$defs/task/properties/for_each/properties/min_interval",
+          "context": "/$defs/task/properties/for_each",
+          "required": false,
+          "declaration": {
+            "type": "string",
+            "pattern": "^[0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h)([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))*$",
+            "description": "The least time between the starts of two items · a Go-duration string (the `timeout:` format) · an item waiting for its start has not started (`never_started` if the batch stops) · spec/03-dag.md §for_each.min_interval."
+          },
+          "siblings": [
+            "deadline",
+            "fail_fast",
+            "items",
+            "max_items",
+            "max_parallel"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    {
       "id": "language:word:min_len",
       "name": "min_len",
       "docsPath": "reference/language/words/min_len",
@@ -3382,7 +3592,7 @@
           "required": false,
           "declaration": {
             "type": "string",
-            "description": "Default model · `<provider>/<name>` (e.g. ollama/qwen3.5:9b · anthropic/claude-sonnet-4-6 · mock/echo). Names WHICH model answers; how the run reaches it and the native effort it asks for are `run.access` and `run.reasoning` (spec/01-envelope.md §run)."
+            "description": "Default model · `<provider>/<name>` (e.g. ollama/qwen3.5:9b · anthropic/claude-sonnet-4-6 · mock/echo). Names WHICH model answers; how the run reaches it and the native effort it asks for are `run.access` and `run.reasoning`, or a task's own `access:` and `reasoning:` (spec/01-envelope.md §run)."
           },
           "siblings": [
             "const",
@@ -3403,8 +3613,11 @@
             "type": "string"
           },
           "siblings": [
+            "access",
+            "classify",
             "max_tokens",
             "prompt",
+            "reasoning",
             "schema",
             "system",
             "temperature",
@@ -3420,10 +3633,12 @@
             "type": "string"
           },
           "siblings": [
+            "access",
             "images",
             "max_tokens_total",
             "max_turns",
             "prompt",
+            "reasoning",
             "schema",
             "skills",
             "system",
@@ -3443,6 +3658,23 @@
           },
           "siblings": [
             "max"
+          ]
+        },
+        {
+          "pointer": "/$defs/accessAlternative/properties/model",
+          "context": "/$defs/accessAlternative",
+          "required": false,
+          "declaration": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*/(?:(?!\\$\\{\\{)\\S)+(?![\\s\\S])",
+            "description": "The model this route serves the task with · a literal `<provider>/<name>`, never a `${{ }}` template · omitted, the task's effective model."
+          },
+          "siblings": [
+            "profile",
+            "protocol",
+            "reasoning",
+            "service_tier",
+            "via"
           ]
         }
       ],
@@ -3834,6 +4066,36 @@
       ]
     },
     {
+      "id": "language:word:none",
+      "name": "none",
+      "docsPath": "reference/language/words/none",
+      "contracts": [
+        {
+          "pointer": "/$defs/infer/properties/classify/properties/none",
+          "context": "/$defs/infer/properties/classify",
+          "required": false,
+          "declaration": {
+            "type": "boolean",
+            "description": "Whether the option `none`, « none of the options fits », is offered after the task's own · default true · a literal."
+          },
+          "siblings": [
+            "min_confidence",
+            "options"
+          ]
+        },
+        {
+          "pointer": "/$defs/infer/properties/classify/if/properties/none",
+          "context": "/$defs/infer/properties/classify/if",
+          "required": true,
+          "declaration": {
+            "const": false
+          },
+          "siblings": []
+        }
+      ],
+      "examples": []
+    },
+    {
       "id": "language:word:number",
       "name": "number",
       "docsPath": "reference/language/words/number",
@@ -3892,6 +4154,40 @@
             "number",
             "string",
             "union"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "language:word:ok_exit",
+      "name": "ok_exit",
+      "docsPath": "reference/language/words/ok_exit",
+      "contracts": [
+        {
+          "pointer": "/$defs/exec/properties/ok_exit",
+          "context": "/$defs/exec",
+          "required": false,
+          "declaration": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "description": "The exit codes that settle as success, in every capture mode (`structured` included) · any other exit fails the task NIKA-EXEC-001 · absent: [0], or every exit under `capture: structured` (spec 02 §exec)."
+          },
+          "siblings": [
+            "capture",
+            "command",
+            "cwd",
+            "decode",
+            "env",
+            "shell",
+            "stdin"
           ]
         }
       ],
@@ -4108,6 +4404,56 @@
           "required": true,
           "declaration": {
             "$ref": "#/$defs/typeExpr"
+          },
+          "siblings": []
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "language:word:options",
+      "name": "options",
+      "docsPath": "reference/language/words/options",
+      "contracts": [
+        {
+          "pointer": "/$defs/infer/properties/classify/properties/options",
+          "context": "/$defs/infer/properties/classify",
+          "required": true,
+          "declaration": {
+            "description": "The options · 1 to 32 entries when `none` is offered (the default), 2 to 32 under `none: false`, each key an option (the task-id pattern, never `none`, the key the engine reserves), each value its criterion: what the input must be for the option to fit, a non-empty string that may interpolate `${{ }}` · or one whole `${{ }}` expression rendering to such a mapping, judged again at run before any provider call (NIKA-INFER-008).",
+            "oneOf": [
+              {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 32,
+                "propertyNames": {
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "not": {
+                    "const": "none"
+                  }
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              {
+                "type": "string",
+                "pattern": "^\\$\\{\\{(?:[^}]|\\}[^}])*\\}\\}(?![\\s\\S])"
+              }
+            ]
+          },
+          "siblings": [
+            "min_confidence",
+            "none"
+          ]
+        },
+        {
+          "pointer": "/$defs/infer/properties/classify/then/properties/options",
+          "context": "/$defs/infer/properties/classify/then",
+          "required": false,
+          "declaration": {
+            "minProperties": 2
           },
           "siblings": []
         }
@@ -4758,8 +5104,8 @@
       "docsPath": "reference/language/words/profile",
       "contracts": [
         {
-          "pointer": "/properties/run/properties/access/properties/profile",
-          "context": "/properties/run/properties/access",
+          "pointer": "/$defs/accessSelection/properties/profile",
+          "context": "/$defs/accessSelection",
           "required": false,
           "declaration": {
             "type": "string",
@@ -4769,6 +5115,23 @@
           "siblings": [
             "fallback",
             "protocol",
+            "service_tier",
+            "via"
+          ]
+        },
+        {
+          "pointer": "/$defs/accessAlternative/properties/profile",
+          "context": "/$defs/accessAlternative",
+          "required": false,
+          "declaration": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])",
+            "description": "A named profile this route's agent application defines · acp only, never beside protocol: api · a literal."
+          },
+          "siblings": [
+            "model",
+            "protocol",
+            "reasoning",
             "service_tier",
             "via"
           ]
@@ -4789,8 +5152,11 @@
             "$ref": "#/$defs/promptText"
           },
           "siblings": [
+            "access",
+            "classify",
             "max_tokens",
             "model",
+            "reasoning",
             "schema",
             "system",
             "temperature",
@@ -4806,10 +5172,12 @@
             "$ref": "#/$defs/promptText"
           },
           "siblings": [
+            "access",
             "images",
             "max_tokens_total",
             "max_turns",
             "model",
+            "reasoning",
             "schema",
             "skills",
             "system",
@@ -4932,8 +5300,8 @@
       "docsPath": "reference/language/words/protocol",
       "contracts": [
         {
-          "pointer": "/properties/run/properties/access/properties/protocol",
-          "context": "/properties/run/properties/access",
+          "pointer": "/$defs/accessSelection/properties/protocol",
+          "context": "/$defs/accessSelection",
           "required": false,
           "declaration": {
             "enum": [
@@ -4950,8 +5318,36 @@
           ]
         },
         {
-          "pointer": "/properties/run/properties/access/not/properties/protocol",
-          "context": "/properties/run/properties/access/not",
+          "pointer": "/$defs/accessSelection/not/properties/protocol",
+          "context": "/$defs/accessSelection/not",
+          "required": true,
+          "declaration": {
+            "const": "api"
+          },
+          "siblings": []
+        },
+        {
+          "pointer": "/$defs/accessAlternative/properties/protocol",
+          "context": "/$defs/accessAlternative",
+          "required": false,
+          "declaration": {
+            "enum": [
+              "api",
+              "acp"
+            ],
+            "description": "The connection protocol the alternative MUST use · the selection's own, api or acp. Required unless a `profile` fixes acp."
+          },
+          "siblings": [
+            "model",
+            "profile",
+            "reasoning",
+            "service_tier",
+            "via"
+          ]
+        },
+        {
+          "pointer": "/$defs/accessAlternative/not/properties/protocol",
+          "context": "/$defs/accessAlternative/not",
           "required": true,
           "declaration": {
             "const": "api"
@@ -5042,28 +5438,73 @@
           "context": "/properties/run",
           "required": false,
           "declaration": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "effort"
-            ],
-            "description": "The reasoning effort requested for every `infer:`/`agent:` task of the run (spec/01-envelope.md §run). Absent, each route keeps its own default, which may stay unknown.",
-            "properties": {
-              "effort": {
-                "type": "string",
-                "pattern": "^[^\\t-\\r \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000](?:[\\s\\S]*[^\\t-\\r \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000])?(?![\\s\\S])",
-                "not": {
-                  "type": "string",
-                  "pattern": "\\$\\{\\{"
-                },
-                "description": "The EXACT native effort value the selected route advertises for the selected model (e.g. `high` where the route offers it) · forwarded verbatim as that route's own option, never translated · there is no universal effort scale. Nonempty, no surrounding whitespace (the Unicode White_Space property, spelled out in the pattern so every validator agrees; inner characters are kept as written), a literal (never a `${{ }}` template). A value the route does not offer refuses before inference; this schema does not judge which values a route offers."
-              }
-            }
+            "$ref": "#/$defs/reasoningSelection",
+            "description": "The reasoning effort requested for every `infer:`/`agent:` task that selects neither its own route nor its own effort."
           },
           "siblings": [
             "access",
             "clock",
             "entropy"
+          ]
+        },
+        {
+          "pointer": "/$defs/infer/properties/reasoning",
+          "context": "/$defs/infer",
+          "required": false,
+          "declaration": {
+            "$ref": "#/$defs/reasoningSelection",
+            "description": "The task's own native effort · it replaces `run.reasoning`. Declared without `access:`, it is asked of the run's route; a task that declares `access:` and no `reasoning:` asks for no effort (spec/01-envelope.md §run · A task's own route)."
+          },
+          "siblings": [
+            "access",
+            "classify",
+            "max_tokens",
+            "model",
+            "prompt",
+            "schema",
+            "system",
+            "temperature",
+            "thinking",
+            "vision"
+          ]
+        },
+        {
+          "pointer": "/$defs/agent/properties/reasoning",
+          "context": "/$defs/agent",
+          "required": false,
+          "declaration": {
+            "$ref": "#/$defs/reasoningSelection",
+            "description": "The task's own native effort · it replaces `run.reasoning`. Declared without `access:`, it is asked of the run's route; a task that declares `access:` and no `reasoning:` asks for no effort (spec/01-envelope.md §run · A task's own route)."
+          },
+          "siblings": [
+            "access",
+            "images",
+            "max_tokens_total",
+            "max_turns",
+            "model",
+            "prompt",
+            "schema",
+            "skills",
+            "system",
+            "temperature",
+            "tools",
+            "vision"
+          ]
+        },
+        {
+          "pointer": "/$defs/accessAlternative/properties/reasoning",
+          "context": "/$defs/accessAlternative",
+          "required": false,
+          "declaration": {
+            "$ref": "#/$defs/reasoningSelection",
+            "description": "The native effort asked of this route, `{ effort }` · omitted, none is asked."
+          },
+          "siblings": [
+            "model",
+            "profile",
+            "protocol",
+            "service_tier",
+            "via"
           ]
         }
       ],
@@ -5400,7 +5841,7 @@
           "declaration": {
             "type": "object",
             "additionalProperties": false,
-            "description": "The run's declarations · entropy and clock: every source of randomness and of time is declared, never ambient. The two dimensions couple: only `ambient × system` (the status quo) and `none | seeded × virtual` (the deterministic states) are legal, and a declared contradiction refuses at parse (NEP-0010). Plus the access route, the service tier asked of it, the application profile it runs and the native reasoning effort that serve every `infer:`/`agent:` task of the run (spec/01-envelope.md §run). Each key is optional; an absent key leaves its dimension exactly as it was.",
+            "description": "The run's declarations · entropy and clock: every source of randomness and of time is declared, never ambient. The two dimensions couple: only `ambient × system` (the status quo) and `none | seeded × virtual` (the deterministic states) are legal, and a declared contradiction refuses at parse (NEP-0010). Plus the access route, the service tier asked of it, the application profile it runs and the native reasoning effort that serve every `infer:`/`agent:` task that selects none of its own (spec/01-envelope.md §run). Each key is optional; an absent key leaves its dimension exactly as it was.",
             "properties": {
               "entropy": {
                 "description": "none (strict determinism) · ambient (the honest status quo, default) · { seeded: <u64> } (the deterministic seams + the pinned seed · two runs of the same file with the same seed produce byte-identical journals)",
@@ -5435,73 +5876,12 @@
                 "description": "system (wall time, default) · virtual (the injected virtual clock · time becomes a contract input · a timeout: budget reads against it)"
               },
               "access": {
-                "type": "object",
-                "additionalProperties": false,
-                "minProperties": 1,
-                "not": {
-                  "type": "object",
-                  "required": [
-                    "profile",
-                    "protocol"
-                  ],
-                  "properties": {
-                    "protocol": {
-                      "const": "api"
-                    }
-                  }
-                },
-                "description": "How the run reaches its model, the service tier it asks of that route and the application profile it runs · dimensions distinct from the model's identity (`model:` stays the `<provider>/<name>` string). Every key is optional; an empty declaration selects nothing and is refused. A named profile beside `protocol: api` selects nothing that exists and is refused here. Beyond that, this shape is the whole static contract: whether the route exists, speaks the protocol, serves the model, defines the named profile or offers the tier is judged by the engine before any inference, never by this schema (spec/01-envelope.md §run).",
-                "properties": {
-                  "via": {
-                    "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])",
-                    "description": "The access route's id · an agent application (e.g. `codex` · `claude-code`) or an API provider id (e.g. `openai`) · ASCII kebab-case, nothing after it (the end is anchored with a lookahead so no validator admits a trailing newline). An open set: the engine's route registry judges it before inference, and no catalog is frozen here. A literal, never a `${{ }}` template."
-                  },
-                  "protocol": {
-                    "enum": [
-                      "api",
-                      "acp"
-                    ],
-                    "description": "The connection protocol the route MUST use · api (the route's inference API) · acp (an Agent Client Protocol session with an agent application). Only an ACP session satisfies acp: a direct CLI invocation of the same application does not. There is no third value."
-                  },
-                  "fallback": {
-                    "enum": [
-                      "none"
-                    ],
-                    "description": "What may replace the declared selection · none, also the meaning of an omitted fallback once access is declared: no other route, protocol, profile, model, effort or service tier, before admission or after it — an unavailable route refuses before inference and a route failing mid-run fails its task, never re-routed. Declared alternatives are unspecified; a later value is additive."
-                  },
-                  "service_tier": {
-                    "enum": [
-                      "standard",
-                      "fast"
-                    ],
-                    "description": "The serving speed asked of the route · standard (the route's regular tier) · fast (its faster tier, where the route offers one for the selected model). The one closed vocabulary of this declaration: a route binds each word to its own native control and the engine applies that control exactly, or refuses before inference. A word is never translated into another model, another effort or another route's control, and fast is never served as standard. Omitted, the route keeps its own default tier, which may be either and may stay unknown: omission is not standard. A route's native words (`on` · `off` · a boolean) are not values here. There is no third value."
-                  },
-                  "profile": {
-                    "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])",
-                    "description": "A named profile the selected agent application itself defines (an Antigravity custom agent, a Claude Code agent, a Codex profile where the route binds one), run for the session in place of its default · ASCII kebab-case, nothing after it · acp only: refused beside protocol: api · the engine never writes the definition and refuses a route that does not define the name before inference, never falling back to the default. A literal, never a `${{ }}` template."
-                  }
-                }
+                "$ref": "#/$defs/accessSelection",
+                "description": "How the run reaches its model, the service tier it asks of that route and the application profile it runs, for every `infer:`/`agent:` task that selects none of its own."
               },
               "reasoning": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "effort"
-                ],
-                "description": "The reasoning effort requested for every `infer:`/`agent:` task of the run (spec/01-envelope.md §run). Absent, each route keeps its own default, which may stay unknown.",
-                "properties": {
-                  "effort": {
-                    "type": "string",
-                    "pattern": "^[^\\t-\\r \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000](?:[\\s\\S]*[^\\t-\\r \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000])?(?![\\s\\S])",
-                    "not": {
-                      "type": "string",
-                      "pattern": "\\$\\{\\{"
-                    },
-                    "description": "The EXACT native effort value the selected route advertises for the selected model (e.g. `high` where the route offers it) · forwarded verbatim as that route's own option, never translated · there is no universal effort scale. Nonempty, no surrounding whitespace (the Unicode White_Space property, spelled out in the pattern so every validator agrees; inner characters are kept as written), a literal (never a `${{ }}` template). A value the route does not offer refuses before inference; this schema does not judge which values a route offers."
-                  }
-                }
+                "$ref": "#/$defs/reasoningSelection",
+                "description": "The reasoning effort requested for every `infer:`/`agent:` task that selects neither its own route nor its own effort."
               }
             }
           },
@@ -5595,9 +5975,12 @@
             "$ref": "#/$defs/schemaContract"
           },
           "siblings": [
+            "access",
+            "classify",
             "max_tokens",
             "model",
             "prompt",
+            "reasoning",
             "system",
             "temperature",
             "thinking",
@@ -5613,11 +5996,13 @@
             "$ref": "#/$defs/schemaContract"
           },
           "siblings": [
+            "access",
             "images",
             "max_tokens_total",
             "max_turns",
             "model",
             "prompt",
+            "reasoning",
             "skills",
             "system",
             "temperature",
@@ -5913,8 +6298,8 @@
       "docsPath": "reference/language/words/service_tier",
       "contracts": [
         {
-          "pointer": "/properties/run/properties/access/properties/service_tier",
-          "context": "/properties/run/properties/access",
+          "pointer": "/$defs/accessSelection/properties/service_tier",
+          "context": "/$defs/accessSelection",
           "required": false,
           "declaration": {
             "enum": [
@@ -5927,6 +6312,25 @@
             "fallback",
             "profile",
             "protocol",
+            "via"
+          ]
+        },
+        {
+          "pointer": "/$defs/accessAlternative/properties/service_tier",
+          "context": "/$defs/accessAlternative",
+          "required": false,
+          "declaration": {
+            "enum": [
+              "standard",
+              "fast"
+            ],
+            "description": "The serving speed asked of this route · the selection's two words, bound by this route to its own control or refused. Omitted, this route keeps its own default."
+          },
+          "siblings": [
+            "model",
+            "profile",
+            "protocol",
+            "reasoning",
             "via"
           ]
         }
@@ -5953,6 +6357,7 @@
             "cwd",
             "decode",
             "env",
+            "ok_exit",
             "stdin"
           ]
         }
@@ -5976,11 +6381,13 @@
             }
           },
           "siblings": [
+            "access",
             "images",
             "max_tokens_total",
             "max_turns",
             "model",
             "prompt",
+            "reasoning",
             "schema",
             "system",
             "temperature",
@@ -6156,6 +6563,7 @@
             "cwd",
             "decode",
             "env",
+            "ok_exit",
             "shell"
           ]
         }
@@ -6217,9 +6625,12 @@
             "$ref": "#/$defs/promptText"
           },
           "siblings": [
+            "access",
+            "classify",
             "max_tokens",
             "model",
             "prompt",
+            "reasoning",
             "schema",
             "temperature",
             "thinking",
@@ -6235,11 +6646,13 @@
             "$ref": "#/$defs/promptText"
           },
           "siblings": [
+            "access",
             "images",
             "max_tokens_total",
             "max_turns",
             "model",
             "prompt",
+            "reasoning",
             "schema",
             "skills",
             "temperature",
@@ -6486,9 +6899,12 @@
             "description": "Sampling temperature · 0 is the steadiest the provider offers, 2 the loosest. A literal number in 0-2: a `${{ }}` reference is refused at parse."
           },
           "siblings": [
+            "access",
+            "classify",
             "max_tokens",
             "model",
             "prompt",
+            "reasoning",
             "schema",
             "system",
             "thinking",
@@ -6506,11 +6922,13 @@
             "description": "Sampling temperature for every turn of the loop · 0 is the steadiest the provider offers, 2 the loosest. A literal number in 0-2: a `${{ }}` reference is refused at parse."
           },
           "siblings": [
+            "access",
             "images",
             "max_tokens_total",
             "max_turns",
             "model",
             "prompt",
+            "reasoning",
             "schema",
             "skills",
             "system",
@@ -6544,9 +6962,12 @@
             }
           },
           "siblings": [
+            "access",
+            "classify",
             "max_tokens",
             "model",
             "prompt",
+            "reasoning",
             "schema",
             "system",
             "temperature",
@@ -6568,7 +6989,7 @@
           "declaration": {
             "type": "string",
             "pattern": "^[0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h)([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))*$",
-            "description": "Go-duration string · quoted · e.g. \"30s\" \"5m\" \"1h30m\" \"2.5s\". Max 24h."
+            "description": "Go-duration string · quoted · e.g. \"30s\" \"5m\" \"1h30m\" \"2.5s\". Max 24h. On a `for_each` task it bounds each iteration; `for_each.deadline` bounds the fan."
           },
           "siblings": [
             "after",
@@ -6919,11 +7340,13 @@
             }
           },
           "siblings": [
+            "access",
             "images",
             "max_tokens_total",
             "max_turns",
             "model",
             "prompt",
+            "reasoning",
             "schema",
             "skills",
             "system",
@@ -7453,18 +7876,45 @@
       "docsPath": "reference/language/words/via",
       "contracts": [
         {
-          "pointer": "/properties/run/properties/access/properties/via",
-          "context": "/properties/run/properties/access",
+          "pointer": "/$defs/accessSelection/properties/via",
+          "context": "/$defs/accessSelection",
           "required": false,
           "declaration": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])",
-            "description": "The access route's id · an agent application (e.g. `codex` · `claude-code`) or an API provider id (e.g. `openai`) · ASCII kebab-case, nothing after it (the end is anchored with a lookahead so no validator admits a trailing newline). An open set: the engine's route registry judges it before inference, and no catalog is frozen here. A literal, never a `${{ }}` template."
+            "pattern": "^(?:[a-z][a-z0-9-]*|\\$\\{\\{[\\t\\n\\f\\r ]*inputs\\.[A-Za-z_][A-Za-z0-9_]*[\\t\\n\\f\\r ]*\\}\\})(?![\\s\\S])",
+            "description": "The access route's id · an agent application (e.g. `codex` · `claude-code`) or an API provider id (e.g. `openai`) · ASCII kebab-case, nothing after it (the end is anchored with a lookahead so no validator admits a trailing newline). An open set: the engine's route registry judges it before inference, and no catalog is frozen here. Or exactly one `${{ inputs.<name> }}` and nothing around it, whose input declares a closed choice (`type: { enum: [...] }`) of route ids and is `required: true` or carries a `default:`: the caller picks among the routes the file names, all reached over the one protocol fixed beside it (a `protocol:`, or a `profile:`). No other expression."
           },
           "siblings": [
             "fallback",
             "profile",
             "protocol",
+            "service_tier"
+          ]
+        },
+        {
+          "pointer": "/$defs/accessSelection/if/properties/via",
+          "context": "/$defs/accessSelection/if",
+          "required": true,
+          "declaration": {
+            "type": "string",
+            "pattern": "^\\$\\{\\{[\\t\\n\\f\\r ]*inputs\\.[A-Za-z_][A-Za-z0-9_]*[\\t\\n\\f\\r ]*\\}\\}(?![\\s\\S])"
+          },
+          "siblings": []
+        },
+        {
+          "pointer": "/$defs/accessAlternative/properties/via",
+          "context": "/$defs/accessAlternative",
+          "required": true,
+          "declaration": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])",
+            "description": "The alternative's route id · an agent application or an API provider id · ASCII kebab-case, nothing after it · a literal, never an input: the file names the route it falls back to."
+          },
+          "siblings": [
+            "model",
+            "profile",
+            "protocol",
+            "reasoning",
             "service_tier"
           ]
         }
@@ -7503,9 +7953,12 @@
             }
           },
           "siblings": [
+            "access",
+            "classify",
             "max_tokens",
             "model",
             "prompt",
+            "reasoning",
             "schema",
             "system",
             "temperature",
@@ -7517,7 +7970,7 @@
           "context": "/$defs/agent",
           "required": false,
           "declaration": {
-            "description": "Reference images the agent application receives with the first prompt · each entry `{ source: file, path }`, a read inside `permits.fs.read` judged before the file is opened, its path one file (no glob expansion) · 1 to 8 entries · a task that runs on a seat (`run.access.protocol: acp`) only · a `source: url` entry `{ source: url, url }` is admitted here and refused on every route (NIKA-INFER-006) (spec/02-verbs.md §Reference images).",
+            "description": "Reference images the agent application receives with the first prompt · each entry `{ source: file, path }`, a read inside `permits.fs.read` judged before the file is opened, its path one file (no glob expansion) · 1 to 8 entries · a task whose route is a seat (`protocol: acp`) only · a `source: url` entry `{ source: url, url }` is admitted here and refused on every route (NIKA-INFER-006) (spec/02-verbs.md §Reference images).",
             "type": "array",
             "minItems": 1,
             "maxItems": 8,
@@ -7587,11 +8040,13 @@
             }
           },
           "siblings": [
+            "access",
             "images",
             "max_tokens_total",
             "max_turns",
             "model",
             "prompt",
+            "reasoning",
             "schema",
             "skills",
             "system",

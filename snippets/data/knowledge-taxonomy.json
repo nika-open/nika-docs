@@ -291,7 +291,10 @@
       "title": "Execution settings",
       "exactContexts": [],
       "prefixes": [
-        "/properties/run"
+        "/properties/run",
+        "/$defs/accessSelection",
+        "/$defs/accessAlternative",
+        "/$defs/reasoningSelection"
       ]
     },
     {

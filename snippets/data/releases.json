@@ -3,6 +3,32 @@
   "repository": "nika-open/nika",
   "releases": [
     {
+      "tag": "v0.129.0",
+      "name": "v0.129.0",
+      "publishedAt": "2026-12-21T06:02:13Z",
+      "url": "https://github.com/nika-open/nika/releases/tag/v0.129.0",
+      "assetCount": 9,
+      "highlights": [
+        "Every form of a secret is masked in what a fetch records.",
+        "The last line of nika run --json says why a task failed.",
+        "A model task selects its own route, and an input can pick one."
+      ],
+      "notesSha256": "74a176a357758ec0bff11788c0020d38fa282736d6082c244b0479842cab654f"
+    },
+    {
+      "tag": "v0.128.1",
+      "name": "v0.128.1",
+      "publishedAt": "2026-12-17T20:11:34Z",
+      "url": "https://github.com/nika-open/nika/releases/tag/v0.128.1",
+      "assetCount": 9,
+      "highlights": [
+        "A credential-shaped header is treated as a credential.",
+        "nika run --json names the traces its start removed.",
+        "nika:fetch reads the response headers and the links of each answer."
+      ],
+      "notesSha256": "99c93816b233dd745d49345d2dec8360e69a0e2ec2f1b1997d948124d90d2886"
+    },
+    {
       "tag": "v0.128.0",
       "name": "v0.128.0",
       "publishedAt": "2026-12-14T10:31:01Z",

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "public-documentation-mirror",
-  "specRevision": "870777801c56f888b8e24abb8c1b57eccdcd492a",
-  "sourceSha256": "72246981ecb1c1e374189a88d732080b0dcbc827c5478c3f01be98c2429e4608",
+  "specRevision": "c9736dd9cfd5d3b1a31bd74300aaf23ec91ae241",
+  "sourceSha256": "24435bc635cafb85f6e27aa9ab03dd5331f767524128630713ce2f753d686e51",
   "entries": [
     {
       "id": "language:word:access",
@@ -11,9 +11,11 @@
       "relation": "exact",
       "publication": "not-verified",
       "sourcePointers": [
-        "/properties/run/properties/access"
+        "/properties/run/properties/access",
+        "/$defs/infer/properties/access",
+        "/$defs/agent/properties/access"
       ],
-      "sha256": "8660e538afe82d92eb82576050233d0b137017e25c55044647d939db3ddc9d1b"
+      "sha256": "fdf4d81c4c0547add11245b892a00e627508887d966090763b74bb358fcc8ec2"
     },
     {
       "id": "language:word:additional",
@@ -24,7 +26,7 @@
       "sourcePointers": [
         "/$defs/typeExpr/oneOf/2/properties/additional"
       ],
-      "sha256": "482ee0f351de0b649b63231ed2a3a1c3197048d8a85feba00c88afcb07f1938c"
+      "sha256": "c55e072de5d7053a29e37844c6c7099ed8ea007bd23b228b43a9d46bda27ab2d"
     },
     {
       "id": "language:word:after",
@@ -35,7 +37,7 @@
       "sourcePointers": [
         "/$defs/task/properties/after"
       ],
-      "sha256": "57364441976a25cc488793bcb4661d0cd237468c9a0a25af9a008b92cb6c7bac"
+      "sha256": "78ab9cc5aff2d9be573df60a5edc2416f2169ebd37be9908e6201d7ca3b3aaeb"
     },
     {
       "id": "language:word:agent",
@@ -46,7 +48,7 @@
       "sourcePointers": [
         "/$defs/task/properties/agent"
       ],
-      "sha256": "205ccb40d5c5cdab30f9c5b56e121ebe23b9dc8c22dc0cb119eb4f8bf91b2c62"
+      "sha256": "1e958e218649fe792ed8ea61f2292dacc05a270ab9d14a4ebaa0c72521556a1b"
     },
     {
       "id": "language:word:args",
@@ -57,7 +59,7 @@
       "sourcePointers": [
         "/$defs/invoke/properties/args"
       ],
-      "sha256": "09ca35f26ad81a2b413427f75ed9e1384720002f5127bf9f72ea848f4ff17d4e"
+      "sha256": "9b46fb5ff35c495abd2151e54c560b70157301461e1c707132ed5a532cebdd81"
     },
     {
       "id": "language:word:array",
@@ -68,7 +70,7 @@
       "sourcePointers": [
         "/$defs/typeExpr/oneOf/2/properties/array"
       ],
-      "sha256": "bad5457ea53e527ec0729d482c2b2247ee8161f5d9b15e220755c9c2eef281f2"
+      "sha256": "124f92268a9017540b7bc97b9ce4a58e12608ada9da050bbf85995a4c4b47a31"
     },
     {
       "id": "language:word:backoff_max_ms",
@@ -79,7 +81,7 @@
       "sourcePointers": [
         "/$defs/retry/properties/backoff_max_ms"
       ],
-      "sha256": "abc7a7092e882d00a2637056d49662ce8f45f9a6c3ceaaab54eab29f3c5205fb"
+      "sha256": "d87a0e23fa79c0ec4c776a460cf7f6afd2b4bab1d5dc34d851b0ad64e374dfbf"
     },
     {
       "id": "language:word:backoff_ms",
@@ -90,7 +92,7 @@
       "sourcePointers": [
         "/$defs/retry/properties/backoff_ms"
       ],
-      "sha256": "14188d8c3da1dba5ed8b6ca89d65a41ec7c2cadd2782702f8e4bdb565728ae93"
+      "sha256": "6ed8771238e4bd0e3b7005736bf912972120e72c785af5aa995c3919d19a1fb2"
     },
     {
       "id": "language:word:backoff_strategy",
@@ -101,7 +103,7 @@
       "sourcePointers": [
         "/$defs/retry/properties/backoff_strategy"
       ],
-      "sha256": "87bc1a03ed8cdf1c111a38dc9c1fab0634e4c3da37198dc7d2aa1731c9bac831"
+      "sha256": "8f60c7b05408cc6a9aaf9097e2041ebc26f6e06b6dbd9e7e92f443298ad2aa86"
     },
     {
       "id": "language:word:because",
@@ -112,7 +114,7 @@
       "sourcePointers": [
         "/$defs/task/properties/lift/items/properties/because"
       ],
-      "sha256": "48b867e8684bb6da2ea7ef347c560b9562a50cbb0a7c7d44a43bb71bc2c5a344"
+      "sha256": "89224d14848030201ba78a907a34584547ec59d4fb7bcbcb96247aa8f69ed365"
     },
     {
       "id": "language:word:budget_tokens",
@@ -123,7 +125,7 @@
       "sourcePointers": [
         "/$defs/infer/properties/thinking/properties/budget_tokens"
       ],
-      "sha256": "baea6964268303441ef54bc2469ffea7afa3f3975b2d9f009b1f30fd3df91851"
+      "sha256": "be3d5824db447ce3aba2328e86802aec8c0a0bd5a91ad6556f2c178b405b1896"
     },
     {
       "id": "language:word:capture",
@@ -134,7 +136,18 @@
       "sourcePointers": [
         "/$defs/exec/properties/capture"
       ],
-      "sha256": "5ae09eb183b7742bcbd671bfd5faebef025bdb09bf0a19484cb606138ca28674"
+      "sha256": "1e975f64d79d26febb2327f5b4e0b2d1ce47b4f553378f2752f394723cdc8b19"
+    },
+    {
+      "id": "language:word:classify",
+      "path": "reference/language/words/classify",
+      "url": "https://docs.nika.sh/reference/language/words/classify",
+      "relation": "exact",
+      "publication": "not-verified",
+      "sourcePointers": [
+        "/$defs/infer/properties/classify"
+      ],
+      "sha256": "0b0fbafe4b07f4129464d8a1daeb9e6b9979ee801cc9ff55eb962ab2b77a1e6a"
     },
     {
       "id": "language:word:clock",
@@ -145,7 +158,7 @@
       "sourcePointers": [
         "/properties/run/properties/clock"
       ],
-      "sha256": "f89661cba1725107130cddfdbcff2c10d2f352f7a961d1a58810296019cab474"
+      "sha256": "24624a801d74a95c11936cfb75ca9619d467ed05d65da60f93f3252153da5367"
     },
     {
       "id": "language:word:command",
@@ -156,7 +169,7 @@
       "sourcePointers": [
         "/$defs/exec/properties/command"
       ],
-      "sha256": "75c53d2eb31b4d455444185ab1a2cc078703a1b10c4cad56bfbb7a17d098e643"
+      "sha256": "63e15defb896cf5ae66ba0f96d6c8ff2548871f60ede919a92c449b8425a1bd1"
     },
     {
       "id": "language:word:const",
@@ -167,7 +180,7 @@
       "sourcePointers": [
         "/properties/const"
       ],
-      "sha256": "9cbf2c5648bd54a00c1892e5c46b7ca776c06ce139974ff24f6c9540227cbf35"
+      "sha256": "9bd84b7c4462b91c1eb9c26f430707b5d2694f1a779916c13ee824542ca4d5ed"
     },
     {
       "id": "language:word:cwd",
@@ -178,7 +191,18 @@
       "sourcePointers": [
         "/$defs/exec/properties/cwd"
       ],
-      "sha256": "e1ea223c1583bc7fa025b4b4a534458f84c157d4d8ce1c3b1e5d6a550d0c05c8"
+      "sha256": "1ad7de6a653fe7137482471bd27e61a2b49044950ac35b6c1de52456562117a8"
+    },
+    {
+      "id": "language:word:deadline",
+      "path": "reference/language/words/deadline",
+      "url": "https://docs.nika.sh/reference/language/words/deadline",
+      "relation": "exact",
+      "publication": "not-verified",
+      "sourcePointers": [
+        "/$defs/task/properties/for_each/properties/deadline"
+      ],
+      "sha256": "0852255e706aacc4a16bc14aac7a883fbeba28f7e31e72c8cf59f801409b86a8"
     },
     {
       "id": "language:word:decode",
@@ -189,7 +213,7 @@
       "sourcePointers": [
         "/$defs/exec/properties/decode"
       ],
-      "sha256": "096707432a9fbf20ff12c069aa72871146a9c8a2c7c095c07956392acaf5f0db"
+      "sha256": "29702abeb3c43f397b0eb487d0d443b77bc48ba1a7d0703ce2c796dec035193f"
     },
     {
       "id": "language:word:default",
@@ -200,7 +224,7 @@
       "sourcePointers": [
         "/properties/inputs/additionalProperties/properties/default"
       ],
-      "sha256": "62cd0a58ac77796a14bc12f60e9faac74541c90055717564cfd7baf5d105742c"
+      "sha256": "6423bb97a7ebb90909990c88fe8a550c3950af15b1a07dc041e441d2001b0aea"
     },
     {
       "id": "language:word:description",
@@ -213,7 +237,7 @@
         "/properties/const/additionalProperties/then/properties/description",
         "/properties/outputs/additionalProperties/anyOf/1/properties/description"
       ],
-      "sha256": "f419dbfa736b702de9c9e2039736dbc719d975423a87007dc57c4c1f293bf299"
+      "sha256": "f25f7950800b06f3dc006acc2029745cb6f88a661258e6382c63ec0838676d38"
     },
     {
       "id": "language:word:draw",
@@ -224,7 +248,7 @@
       "sourcePointers": [
         "/$defs/agent/properties/images/properties/draw"
       ],
-      "sha256": "890a40e6a1f61e095546db07e51fd6d982f6f8b7b61c4f3c26da02adf1aeef75"
+      "sha256": "260a98b412709ef688998a407424bff87bfae04eaccce5e6d7f91e8852108d52"
     },
     {
       "id": "language:word:effort",
@@ -233,9 +257,9 @@
       "relation": "exact",
       "publication": "not-verified",
       "sourcePointers": [
-        "/properties/run/properties/reasoning/properties/effort"
+        "/$defs/reasoningSelection/properties/effort"
       ],
-      "sha256": "95bd372758abf33e1b66ba28d52206b84f0f20e05c8e285d31574115ff524493"
+      "sha256": "1a7fca53feebbb09a6a2ee1123d2ab4e38047df49d99b1be6ae914f49063711d"
     },
     {
       "id": "language:word:egress",
@@ -246,7 +270,7 @@
       "sourcePointers": [
         "/properties/secrets/additionalProperties/properties/egress"
       ],
-      "sha256": "2a27bc6d1781cc4ec27b3193290bbb188f23723e11f1b054044db589774ad322"
+      "sha256": "288344264cda7ac08b05848c7b12a9a05b4be8b7a07f9d6283ecc9ca2c9d124a"
     },
     {
       "id": "language:word:enabled",
@@ -257,7 +281,7 @@
       "sourcePointers": [
         "/$defs/infer/properties/thinking/properties/enabled"
       ],
-      "sha256": "ba00012a81acd167b6a819a2a255363f2fa0cd0b612eb89de831c0333ac07bb5"
+      "sha256": "b845af748cef2900544ff56f8261eb97f3b35ae7d6023ddebfefa05ea092b744"
     },
     {
       "id": "language:word:entropy",
@@ -268,7 +292,7 @@
       "sourcePointers": [
         "/properties/run/properties/entropy"
       ],
-      "sha256": "60835063b4418b5417f22e1250276984a68466c524573d9e60eb23aaae862c7f"
+      "sha256": "19479d44e28e0dc8a2f989b971823c8345c65b24416ae80051acf6eb7151fd46"
     },
     {
       "id": "language:word:enum",
@@ -279,7 +303,7 @@
       "sourcePointers": [
         "/$defs/typeExpr/oneOf/2/properties/enum"
       ],
-      "sha256": "909895f3945cfeea5379aa7d6cccb32d9bdbe8d8dffa81fbe19056fdbc39e6d5"
+      "sha256": "fcb724e5fa6742626065e98597f5ae3f6029c8e8fc5f935e31cd0bcee4bb01c0"
     },
     {
       "id": "language:word:env",
@@ -291,7 +315,7 @@
         "/properties/permits/properties/env",
         "/$defs/exec/properties/env"
       ],
-      "sha256": "e5b0ca49ca5f38c0770af1765394b854357fae5601f12bd564a4e6486d4bbeb4"
+      "sha256": "a9cf1ccee670ef2786d997c00d805a53db0b986d0b4618fd79acf377b57dc873"
     },
     {
       "id": "language:word:exec",
@@ -303,7 +327,7 @@
         "/properties/permits/properties/exec",
         "/$defs/task/properties/exec"
       ],
-      "sha256": "e24855007bf922a06a029a5dac739a3a0123ba3472183a0bcf6cecddba4da111"
+      "sha256": "d73a0aad1479eab83d54263b64c2ccd74604bddc79842b87b30c545563eae7ee"
     },
     {
       "id": "language:word:extract",
@@ -314,7 +338,7 @@
       "sourcePointers": [
         "/$defs/task/properties/extract"
       ],
-      "sha256": "9afef30038f2e4f1ef94bd748923b8d6b63b28fe9500f337aa28b05b653bd030"
+      "sha256": "c789c4fdf9b6d2a27bd8ae6bf6b89ebe74a5a773a62f32d91d55e7c580c57e9d"
     },
     {
       "id": "language:word:fail_fast",
@@ -325,7 +349,7 @@
       "sourcePointers": [
         "/$defs/task/properties/for_each/properties/fail_fast"
       ],
-      "sha256": "0a5628f72d6b70c999ecfacb9fd3b554ba389ae1598398edc17749c1f4aec9f9"
+      "sha256": "c811a760ff37c18b157a22b3bb7a7e30fd95a0ed003aecffdebc3f053aecd8f4"
     },
     {
       "id": "language:word:fallback",
@@ -334,9 +358,10 @@
       "relation": "exact",
       "publication": "not-verified",
       "sourcePointers": [
-        "/properties/run/properties/access/properties/fallback"
+        "/$defs/accessSelection/properties/fallback",
+        "/$defs/accessSelection/allOf/0/if/properties/fallback"
       ],
-      "sha256": "1b1da2b62500923b4b7f68327e6f09fc78fc9ae89fe0f3d1fa8cae2fce364161"
+      "sha256": "44d9ad747b35e04f8c236a790f20ffeddc5f475dc27cc4f930aee278ba19320f"
     },
     {
       "id": "language:word:file",
@@ -348,7 +373,7 @@
         "/$defs/promptText/oneOf/1/properties/file",
         "/$defs/schemaContract/oneOf/0/properties/file"
       ],
-      "sha256": "33722d39bb68565c2f429618dd7a2b933c7a6323c8e29e01ab0e873bfc418aab"
+      "sha256": "adf4d0f74566878ed3d03fef76bbc2f50bdac7333f4dbdb13def8d28b3919935"
     },
     {
       "id": "language:word:for_each",
@@ -359,7 +384,7 @@
       "sourcePointers": [
         "/$defs/task/properties/for_each"
       ],
-      "sha256": "dc302cde7de8a059c38b3441770c8a6e84eeb68d3ce8b01e893c18dcef7e3588"
+      "sha256": "1c17eb95518a96118efc99c6041f952d4be71350afcacfa1fe86b188f31e15ea"
     },
     {
       "id": "language:word:from",
@@ -370,7 +395,7 @@
       "sourcePointers": [
         "/$defs/task/properties/lift/items/properties/from"
       ],
-      "sha256": "8dc8cde3a23adf01b8ab7f55c8837294d8e96fe12ecc2ee2a6ed2fda33e9044d"
+      "sha256": "110081cf8e15a1110b52a99cce6140cd600e54b599783d111ebf8e5ef813b797"
     },
     {
       "id": "language:word:fs",
@@ -381,7 +406,7 @@
       "sourcePointers": [
         "/properties/permits/properties/fs"
       ],
-      "sha256": "444956231e702c8284c8ae338a9a0f2d7738b0ddacd637df99506201e4aa5700"
+      "sha256": "62031a80773e513fae830390aecb524cd97bb40b3acc998bb12bdcb5af40deff"
     },
     {
       "id": "language:word:group",
@@ -392,7 +417,7 @@
       "sourcePointers": [
         "/$defs/task/properties/group"
       ],
-      "sha256": "0666b384c18cabb388ae9848fa47ea9f6d43cf81f1ea0e86fb0b3cda69fd9e6f"
+      "sha256": "7b1bf2bd5e8e0e3575102cbba9f2edd9fa433b411f2f682fddd069429db49f1f"
     },
     {
       "id": "language:word:host",
@@ -403,7 +428,7 @@
       "sourcePointers": [
         "/properties/secrets/additionalProperties/properties/egress/items/properties/host"
       ],
-      "sha256": "7e9fd22ea35c1c9a9b124e02c409f1fd42e922f8ecd5ffb9326b11a4c0b73303"
+      "sha256": "6ac636d96bac68f3130e9177c4659f82922d31d207bc8e520b77c37a1b754578"
     },
     {
       "id": "language:word:host_from_self",
@@ -414,7 +439,7 @@
       "sourcePointers": [
         "/properties/secrets/additionalProperties/properties/egress/items/properties/host_from_self"
       ],
-      "sha256": "d06d4b2e2e21fe139d1c39011110eddc6dedf3bb49cbbbb9d58f85380841d934"
+      "sha256": "dee884506d16ca6115d05d45a2ab3fb67f764c8650bb6a876ebba7265fb6d4d6"
     },
     {
       "id": "language:word:http",
@@ -425,7 +450,7 @@
       "sourcePointers": [
         "/properties/permits/properties/net/properties/http"
       ],
-      "sha256": "b52bcc489effb876add6990a0b1a130dfd39fa1bf19c812d5425e4dc6dcd6189"
+      "sha256": "848a2e8baf167c3ed1157f502808cb4830007d87fe97d76040fee81f8bb8ea39"
     },
     {
       "id": "language:word:images",
@@ -436,7 +461,7 @@
       "sourcePointers": [
         "/$defs/agent/properties/images"
       ],
-      "sha256": "20d01b712bd33fd837cf3e5e86feb9997e9f048493fb5e8b7434b9a16187e2d0"
+      "sha256": "828195e3f19f12d5361ac83a598b6246aca19be68e7ac638105a7b4710140b25"
     },
     {
       "id": "language:word:infer",
@@ -447,7 +472,7 @@
       "sourcePointers": [
         "/$defs/task/properties/infer"
       ],
-      "sha256": "26ec8355fee8cac84b667ba13ef6c26b38a0d7045b3fafd52f21943c61ea4d86"
+      "sha256": "53ba37e22016d7adde0c58f23edacad843ed1d0d2bef4df3e4f2dfa83bbdeae4"
     },
     {
       "id": "language:word:inputs",
@@ -458,7 +483,7 @@
       "sourcePointers": [
         "/properties/inputs"
       ],
-      "sha256": "4358b1ae903f3f427a54c6a2f683251866dd29683aa848875faaf8ee444cffab"
+      "sha256": "c538a6b46e9bcc4f7d1c0c61ba558b28fe9981d944ccbfe518ba075f6a5869c4"
     },
     {
       "id": "language:word:integer",
@@ -469,7 +494,7 @@
       "sourcePointers": [
         "/$defs/typeExpr/oneOf/2/properties/integer"
       ],
-      "sha256": "196679b2899e71b67ef80d9531c026f2a39f9f4289f96b74db30faf51c476454"
+      "sha256": "4fd8ea805d49b69e5314ef76f00e58bebd9a25f5ae2cf26d346b588dc819f4a2"
     },
     {
       "id": "language:word:invoke",
@@ -480,7 +505,7 @@
       "sourcePointers": [
         "/$defs/task/properties/invoke"
       ],
-      "sha256": "35130953b43e52c935d7148d1107fa0b5dd3d89cb38fbccb197215d444f0a66b"
+      "sha256": "e3f44a81f7e08e45115108c36931d185fd3b9479fa1d904709cb5ff7a8bde23a"
     },
     {
       "id": "language:word:items",
@@ -491,7 +516,7 @@
       "sourcePointers": [
         "/$defs/task/properties/for_each/properties/items"
       ],
-      "sha256": "21b1cf5716afc4e5519991bf028e9c043aa4800331dcb9a89225879db337c0ee"
+      "sha256": "ca530e0830935d0ce8f844a5ecdeb5c8d73d98c2763885107bb21c0a2b16de13"
     },
     {
       "id": "language:word:jitter",
@@ -502,7 +527,7 @@
       "sourcePointers": [
         "/$defs/retry/properties/jitter"
       ],
-      "sha256": "a270d83ee66b6451ccac4779e70388fd259ba3dd2fbd836c9c14278080125e1c"
+      "sha256": "67758d9efccc5a9d32651d8639e0b3efcc17a7cb712704c49fc9e9a7ae96b6b6"
     },
     {
       "id": "language:word:key",
@@ -513,7 +538,7 @@
       "sourcePointers": [
         "/properties/secrets/additionalProperties/properties/key"
       ],
-      "sha256": "f4db6a90f635768e7084eea7c722fede6e0502264784f31a7e51dafb2f3a05a8"
+      "sha256": "2bc5c946829af88ff735f5b51738a7cec848064450a1d95256ec7520c0087844"
     },
     {
       "id": "language:word:law",
@@ -525,7 +550,7 @@
         "/$defs/task/properties/lift/items/properties/law",
         "/$defs/task/properties/lift/items/allOf/0/if/properties/law"
       ],
-      "sha256": "ff84df719e0e0a3fbfef828ea251cc5085d7483f0c18b72748212fdaff38f5d6"
+      "sha256": "2eac34afc62855a2217115b5a894d13787d0550b6af0a522912715c83210630d"
     },
     {
       "id": "language:word:lift",
@@ -536,7 +561,7 @@
       "sourcePointers": [
         "/$defs/task/properties/lift"
       ],
-      "sha256": "e75a2e77ecdd165b474e806d9d7b780957d18bf9585d24b7e7f51251bb0aafe7"
+      "sha256": "b156dd7240a5b4ab8d6cd5317152486ce00676edfaff308b195d739129ad49c0"
     },
     {
       "id": "language:word:map",
@@ -547,7 +572,7 @@
       "sourcePointers": [
         "/$defs/typeExpr/oneOf/2/properties/map"
       ],
-      "sha256": "2b55c344c8299d11594816f6384eb42e890f0c3a394b72e2dc6e5816d9006c2c"
+      "sha256": "40e3405ff31c2c99354d5a0c0a89a25a19192c2376aa44df299bfe14c524a796"
     },
     {
       "id": "language:word:max",
@@ -560,7 +585,7 @@
         "/$defs/typeExpr/oneOf/2/properties/integer/properties/max",
         "/$defs/typeExpr/oneOf/2/properties/number/properties/max"
       ],
-      "sha256": "fd15bdb0328e0694d2511df0bf36c08fdcbf555ed1d102b638892f25f1ce0205"
+      "sha256": "88116a13f82b7a098456a69197d3d01ba0abc693ea5e6b7e6177c4c3cbbc1147"
     },
     {
       "id": "language:word:max_attempts",
@@ -571,7 +596,7 @@
       "sourcePointers": [
         "/$defs/retry/properties/max_attempts"
       ],
-      "sha256": "6f0c1a8afdce9181e662b1ad084bea3bee357fbe6c0fd391dae59ca717f3f05e"
+      "sha256": "dfca88469699c9a8276845d5929e73ed6b7ef8d52428c5324ca0c331a2fd3def"
     },
     {
       "id": "language:word:max_items",
@@ -582,7 +607,7 @@
       "sourcePointers": [
         "/$defs/task/properties/for_each/properties/max_items"
       ],
-      "sha256": "4d41be35416b6a69571720743ed10deeec7ad681dd6ec8d3f15ec14241d787bb"
+      "sha256": "77406f48fc4e7d5a6676e1b807755603ddb3c87b6ff06ad414af7aa26b648ce5"
     },
     {
       "id": "language:word:max_len",
@@ -593,7 +618,7 @@
       "sourcePointers": [
         "/$defs/typeExpr/oneOf/2/properties/string/properties/max_len"
       ],
-      "sha256": "f639309c5baecaee05b2b316c17ac7bee3791bfce7160cf9bad101185ad806c9"
+      "sha256": "7a894c895f2ebca589f930de44a83914fb2756f17a3dc53a688f65c206fb7574"
     },
     {
       "id": "language:word:max_parallel",
@@ -604,7 +629,7 @@
       "sourcePointers": [
         "/$defs/task/properties/for_each/properties/max_parallel"
       ],
-      "sha256": "3c96a2ae02644bca6710e7e218e99e7f0eb05f03310b65912b6673593c7ba661"
+      "sha256": "4b3e885e86483594ee8a8b90b5c6ac294e9beb471913e679330971df340dcf95"
     },
     {
       "id": "language:word:max_tokens",
@@ -615,7 +640,7 @@
       "sourcePointers": [
         "/$defs/infer/properties/max_tokens"
       ],
-      "sha256": "e3a7f1f829f3ebc27ce3c7c698c16e1d8cdd8553b7f769c49c5068acb21e7bc6"
+      "sha256": "0b9b370309e3e5d7266e62accb298a5e74a8ba3533f6cd6b3b203df030685aa4"
     },
     {
       "id": "language:word:max_tokens_total",
@@ -626,7 +651,7 @@
       "sourcePointers": [
         "/$defs/agent/properties/max_tokens_total"
       ],
-      "sha256": "9ac8f6b84fb3f8b7237721f33b617ada57a079fc00f77b09823b6da623666842"
+      "sha256": "90ae1218979cf8f9cafbbf9149e9d6a1e62c12a042db408462981d15f789951a"
     },
     {
       "id": "language:word:max_turns",
@@ -637,7 +662,7 @@
       "sourcePointers": [
         "/$defs/agent/properties/max_turns"
       ],
-      "sha256": "cbfe80474639899fc1a31e31de07f0932ddfa51eb7ff09744dcc314b4b0fbb70"
+      "sha256": "d2d34108d81eac7fc8d306a8107a462653c641d859c5edcb7e66405741702136"
     },
     {
       "id": "language:word:min",
@@ -649,7 +674,29 @@
         "/$defs/typeExpr/oneOf/2/properties/integer/properties/min",
         "/$defs/typeExpr/oneOf/2/properties/number/properties/min"
       ],
-      "sha256": "bfbc29f18f03b9833e2af88e192fc504e21a622f8b60d30dc9915f7ed9b4b139"
+      "sha256": "0e9c361aba63fdf2398a82845e3bfcc67ef0f6ea1d61a23f6662cf0e435ff22c"
+    },
+    {
+      "id": "language:word:min_confidence",
+      "path": "reference/language/words/min_confidence",
+      "url": "https://docs.nika.sh/reference/language/words/min_confidence",
+      "relation": "exact",
+      "publication": "not-verified",
+      "sourcePointers": [
+        "/$defs/infer/properties/classify/properties/min_confidence"
+      ],
+      "sha256": "dfe25d1ae8da8b840a7cb79329ff8b47e8912c01a871f455b1a91002d21ea7ce"
+    },
+    {
+      "id": "language:word:min_interval",
+      "path": "reference/language/words/min_interval",
+      "url": "https://docs.nika.sh/reference/language/words/min_interval",
+      "relation": "exact",
+      "publication": "not-verified",
+      "sourcePointers": [
+        "/$defs/task/properties/for_each/properties/min_interval"
+      ],
+      "sha256": "d28716bd336377b72926a173cf6bb6ba57f6b76b71621ec913c5561000a715f9"
     },
     {
       "id": "language:word:min_len",
@@ -660,7 +707,7 @@
       "sourcePointers": [
         "/$defs/typeExpr/oneOf/2/properties/string/properties/min_len"
       ],
-      "sha256": "65eef1a345346063817a62d54253e77730ea0d8b357c653ae60f51605d09b9af"
+      "sha256": "7dda1062f9b4ff0deefd14f8aca064a7fe5bb20e90a2b5c5695fe2197408a831"
     },
     {
       "id": "language:word:model",
@@ -672,9 +719,10 @@
         "/properties/model",
         "/$defs/infer/properties/model",
         "/$defs/agent/properties/model",
-        "/$defs/agent/properties/images/properties/draw/properties/model"
+        "/$defs/agent/properties/images/properties/draw/properties/model",
+        "/$defs/accessAlternative/properties/model"
       ],
-      "sha256": "de2c1bf0c62efa9dfa8ec79863d4bb349d70e22ad722d68a8f7f27f7592c8883"
+      "sha256": "6c22500802178adda842bcde7b237b8a610d65d7e396fd3449951220e034af9a"
     },
     {
       "id": "language:word:net",
@@ -685,7 +733,7 @@
       "sourcePointers": [
         "/properties/permits/properties/net"
       ],
-      "sha256": "42453915053ebcc2b7d8ecb6193ed7de3b38df0f28d76770f1df0435e1ae299c"
+      "sha256": "c10000740add4ff0deb316d6e6c12a282431b07cf1ce4f1a91ea376086319289"
     },
     {
       "id": "language:word:nika",
@@ -696,7 +744,19 @@
       "sourcePointers": [
         "/properties/nika"
       ],
-      "sha256": "d8ee74d64ac73f9bd0c9d52763f395e1d161a62b3c087edcaf0ece71ebc384a3"
+      "sha256": "30eff3f274ac2a49ecc4c43d6c371c898380f0b7054e7ee8b54397e012d10bab"
+    },
+    {
+      "id": "language:word:none",
+      "path": "reference/language/words/none",
+      "url": "https://docs.nika.sh/reference/language/words/none",
+      "relation": "exact",
+      "publication": "not-verified",
+      "sourcePointers": [
+        "/$defs/infer/properties/classify/properties/none",
+        "/$defs/infer/properties/classify/if/properties/none"
+      ],
+      "sha256": "13a6125533de165d2ce356de24b61b8a23560e1bedd34c5f4eb98d6315439cf8"
     },
     {
       "id": "language:word:number",
@@ -707,7 +767,7 @@
       "sourcePointers": [
         "/$defs/typeExpr/oneOf/2/properties/number"
       ],
-      "sha256": "625b6b6dc708131ea712857bdb9891ea661cc72a40a036031e452feb6849fef7"
+      "sha256": "a864aeb9713e2ae0b890698f11b41b84706c85e7813ce0796483e155a58d83fb"
     },
     {
       "id": "language:word:object",
@@ -718,7 +778,18 @@
       "sourcePointers": [
         "/$defs/typeExpr/oneOf/2/properties/object"
       ],
-      "sha256": "70ac4c6c4ec2496209be2543d48a6e2c7d81a1b46fa210b15139e5bf838c54fa"
+      "sha256": "fe328d53ba9cf565d0927341c79e29a9ba0a957d02a961c60faaf3a34c4f8f86"
+    },
+    {
+      "id": "language:word:ok_exit",
+      "path": "reference/language/words/ok_exit",
+      "url": "https://docs.nika.sh/reference/language/words/ok_exit",
+      "relation": "exact",
+      "publication": "not-verified",
+      "sourcePointers": [
+        "/$defs/exec/properties/ok_exit"
+      ],
+      "sha256": "be5722652e93352f9a76ffb3077dba3afe4164a6c45ea7ab2e83d4a6a527b2e1"
     },
     {
       "id": "language:word:on_codes",
@@ -730,7 +801,7 @@
         "/$defs/retry/properties/on_codes",
         "/$defs/onError/properties/on_codes"
       ],
-      "sha256": "b3883a2ed2f39b2063299c4fa86d8c401639523a1ada8456ffa15c18198ff4e9"
+      "sha256": "abf038ab4a9d78a079050c5bb053f1fdfacd04b8fbaeb45d09090b7bb35fc6b4"
     },
     {
       "id": "language:word:on_error",
@@ -741,7 +812,7 @@
       "sourcePointers": [
         "/$defs/task/properties/on_error"
       ],
-      "sha256": "9a86990e2dba649ff054a4eb917a7af6b99d02c517b4f7e444bb0c07e5ed3052"
+      "sha256": "394fbd7467d39ecccef88b9284129e895e86dfaca21484941b5e9f5f596c4f49"
     },
     {
       "id": "language:word:optional",
@@ -752,7 +823,19 @@
       "sourcePointers": [
         "/$defs/fieldTypeExpr/oneOf/1/properties/optional"
       ],
-      "sha256": "4147932a17ee7f543014d38c90e70a3c6334399010a684ed7a906eba5b2c4486"
+      "sha256": "9d41a25cfd1a8e5063911ca6cf13defc2e3a1c734f544773b25a161d00ef6a2c"
+    },
+    {
+      "id": "language:word:options",
+      "path": "reference/language/words/options",
+      "url": "https://docs.nika.sh/reference/language/words/options",
+      "relation": "exact",
+      "publication": "not-verified",
+      "sourcePointers": [
+        "/$defs/infer/properties/classify/properties/options",
+        "/$defs/infer/properties/classify/then/properties/options"
+      ],
+      "sha256": "77449917b4ec0467e9e95c59517f98d879d98b2dc1bc9ee3dea0cb598b464792"
     },
     {
       "id": "language:word:outputs",
@@ -763,7 +846,7 @@
       "sourcePointers": [
         "/properties/outputs"
       ],
-      "sha256": "47a5e6e9db2d0ed6e85a8253df34547121eed58f65f5b6c01ad87d22721824a5"
+      "sha256": "554de583d4c2ad3050a4ec6fb0354861fcd78494b8b6e0f38c827f2dc1fc1b9b"
     },
     {
       "id": "language:word:path",
@@ -776,7 +859,7 @@
         "/$defs/infer/properties/vision/items/properties/path",
         "/$defs/agent/properties/vision/items/properties/path"
       ],
-      "sha256": "67760d85434e251e9bbe3ae99c887a9f52c5fbb1138aeffe2bc673f7f14b15a0"
+      "sha256": "46b64b57c2b18d017faa9ec0b511a36940dfb6d2267b8bb096014a109babac6c"
     },
     {
       "id": "language:word:pattern",
@@ -787,7 +870,7 @@
       "sourcePointers": [
         "/$defs/typeExpr/oneOf/2/properties/string/properties/pattern"
       ],
-      "sha256": "60c50f61c1f0c1ab49f1d5f64dea6e7c020a851be44ab3649e556acbd9f8e898"
+      "sha256": "fc6832fbcc8381d5ec0c7ba83306716089f4c6704771d31453c14099369c4184"
     },
     {
       "id": "language:word:permits",
@@ -798,7 +881,7 @@
       "sourcePointers": [
         "/properties/permits"
       ],
-      "sha256": "443fb752e3d169d6ba88ac1023e148a0657b52c19ec60ccbb24dadb020a5f12b"
+      "sha256": "c9b8a3934604e07efa506c9ddeb73ec9e7eb1ecc4c15cf84fc42609ce9cd0934"
     },
     {
       "id": "language:word:profile",
@@ -807,9 +890,10 @@
       "relation": "exact",
       "publication": "not-verified",
       "sourcePointers": [
-        "/properties/run/properties/access/properties/profile"
+        "/$defs/accessSelection/properties/profile",
+        "/$defs/accessAlternative/properties/profile"
       ],
-      "sha256": "81be6a136440dea2bf4638a7ca4d66cfc44e2af91b96dca8d4a8f0b933963c12"
+      "sha256": "0abc206e0e7faf8eb263b6190ada57ed764b6f817e5f26620922d79a61e53b01"
     },
     {
       "id": "language:word:prompt",
@@ -821,7 +905,7 @@
         "/$defs/infer/properties/prompt",
         "/$defs/agent/properties/prompt"
       ],
-      "sha256": "e5b48e9ebfd4701c7ccbfcf639d722486a729c29c66137d08322e7e52e9f653b"
+      "sha256": "f3c0258b7fd65749a57223adbd69b9aeb85b11a33f14ad2a1430c397f15e208b"
     },
     {
       "id": "language:word:protocol",
@@ -830,10 +914,12 @@
       "relation": "exact",
       "publication": "not-verified",
       "sourcePointers": [
-        "/properties/run/properties/access/properties/protocol",
-        "/properties/run/properties/access/not/properties/protocol"
+        "/$defs/accessSelection/properties/protocol",
+        "/$defs/accessSelection/not/properties/protocol",
+        "/$defs/accessAlternative/properties/protocol",
+        "/$defs/accessAlternative/not/properties/protocol"
       ],
-      "sha256": "cf3212618a172940c043eef282fd716f0537fb1a5bf9184bd17e871c3e8b550d"
+      "sha256": "521673919ede9d458960355ebd4862769e15f6f3c4dea2e10294d40ed2616d39"
     },
     {
       "id": "language:word:read",
@@ -844,7 +930,7 @@
       "sourcePointers": [
         "/properties/permits/properties/fs/properties/read"
       ],
-      "sha256": "73b95f3d39a4c9f25bcf4fd68e94971af49dd16d9479374b85a290d4b0e0a59f"
+      "sha256": "ab6c6e11ba44440941d28ac752a28554cc61c0a8eb9093f5df97aed56223fc4c"
     },
     {
       "id": "language:word:reasoning",
@@ -853,9 +939,12 @@
       "relation": "exact",
       "publication": "not-verified",
       "sourcePointers": [
-        "/properties/run/properties/reasoning"
+        "/properties/run/properties/reasoning",
+        "/$defs/infer/properties/reasoning",
+        "/$defs/agent/properties/reasoning",
+        "/$defs/accessAlternative/properties/reasoning"
       ],
-      "sha256": "ab59e8d0f57151f490d17436e5bb3f408d44ad67c172fa3fede528112257cdfe"
+      "sha256": "6c553a7502da1af6be69ade2846c0eb5993bc8a320f7af6e85d5c3bfbf72d33a"
     },
     {
       "id": "language:word:recover",
@@ -866,7 +955,7 @@
       "sourcePointers": [
         "/$defs/onError/properties/recover"
       ],
-      "sha256": "f6cb3a76418ba7838a2af0eb3aab3fa614e4ce60183d923a95195c1753ec005f"
+      "sha256": "3a67e6fac11b6406a735a0cb5f91b5ad0dbfa9a6dd12550ce68fa9f9a70f1a72"
     },
     {
       "id": "language:word:required",
@@ -877,7 +966,7 @@
       "sourcePointers": [
         "/properties/inputs/additionalProperties/properties/required"
       ],
-      "sha256": "07af808fc6d4376a877db87d7f2866f1ae72785f73005609ce161c2177b9f25b"
+      "sha256": "023537683ff3b5846718cf9339e73d6734769f314db7d5ea4ee62218a908d6b2"
     },
     {
       "id": "language:word:retry",
@@ -888,7 +977,7 @@
       "sourcePointers": [
         "/$defs/task/properties/retry"
       ],
-      "sha256": "01e8bf023ec9890a32920270ace6663e40c6db08bd33ab561f22922ed85eda28"
+      "sha256": "354b0d8c2f90666516c8480542cb560c1f601fb703f743b1f5922c583dbf8ac7"
     },
     {
       "id": "language:word:returns",
@@ -899,7 +988,7 @@
       "sourcePointers": [
         "/$defs/task/properties/returns"
       ],
-      "sha256": "bc275d305314f79e183cf73b7d4061cee743671def548a7cc4add9d39a84c600"
+      "sha256": "936e36fbc54cbf3dd893829ef907fbb3a3c8cec9f722531220c5765c61d7164d"
     },
     {
       "id": "language:word:run",
@@ -910,7 +999,7 @@
       "sourcePointers": [
         "/properties/run"
       ],
-      "sha256": "e6326223ac6685d7679fd067129725ae760e864de1831241fff817fe8c2bd832"
+      "sha256": "8f1000b9d43c7afeca1f221e1816626cabb14a01abbc15eff915cedf192e795d"
     },
     {
       "id": "language:word:save",
@@ -921,7 +1010,7 @@
       "sourcePointers": [
         "/$defs/agent/properties/images/properties/save"
       ],
-      "sha256": "e54318161ac71a582c07b2df98afa765da02956423731d89dc20a210f07405b2"
+      "sha256": "7883601ec605bd7346d188e385e02985362d84cbb74240de5de664d17f5d1d3c"
     },
     {
       "id": "language:word:schema",
@@ -933,7 +1022,7 @@
         "/$defs/infer/properties/schema",
         "/$defs/agent/properties/schema"
       ],
-      "sha256": "5424b7e067aa046195a998db68d817365cdd0dc86e6466d218002183282a54a2"
+      "sha256": "9019620d40d9430049e15059d6455161585b291f6e4f3b9dff22bb880dddd213"
     },
     {
       "id": "language:word:secrets",
@@ -944,7 +1033,7 @@
       "sourcePointers": [
         "/properties/secrets"
       ],
-      "sha256": "5717f9d8c298f74a9f34c50a2399216e5aeeb24a1842d10266fee13b3b49ce99"
+      "sha256": "3444af913a8c6d292ae04fa07e623460af5fb0bdaeeb631b5a2bd8359f051927"
     },
     {
       "id": "language:word:seeded",
@@ -955,7 +1044,7 @@
       "sourcePointers": [
         "/properties/run/properties/entropy/anyOf/1/properties/seeded"
       ],
-      "sha256": "00bfbc3236e5385ef62982432553d41d7cfc3db919bbfdb5065ea62c46ea5060"
+      "sha256": "f82422480d58635d3052eeb69393d0e5d633b0d01618193ddd67b0c60c5bbced"
     },
     {
       "id": "language:word:service_tier",
@@ -964,9 +1053,10 @@
       "relation": "exact",
       "publication": "not-verified",
       "sourcePointers": [
-        "/properties/run/properties/access/properties/service_tier"
+        "/$defs/accessSelection/properties/service_tier",
+        "/$defs/accessAlternative/properties/service_tier"
       ],
-      "sha256": "cd5a6de894a6623846ff6c98fc4cf06effe1b313b177a89c92490ed89fe0e573"
+      "sha256": "2d64d170bff062ca0a086d46415509a7c781afd990bf5cae994aff8b9b92f2b9"
     },
     {
       "id": "language:word:shell",
@@ -977,7 +1067,7 @@
       "sourcePointers": [
         "/$defs/exec/properties/shell"
       ],
-      "sha256": "bff9dcaf869b21542ad7c550243dceed99e3baf5cfbdfef4d782d2a344f6045f"
+      "sha256": "b0876dd409c044f04fe57c9eb6a538dd7cc9630bd7a46026fc83ef7147440d48"
     },
     {
       "id": "language:word:skills",
@@ -988,7 +1078,7 @@
       "sourcePointers": [
         "/$defs/agent/properties/skills"
       ],
-      "sha256": "a79fb9b79026e0cf46270b8fc4e6980f4caf818267fd38d1f008708442f76608"
+      "sha256": "caa17ad6947db988764e29a2d68e9a1eb0383398eddcf20abbed1dbbddbfd303"
     },
     {
       "id": "language:word:skip",
@@ -999,7 +1089,7 @@
       "sourcePointers": [
         "/$defs/onError/properties/skip"
       ],
-      "sha256": "a24d83b6a65d8b3b218b0a4ad13a3a1f50f0f3ab15823d04f0441eb190aa3461"
+      "sha256": "23932f107e345e6cb6af1e985085de9e2cb8197c39963eed3e19d91f80411918"
     },
     {
       "id": "language:word:source",
@@ -1015,7 +1105,7 @@
         "/$defs/agent/properties/vision/items/allOf/0/if/properties/source",
         "/$defs/agent/properties/vision/items/allOf/1/if/properties/source"
       ],
-      "sha256": "d6125a7ab49228c57cdeb19851f0779d9bae7379a2d4faada19c2b1b3717dd25"
+      "sha256": "89ae23b26b252e1b666c804b2521191007e7413db1fc8e1333abb0f6713975bf"
     },
     {
       "id": "language:word:stdin",
@@ -1026,7 +1116,7 @@
       "sourcePointers": [
         "/$defs/exec/properties/stdin"
       ],
-      "sha256": "266e2e20a8000ff1e10fef998e9332c53a75b2650847053f773b61c49ab2210a"
+      "sha256": "3a7bfec0ea8e2f05bc2b9717b994254e5cac8005fdeb094b5e4adf7bb5ba1a4e"
     },
     {
       "id": "language:word:string",
@@ -1037,7 +1127,7 @@
       "sourcePointers": [
         "/$defs/typeExpr/oneOf/2/properties/string"
       ],
-      "sha256": "e85cccfe328aa02ec8ca81b91bcfe6aa528505f8eaca3bdd7d8db806d21599e4"
+      "sha256": "3062090f76ec5df5e9b8c46e4543aa25fadd1196df211266bd5d410886009ea1"
     },
     {
       "id": "language:word:system",
@@ -1049,7 +1139,7 @@
         "/$defs/infer/properties/system",
         "/$defs/agent/properties/system"
       ],
-      "sha256": "f7b23f0ee406240c93a52e6198d9cf671dae70fa9e662e03fa8385dea6ecc20c"
+      "sha256": "ac78a898c92a5a0d9010c329f68b81ac47fe8c77d0c3ec409e423b922a0fe4fd"
     },
     {
       "id": "language:word:tasks",
@@ -1060,7 +1150,7 @@
       "sourcePointers": [
         "/properties/tasks"
       ],
-      "sha256": "c396e5a0cf99a898fab36e60e0fe01db10efd924298cc1b9f959ed5443151376"
+      "sha256": "abda87ea241a3e3c8bb4ff9916de010b95b7518d66636277be9b0fa94a8a2605"
     },
     {
       "id": "language:word:temperature",
@@ -1072,7 +1162,7 @@
         "/$defs/infer/properties/temperature",
         "/$defs/agent/properties/temperature"
       ],
-      "sha256": "f389472e38e18b3446bfb8628bdb1729823e3c51beb18ffa7b0ca2904b551e12"
+      "sha256": "2fe49111b811ab818e538989685bef2e36cf22c80ed6dabab5417d6ddd16555f"
     },
     {
       "id": "language:word:thinking",
@@ -1083,7 +1173,7 @@
       "sourcePointers": [
         "/$defs/infer/properties/thinking"
       ],
-      "sha256": "bc0759056219cbe40d36d32e45c4ca54df78b8c9edb714713b04fed2e6014fb8"
+      "sha256": "455068fd498d10196be999ef5483c04bffc479d2d9edb7f701f337d72b084e68"
     },
     {
       "id": "language:word:timeout",
@@ -1094,7 +1184,7 @@
       "sourcePointers": [
         "/$defs/task/properties/timeout"
       ],
-      "sha256": "801e8abff1eff7ff99865e0ba2e21c1dbc552a1b1f7e684c656d5dc78cc0160e"
+      "sha256": "4b3359476215d96d0b71c442788532519d8e9ec26facd8873df337c02bbba56d"
     },
     {
       "id": "language:word:to",
@@ -1105,7 +1195,7 @@
       "sourcePointers": [
         "/properties/secrets/additionalProperties/properties/egress/items/properties/to"
       ],
-      "sha256": "b9b21dafb6871dbb2224ebf4d0cbedf7bd7ef027c460a60db07b29384a0ea2f5"
+      "sha256": "b334c1529d6bdc27b77d4530ea0a8ba98a1c3ed7367c190b09223691da084065"
     },
     {
       "id": "language:word:tool",
@@ -1116,7 +1206,7 @@
       "sourcePointers": [
         "/$defs/invoke/properties/tool"
       ],
-      "sha256": "582250981c7b5c041b168b3eb5e8c43976538b13cb4958441bd77fb0e25703d9"
+      "sha256": "ca3fdc7c99aed097fe44d72a2912e61ebba5cc42578f3f6a8b63eed2814266a1"
     },
     {
       "id": "language:word:tools",
@@ -1128,7 +1218,7 @@
         "/properties/permits/properties/tools",
         "/$defs/agent/properties/tools"
       ],
-      "sha256": "189ccd9cba319bee615c83108c73fd4f18adbfbe9d3c7e44565d1bfae69f8cdb"
+      "sha256": "a0c83e9bbb88c49da35cfcb7c0cf45ab37170c94aec38d01698ee8046861fb7f"
     },
     {
       "id": "language:word:type",
@@ -1141,7 +1231,7 @@
         "/properties/const/additionalProperties/then/properties/type",
         "/properties/outputs/additionalProperties/anyOf/1/properties/type"
       ],
-      "sha256": "7be9c0a44d41dc86e154f2aaa814cf32bcf128ca3bc25ac35c6f81c77c5f1fdb"
+      "sha256": "608d91d9df958bfd7e9df3a0dd84191d4313e4b47950be14452be9d53c117844"
     },
     {
       "id": "language:word:union",
@@ -1152,7 +1242,7 @@
       "sourcePointers": [
         "/$defs/typeExpr/oneOf/2/properties/union"
       ],
-      "sha256": "f308a5fbcb10bee5076545da813f4390a14245d8baa41c96bb5f4247530155bb"
+      "sha256": "98e84abd122a6d4b66dff6f9c2e3eeae70dd04a391ddc5472aea4b0758c37c95"
     },
     {
       "id": "language:word:url",
@@ -1164,7 +1254,7 @@
         "/$defs/infer/properties/vision/items/properties/url",
         "/$defs/agent/properties/vision/items/properties/url"
       ],
-      "sha256": "d82cf0f52afa5021167c057b3df395c2548394c64ce78c162964987118e28293"
+      "sha256": "678c7cea5ce9693dd48c8d35afb19acdcaa3fd6276c85e40d030d2fd68d29c8d"
     },
     {
       "id": "language:word:value",
@@ -1176,7 +1266,7 @@
         "/properties/const/additionalProperties/then/properties/value",
         "/properties/outputs/additionalProperties/anyOf/1/properties/value"
       ],
-      "sha256": "56f12b9fc553d6cd1a62016c05d67d5d278fdaef042e1cf0c546db83f262b0c0"
+      "sha256": "4ed553eb9d506425744fdc912c26f2f784061dfb5ba63b553334e385048b79cf"
     },
     {
       "id": "language:word:via",
@@ -1185,9 +1275,11 @@
       "relation": "exact",
       "publication": "not-verified",
       "sourcePointers": [
-        "/properties/run/properties/access/properties/via"
+        "/$defs/accessSelection/properties/via",
+        "/$defs/accessSelection/if/properties/via",
+        "/$defs/accessAlternative/properties/via"
       ],
-      "sha256": "f718bbb73f6b908dbbc55b3176eb3941704da864fbbb8defc33b24deff681683"
+      "sha256": "13d1243d0e070bf04f5dab57fd685607e168f32919d31f76b864cf2f99e675d2"
     },
     {
       "id": "language:word:vision",
@@ -1199,7 +1291,7 @@
         "/$defs/infer/properties/vision",
         "/$defs/agent/properties/vision"
       ],
-      "sha256": "472fdaf8cc9037de9d8d0e73b33f3bc94845506ad3a8dd444004cc9bdf0d3f4e"
+      "sha256": "51e86c3981b5c4261a03c26bc33bb8ae931901e5c23c11517545d7eb51ca676c"
     },
     {
       "id": "language:word:when",
@@ -1210,7 +1302,7 @@
       "sourcePointers": [
         "/$defs/task/properties/when"
       ],
-      "sha256": "6d2012aa4c5e925139d1bcb4d83bbe4b70551019a295532c4df97d72f2b09de4"
+      "sha256": "f4eb62b95a902977fcb30b59a4514f79ea34314c44055b7633e701ecf4c74c4a"
     },
     {
       "id": "language:word:with",
@@ -1221,7 +1313,7 @@
       "sourcePointers": [
         "/$defs/task/properties/with"
       ],
-      "sha256": "d466294b034cec79a162f015c03223a6c803e8dedbb6899f1c38e6ca6237f89b"
+      "sha256": "d52408c26fe1046f8d2336e472f2067a5588ae1e47f9502d3dd6ddc580a1f805"
     },
     {
       "id": "language:word:workflow",
@@ -1232,7 +1324,7 @@
       "sourcePointers": [
         "/$defs/invoke/properties/workflow"
       ],
-      "sha256": "7be55f935ca7173f177ac27a1a331a23875c1155f26848a0761e597b7e7a1784"
+      "sha256": "2ee398210c66b1751aa195cf816777a6cd045a657fbded5263f8eca9b9a73d3d"
     },
     {
       "id": "language:word:write",
@@ -1243,7 +1335,7 @@
       "sourcePointers": [
         "/properties/permits/properties/fs/properties/write"
       ],
-      "sha256": "a03d20d357adec2b06e53de09f6f43eb49087e02ddb860ff18b84f40bf766654"
+      "sha256": "326c1ad0686bdfdc6ecd2d5fd0a2d2b3bb607c5f5831676ac6c3d6652b7d1626"
     }
   ]
 }

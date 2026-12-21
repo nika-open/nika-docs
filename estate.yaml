@@ -18,11 +18,11 @@ classes:
   testimonial: "captured evidence — fixtures, corpora, traces, receipts: proves behavior; neither shipped source nor regenerable output"
   foreign: "pointer to a third-party sovereign source"
 summary:
-  classified_files: 448
+  classified_files: 455
   file_rows: 51
   pattern_rows: 6
   by_class:
-    authored: 441
+    authored: 448
     authored-pin: 1
     generated: 4
     pinned-copy: 2
@@ -88,7 +88,7 @@ files:
     - "scripts/release_catalog.py"
 - path: "docs.json"
   class: authored
-  sha256: 40da9b89987bb1a525d92c4d586eefb50500cca513aa192cdf3bddd0b36f1ee8
+  sha256: 47b440f7af74da4607956b36343c9bf885560759576f022e815a2dd4c766b072
   evidence: "hand-written Mintlify config (nav + theme + metadata) · no generation marker"
   note: "theme colors follow the nika-spec design-tokens SSOT — advisory parity gate: gate.yml step 'docs.json theme parity vs the design-tokens SSOT (advisory)' (continue-on-error)"
 - path: "global.css"
@@ -295,8 +295,8 @@ files:
 patterns:
 - glob: "**.mdx"
   class: authored
-  match_count: 301
-  aggregate_sha256: f69174516388427b80ac13d7e247b6dfc83218d402dc9425d523040d7aa699e0
+  match_count: 308
+  aggregate_sha256: 76a15deb74265857d0e22f90c726c554e5f7409f9fd138d27cbedf35a12ca1be
   evidence: "hand-written MDX page (frontmatter + prose · no generation marker · volatile counts import the generated snippets per AGENTS.md rule 1)"
 - glob: "videos/**"
   class: authored
@@ -325,7 +325,7 @@ patterns:
 - glob: "**"
   class: authored
   match_count: 47
-  aggregate_sha256: d5107a16cc492f5ab600d51136cf5a8377b959fce3d65e09e8589dcc4dbaae1d
+  aggregate_sha256: 81a345036048fd4b39e6d246b7b6eaebdf44f8908bdcb55ff8d5b6dea4273071
   evidence: "no generation marker or known role found"
   note: "unverified-default"
 unverified:

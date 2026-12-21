@@ -41,9 +41,14 @@ invoke:
     compile_to: vega_lite                 # optional · also writes the .vl.json sibling
 ```
 
-Pure compute + ONE permit-gated write (`out:` rides `permits.fs.write` ·
-a `data.path` source rides `permits.fs.read`). No network, no clock, no
-keys — identical `(spec, data)` produce **byte-identical SVG** on every
+Pure compute + permit-gated writes: `out:` rides `permits.fs.write`, and
+with `compile_to: vega_lite` so does the second file written beside it, the
+`.vl.json` (the `out:` path with every trailing `.svg` removed and
+`.vl.json` added). Both are judged at check in the forms
+[10 §The values check can judge](https://github.com/nika-open/nika-spec/blob/a165fdddeb1f3ace628b95e410c3ef58b238546f/spec/10-authority.md#the-values-check-can-judge-normative)
+gives `out:`, and at run on their resolved paths before either file is
+written. A `data.path` source rides `permits.fs.read`. No network, no
+clock, no keys — identical `(spec, data)` produce **byte-identical SVG** on every
 platform, re-runs are idempotent (hash-equal artifacts are never
 rewritten), and `outputs:` carries the receipts: `path · sha256 ·
 data_sha256 · width · height · bytes · wrote · warnings`.
@@ -70,8 +75,8 @@ collapsed · 006 type mismatch · 007 too many points · 008 I/O).
 
 ## Contract provenance
 
-[Read the pinned specification](https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/stdlib/builtins-v0.1.md#L784) · [Canonical registry](https://github.com/nika-open/nika-spec/blob/cf296b9e0156d7f02a102a9139b317fd56ecf293/canon/builtins.yaml).
+[Read the pinned specification](https://github.com/nika-open/nika-spec/blob/a165fdddeb1f3ace628b95e410c3ef58b238546f/stdlib/builtins-v0.1.md#L934) · [Canonical registry](https://github.com/nika-open/nika-spec/blob/a165fdddeb1f3ace628b95e410c3ef58b238546f/canon/builtins.yaml).
 
-Tool identity: `nika:chart`. Specification revision: `cf296b9e0156`.
+Tool identity: `nika:chart`. Specification revision: `a165fdddeb1f`.
 
 <Ecosystem />

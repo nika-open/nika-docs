@@ -1,6 +1,6 @@
 ---
 title: "SDK configuration"
-description: "Constructor, remote and per-operation options of @nika-open/nika 0.127.0."
+description: "Constructor, remote and per-operation options of @nika-open/nika 0.129.0."
 sidebarTitle: "Configuration"
 icon: "sliders"
 ---
@@ -112,10 +112,10 @@ form. Combining `vars` with `inputs` rejects `run()`.
 `model:` picks the intelligence; `access` picks the path the engine takes to
 it, the value `nika run --access` and `nika check --access` take: an access
 class (`local`, `mock`, `harness`, `oauth`, `api`) or a harness seat
-(`claude-code`, `codex`, `copilot`, `gemini-cli`, `grok-build`, `kimi-code`,
-`opencode`, `qwen-code`). `NikaAccessPin` lists those words for completion and
-takes any string: the engine judges a pin and never substitutes another path
-or model.
+(`antigravity`, `claude-code`, `codex`, `copilot`, `gemini-cli`, `grok-build`,
+`kimi-code`, `opencode`, `qwen-code`). `NikaAccessPin` lists those words for
+completion and takes any string: the engine judges a pin and never substitutes
+another path or model.
 
 ```ts
 const report = await nika.check('triage.nika', { access: 'mock' })

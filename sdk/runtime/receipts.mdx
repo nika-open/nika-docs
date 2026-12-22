@@ -110,7 +110,7 @@ succeeds and prints `false invalid receipt_mismatch` and `sealed: false`.
 
 ## What the verdict means
 
-Measured with `@nika-open/nika` 0.123.0 on both transports:
+Measured with `@nika-open/nika` 0.129.0 on both transports:
 
 | Transport | Signing key | `traceVerify(receipt)` answers |
 |---|---|---|
@@ -150,14 +150,19 @@ Pass a receipt back exactly as you received it.
 
 ## Keep a local receipt verifiable
 
-A local receipt points at its trace file by a path **relative to the client's
-`cwd`**, and that file is subject to retention:
+A local receipt points at its trace file, usually by a path **relative to the
+client's `cwd`**, and that file is subject to retention:
 
 - Verify it from a client with the same `cwd`. From another directory, or
   once the file is gone, `traceVerify(receipt)` answers `verdict: 'invalid'` with
   `exitCode` 3 and no `reason`: the engine cannot read the trace.
-- By default the engine keeps the last 10 traces per workflow, at most 30
-  days old, within 256 MB. `NIKA_TRACE_KEEP`, `NIKA_TRACE_MAX_AGE_DAYS` and
+- Since 0.129.0, `trace_path` can be absolute: a workflow you name by an
+  absolute path can keep its trace in its own project instead of the `cwd`
+  ([which folder](/sdk/project/cwd-and-monorepos#a-workflow-named-by-an-absolute-path)).
+  `path.resolve(cwd, receipt.trace_path)` reads both forms.
+- By default the engine keeps, for each workflow, its 10 newest failed traces
+  and its 10 newest others, at most 30 days old, within 256 MB.
+  `NIKA_TRACE_KEEP`, `NIKA_TRACE_MAX_AGE_DAYS` and
   `NIKA_TRACE_BUDGET_MB` change the three bounds, and `traces.keep` in
   [`nika.yaml`](/sdk/project/nika-yaml) sets the age cap. For long-lived
   audit evidence, export a dossier (journal, manifest, receipt and

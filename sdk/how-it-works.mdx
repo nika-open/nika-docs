@@ -127,7 +127,7 @@ Measured with `@nika-open/nika` 0.123.0 and its bundled engine, and
 | `run.id` | a throwaway id of this process | the durable job id: the one to store |
 | `run.status()`, `attachRun()` | refused | durable status and reattachment |
 | `run.cancel()` | signals the engine; the task in flight finishes, the result is `cancelled` | 202 `cancellation_requested`; `interrupted` if the run has not settled after the server's 5 s grace |
-| A human gate | `paused`; resume from the CLI with `--resume <trace> --answer` | `paused`; 0.123.0 has no route to answer it |
+| A human gate | `paused`; resume from the CLI with `--resume <trace> --answer` | `paused`; the server has no route to answer it |
 | `traceVerify(receipt)` | `verified`, or `invalid` (`receipt_mismatch`) without a signing key | the server's verdict: `sealed`, or `ok` (intact, unsigned) |
 | `schedule()`, `listWorkflows()` | refused | the server's schedules and served workflows |
 | `compile()` | deterministic; `authoringModel` seats a model | deterministic; a model round needs a server started with `--authoring-model` |

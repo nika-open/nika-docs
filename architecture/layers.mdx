@@ -110,13 +110,13 @@ is the npm package `@nika-open/nika`, in its own repository.
 - **`check-crate-gates.sh`** (`scripts/ci/`) runs the
   [admission gates](/architecture/admission) for a crate.
 
-<Accordion title="Capability axes: a vocabulary, not enforced in 0.123.0" icon="shield">
+<Accordion title="Capability axes: a vocabulary, not enforced" icon="shield">
   The engine's design gave each effect crate a list of capability axes
   (`reads-env`, `reads-fs`, `rw-fs`, `exec-shell`, `net-egress`,
   `net-ingress`, `spawns-thread`, `mutates-global`, `panics-allowed`,
   `reads-secrets`, `time-mutation`, `allocator-sensitive`,
   `thread-local-state`). No registry file declares them and no CI check
-  enforces them at v0.123.0. The runtime boundary a workflow meets is its
+  enforces them. The runtime boundary a workflow meets is its
   `permits:` block and the OS sandbox ([Security](/concepts/security)).
 </Accordion>
 

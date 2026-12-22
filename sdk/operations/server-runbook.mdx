@@ -61,7 +61,7 @@ default) for its running and queued jobs when it stops. Give systemd
 `TimeoutStopSec` of the grace plus 15 seconds, so 45 by default, and raise
 both together.
 
-For unattended jobs on an API route the catalog cannot price, configure
+For unattended jobs on an API route with no admission price, configure
 [standing cost rules](/sdk/operations/standing-cost-policy) in the service's
 startup command. Keep the project `.nika/` durable: its admission-window
 ledger is separate from `--state-root`. A rule bounds requests and run

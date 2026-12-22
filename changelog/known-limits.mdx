@@ -1,20 +1,24 @@
 ---
-title: "Known limits in 0.127"
-description: "What the 0.127 release does not do, in plain words, with a way to work with each limit."
+title: "Known limits in 0.129"
+description: "What the 0.129 release does not do, in plain words, with a way to work with each limit."
 sidebarTitle: "Known limits"
 icon: "triangle-exclamation"
 ---
 
 import { SDK } from "/snippets/_sdk-contract.mdx"
 
-These are the known limits of Nika 0.127. Each one says what happens and what
+These are the known limits of Nika 0.129. Each one says what happens and what
 you can do about it today. They describe this release, not a promise about the
 next one: the [roadmap](/changelog/roadmap) covers direction, and
 [releases](/changelog/releases) lists what each version changed.
 
+The npm package {SDK.package}@{SDK.sourceVersion} starts the engine of its own
+version. A limit that 0.128 or 0.129 lifted still applies to the runs your
+app starts through it.
+
 ## No video yet
 
-0.127 builds images (`nika:image_generate`, `nika:image_fx`, and contact
+0.129 builds images (`nika:image_generate`, `nika:image_fx`, and contact
 sheets with `nika:image_compose`) and narration (`nika:tts_generate`), but it
 does not assemble video. Native video assembly is planned for a later
 release. Until then, a video tool you install yourself can run from an
@@ -60,16 +64,15 @@ What it does not do:
 - **The TypeScript SDK does not expose the routes 0.125 added.**
   {SDK.package}@{SDK.sourceVersion} sends no `owner`, `labels` or `retry`, and
   has no call for the job list, a retry, the attempts, the occupancy or the
-  schedule list, removal and trigger: call them over HTTP. The published 0.124
-  SDK keeps working against a 0.125.0 server. A job started again keeps its
-  id; its `execution_id` and `trace_id` change, and an SDK call still
-  following that job stops with `NikaProtocolError` (the durable execution
-  identity changed). Read its attempts over HTTP
+  schedule list, removal and trigger: call them over HTTP. A job started again
+  keeps its id; its `execution_id` and `trace_id` change, and an SDK call
+  still following that job stops with `NikaProtocolError` (the durable
+  execution identity changed). Read its attempts over HTTP
   (`GET /v1/jobs/{id}/attempts`).
-- **No way back without a copy.** 0.125 moves the job store to format 4 the
-  first time a resident holds the state root, and a 0.124.x resident refuses
-  a format-4 store. Copy the state root (`.nika/serve` by default) before
-  upgrading to keep a way back
+- **No way back to 0.124 without a copy.** Since 0.125 the job store is in
+  format 4: the first resident that holds the state root moves it there, and a
+  0.124.x resident refuses it. Copy the state root (`.nika/serve` by default)
+  before upgrading to keep a way back
   ([Server runbook](/sdk/operations/server-runbook#upgrade-and-keep-a-way-back)).
   A schedule that states `owner` or `labels` is also refused whole by an
   older engine.
@@ -91,19 +94,80 @@ What it does not do:
 - **Artifacts of the latest attempt only.** The artifact routes serve the
   latest attempt of a job that was started again.
 
+## Questions to Codex and Claude Code
+
+Without `protocol: acp`, an `infer:` task on an application's seat runs as that
+application's own one-shot command. Three limits apply to such questions:
+
+- **Codex: a recent release is refused.** On this route Nika accepts codex-cli
+  0.160, 0.162 and 0.174 only. Any other release, such as 0.178 or 0.179, is
+  refused before a prompt is sent. Declare
+  `run: { access: { via: codex, protocol: acp } }` and install
+  `@agentclientprotocol/codex-acp@2.16.1`: measured on a real seat in December
+  2026, that route answered 4 times out of 4.
+- **Claude Code: a long typed question can stop at its first turn.** Nika gives
+  the application one turn. When Claude Code has to redo a typed answer
+  (`schema:` or `returns:`), no turn is left, and the task fails
+  `NIKA-INFER-001` with `error_max_turns`. `retry:` does not ask again
+  ([issue](https://github.com/nika-open/nika/issues/2576)). Declare
+  `run: { access: { via: claude-code, protocol: acp } }`: measured with a
+  question of 394,000 characters, the default route failed 3 times out of 3
+  and ACP answered 3 times out of 3. This route needs
+  `@agentclientprotocol/claude-agent-acp@0.118.1`. That release does not offer
+  Claude Opus 5.6 or Sonnet 5.6, and 0.119.0 is refused for `infer:`
+  ([issue](https://github.com/nika-open/nika/issues/2590)): name an earlier
+  model, such as `anthropic/claude-sonnet-5-5`.
+- **A workflow that keeps a state folder cannot ask a seat a question,** on
+  either route. When `permits:` names the workflow's own folder under
+  `.nika/state/`, `nika check` says the file is ready, and the run then
+  refuses each `infer:` on a seat with `NIKA-AUTH-013`, before the seat starts
+  ([issue](https://github.com/nika-open/nika/issues/2588)). In a `for_each`
+  with `on_error: { recover: null }`, the run even ends green with nothing
+  answered. Use a provider's API for that task, or ask the question in another
+  workflow that keeps no state.
+
+## Unattended runs need an admission price
+
+`nika check` estimates a cost from the catalog's list prices. To start a run,
+Nika uses a second, shorter table of exact prices. It covers models of
+Anthropic, OpenAI, Gemini, DeepSeek, xAI and Moonshot, and a few OpenRouter
+routes. A cloud model outside that table needs a person to accept its unknown
+cost, even when `nika check` shows a price for it. That is the case of every
+Mistral and Groq model and of most OpenRouter routes:
+
+- **A run without a terminal** (a script, CI, `--json`, the SDK) stops before
+  any provider call, with or without `--max-cost-usd`, with exit `3` and no
+  error code in the `--json` envelope (`code: null`). The message starts with
+  `price unknown: …`, or with `Run refused before any provider call` when the
+  task's `model:` comes from an input.
+- **A scheduled beat** that uses such a model is `UNREADY`.
+- **A `nika serve` job** fails with `admission_refused`.
+
+When the provider's key is set, `nika check` announces it on its layers line:
+`run ready ✖ · USD cost is unknown`. It does not judge a `model:` that comes
+from an input. What you can do: pick a model of the table; run the file
+yourself in a terminal, where `nika run` asks you once (for a literal `model:`
+only); or, on a server, allow the exact route with
+[`--cost-policy`](/sdk/operations/standing-cost-policy). Local models are not
+concerned.
+
+Three OpenRouter routes of the table are no longer in OpenRouter's model list:
+`stepfun/step-5-preview`, `tencent/hy4-preview` and
+`nvidia/nemotron-3-super-120b-a12b:free`. A run on one of them starts, then
+fails at the provider.
+
 ## Paid media under a cost cap
 
 A run under a cap (`--max-cost-usd`, the project's `ceiling:`, or a beat's
 `plafond:`, which every beat has) bills image and speech calls from a dated
 price table and refuses the paid calls the table cannot price, before any
 request is sent ([Cost honesty](/guides/cost-honesty#paid-media-priced-refused-or-unpriced)
-has the table). In 0.123.2, OpenAI, Gemini and ElevenLabs media ran under a
-cap with no bound; xAI images were already floored and metered.
+has the table).
 
 - **Refused under any cap:** OpenAI's default voice `gpt-4o-mini-tts`,
   `gpt-image-1.5`, `gpt-image-1-mini`, and any model id the table does not
   list, such as `gemini-3-pro-image-preview` or `eleven_multilingual_v1`. A
-  beat that uses one of them is now `UNREADY`. Set `model: tts-1` or
+  beat that uses one of them is `UNREADY`. Set `model: tts-1` or
   `tts-1-hd`, a priced ElevenLabs model or `provider: system` for speech;
   `gpt-image-2` (the default) or a GPT Image 2.5 model for images; or `local`
   / `mock`. Without a cap the call runs, and the run's total reads `unpriced`
@@ -130,9 +194,11 @@ cap with no bound; xAI images were already floored and metered.
   list price as read on 2026-10-27: an ElevenLabs plan's prepaid characters
   are not counted, so a cap can refuse speech your plan already covers, and a
   few Gemini floors use the page's rounded price, up to `$0.0003` above the
-  token bill. Prices change outside the engine: OpenAI scheduled the
-  shutdown of `gpt-image-1.5` and `gpt-image-1-mini` for 2026-12-01, and of
-  `tts-1`, `tts-1-hd` and `gpt-4o-mini-tts` for 2027-01-06.
+  token bill. Models change outside the engine: OpenAI shut `gpt-image-1.5`
+  and `gpt-image-1-mini` down on 1 December 2026, and announced the end of
+  `tts-1`, `tts-1-hd` and `gpt-4o-mini-tts` for 6 January 2027. For speech
+  that must keep working after that date, choose ElevenLabs or
+  `provider: system`.
 - **Outside the meter:** a `local` media endpoint stays unmetered even when it
   points at a paid host, and the `provider: system` voice is not yet counted
   as unpriced local work when an `agent:` calls it through its tools.
@@ -146,17 +212,6 @@ cap with no bound; xAI images were already floored and metered.
   line over a literal three-item `for_each`), counted as the `--max-cost-usd`
   launch floor counts them. A call behind a `when:` gate, over an expression
   `for_each` or made by a child workflow is named as one only the run counts.
-  `nika inspect` still prints `$0.00` for a workflow whose only spend is paid
-  media.
-
-## Some image reads are judged only at run
-
-`nika check` judges every input of `nika:image_compose` against
-`permits.fs.read`, but the `input:` of `nika:image_fx` and the `image:`,
-`images:` and `mask:` files of `nika:image_generate` with `mode: edit` are
-judged only when the run reaches them. A check can pass a read that the run
-then refuses with `NIKA-SEC-004`: grant those paths in `permits.fs.read`
-yourself, and keep them literal so you can read the grant next to the task.
 
 ## Vision files
 
@@ -199,12 +254,12 @@ refuses the same seat blockers (exit 2). Beyond that:
   are still read inside `permits.fs.read` first; nothing is sent.
 - **A service tier rides one route.** `run.access.service_tier` (`standard`
   or `fast`) is carried by the Codex seat over ACP, and held for codex-acp
-  1.13.1. An API or local route, another seat and an `infer:` task outside
-  `protocol: acp` refuse it before task 1 (`NIKA-1800`); another release of
-  the adapter, or a model whose session lists no speed option, fails the task
-  before the prompt (`NIKA-INFER-001`, with the diagnostic `NIKA-1805` under
-  `error.details.access`). The receipt keeps what was asked, sent and
-  read back, and reads `unknown` for the tier a turn carried and the tier
+  2.16.1 and 1.13.1. An API or local route, another seat and an `infer:` task
+  outside `protocol: acp` refuse it before task 1 (`NIKA-1800`); another
+  release of the adapter, or a model whose session lists no speed option,
+  fails the task before the prompt (`NIKA-INFER-001`, with the diagnostic
+  `NIKA-1805` under `error.details.access`). The receipt keeps what was asked,
+  sent and read back, and reads `unknown` for the tier a turn carried and the tier
   that served it: no ACP answer names either. An editor whose `nika lsp` is
   older than 0.124.2 refuses the key
   ([Harness access](/guides/harness-access#ask-a-seat-for-its-fast-tier)).
@@ -223,9 +278,11 @@ refuses the same seat blockers (exit 2). Beyond that:
   turn that reports none, as Codex does for a turn that failed, leaves the
   task's tokens unknown (`usage_source: unreported`) and its
   `max_tokens_total` unjudged (`token_ceiling: unjudged`).
-- `nika check` can plan a `deepseek/…` `infer:` task onto the Codex seat: pin
-  the access you mean with `--access` or `run.access`.
-- A run paused on a seat's question is answered from the command line
+- `nika check` can call a model ready on an application of another vendor, such
+  as `deepseek/…` or `anthropic/…` on the Codex seat: the run then fails. Pin
+  the access that serves the model with `--access` or `run.access`.
+- Since 0.129.0 only the approval of a tool from the application's own MCP
+  servers pauses a run on a seat. Such a run is answered from the command line
   (`nika run --resume <trace> --answer <task>=true`): `nika serve` does not
   expose the question as a typed field, the SDK's events for it are untyped,
   and the SDK's `run()` cannot answer a gate.
@@ -267,35 +324,40 @@ secret reaches a model only through an `egress:` rule you declare on it
   permits fit and the trifecta, not the consent law (`NIKA-SEC-014`).
 - **A check of the source alone** (an editor, the MCP `nika_check` tool) reads
   no child workflow, so a refusal that comes through a child does not show
-  there. Run `nika check` on the file before you run it.
+  there. The MCP tool then says `composition unjudged` and names the child.
+  Run `nika check` on the file before you run it.
 
 ## Other open limits
 
+- **DeepSeek reasons even with `thinking: { enabled: false }`.** Nika does not
+  send that setting to DeepSeek: the model still reasons, and its reasoning is
+  billed and counts inside `max_tokens`, so a short limit can cut the answer
+  ([issue](https://github.com/nika-open/nika/issues/2587)). `nika check` says
+  nothing about it, and stops suggesting a larger limit once that line is in
+  the file. Leave the line out and give `max_tokens` room: 4096 is what
+  `nika check` suggests.
+- **A model chosen by an input works on a task, not at the top of the file.**
+  With `model: ${{ inputs.m }}` at the top, `nika check` passes and the run
+  fails with `NIKA-INFER-001` (`failed to resolve`). Write the same line on
+  the task instead.
 - **Resume after a file changed.** A resumed run (`--resume`) can reuse a
   recorded result even when a file it read was rewritten at the same path
   since. Run again from the start when an input file changed.
 - **Image edits on Gemini and xAI.** `nika:image_generate` with `mode: edit`
   on `gemini` or `xai` passes `nika check` and fails at run. Edit with
   `openai`.
-- **Quarantined files of a failed run** are named on standard error only, not
-  in the `--json` output.
-- **A cloud model the catalog does not list,** with its provider key set and
-  no terminal to review the cost (a script, `--json`, the SDK), stops the run
-  before any provider call, under a cap or not, with exit `3` and no error
-  code in the `--json` envelope (`code: null`). A literal `model:` reads
-  `price unknown: …` and points to an interactive local `nika run`; a
-  `model:` templated from an input is refused whatever the terminal, since
-  only a literal `model:` can take that choice.
+- **Quarantined files of a failed run** are named on standard error and in the
+  trace (`quarantine_recorded`), not in the `--json` output. To keep a file
+  that a failed run wrote, set `keep_on_failure: true` on its `nika:write`.
 - **`nika serve` artifacts of a fan-out.** A job lists the files a `for_each`
   task saved only when every item settled ok: a fan-out with a recovered or
   failed item lists none of its files. Read those from the run's output
   directory.
-- **OpenRouter under a cap.** An unattended run under a cap, such as a beat,
-  can be refused on the OpenRouter route even though `nika check` prices the
-  workflow.
 - **The SDK's `access: 'codex'`** cannot name a protocol. Unless the file
   declares `run.access.protocol: acp`, an `infer:` task pinned this way runs
-  as a direct Codex one-shot, with no reasoning-effort setting.
+  as a direct Codex one-shot, with the version limit
+  [above](#questions-to-codex-and-claude-code). The engine this package brings
+  sends no reasoning effort on that route; engines since 0.128.1 do.
 
 ## Smaller differences
 
@@ -323,8 +385,12 @@ A rehearsal does not run everything:
   `mode: jq`) is not rehearsed, and neither is a crawl or a request other than
   GET.
 
-The preview names every step that did not run, and the steps that depend on
-them. Treat a rehearsal as evidence about the steps that ran on the copy; run
+`nika compile` is stricter: as soon as one task needs a model, the network, a
+program or a person, it skips the whole rehearsal and can still answer `ready`
+([issue](https://github.com/nika-open/nika/issues/2566)).
+
+In the Session, the preview names every step that did not run, and the steps
+that depend on them. Treat a rehearsal as evidence about the steps that ran on the copy; run
 the saved workflow to see the model's answer and the live pages.
 
 ## Writing a workflow with a large model can take minutes
@@ -345,10 +411,10 @@ faster model with `/intelligence`.
 ## The terminal mixes English and French
 
 The terminal Session answers in the language you write in, but some of its
-lines exist only in English and others only in French. A conversation in
-English can show a French line, and the reverse. Some command messages, such
-as parts of the scheduling messages from `nika arm`, are in French only. The
-commands and their effects are the same in both languages.
+lines exist only in English. Since 0.128.1 the messages of `nika arm` are all
+in English; some keys of `nika.yaml`, such as `plafond` and `manqué`, stay
+French words, and `nika serve --now` without `--until` is refused in French.
+The commands and their effects are the same in both languages.
 
 ## The VS Code extension is retired
 
@@ -403,11 +469,9 @@ history.
 
 ## Registry children are refused
 
-`nika check` resolves a `registry:` coordinate on 0.123.1, 0.124.5, 0.125.2
-and 0.126.1, each run against the live registry. The public registry index
-answers in schema 1, the only index shape these engines read. Since 0.127.0
-the engine reads index schemas 1 and 2, and still refuses any other value
-(`NIKA-REG-005`).
+`nika check` resolves a `registry:` coordinate. The public registry index
+answers in schema 1; the engine reads index schemas 1 and 2 and refuses any
+other value (`NIKA-REG-005`).
 `nika check registry:supernovae-st/meeting-actions@0.2.0`
 fetches the entry, verifies its sha256, caches the file at
 `~/.nika/registry/supernovae-st/meeting-actions/0.2.0.nika` (beside
@@ -418,8 +482,8 @@ things are still refused:
 - **A registry child.** A workflow that calls one
   (`invoke: { workflow: "registry:owner/name@version" }`) is refused at check
   with `NIKA-COMP-001`: only filesystem children run.
-- **The frozen `0.1.0` entries.** They are refused at check: the
-  registry index marks each of them `parse_refused`. Ask for
+- **The frozen `0.1.0` entries.** They are written in an older form of the
+  language, which the check refuses (`NIKA-PARSE-005`). Ask for
   `@0.2.0`, or give a bare name (`registry:owner/name`), which takes the
   newest version.
 
@@ -448,8 +512,8 @@ the entry, and check it with `nika check`.
 
 A `prompt:`, `system:` or `schema:` written as `{ file: ./path }` passes
 `nika check`, but its layers line ends with
-`run ready X - project files: checked here, but a run does not carry them yet`,
-and `nika run` refuses the workflow before any task (`NIKA-FILE-002`).
+`run ready ✖ · project files: checked here, but a run does not carry them yet`,
+and `nika run` refuses the workflow before any task (`NIKA-FILE-002`, exit 2).
 Write the text or the schema inline in the workflow instead.
 
 ## Approval answers expire after 15 minutes
@@ -470,7 +534,7 @@ Studio or Ollama ([Local models](/guides/local-models)). Since 0.126.0 every
 pick `nika welcome` and `nika doctor` propose (Nika Gear One) is a Qwen3
 file. The standard, default and workstation picks are thinking models: the
 built-in server sends them plain ChatML and strips no think block from what
-they answer. None of the Gear One picks is marked verified in 0.127.
+they answer. None of the Gear One picks is marked verified in 0.129.
 
 ## The TypeScript SDK
 

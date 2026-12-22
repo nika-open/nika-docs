@@ -27,7 +27,7 @@ try {
   if (!(error instanceof NikaOperationError)) throw error
   // Both refusals come before any provider call: nothing was spent.
   // NIKA-1709 (status 2): a priced cost floor above the cap.
-  // run_refused (status 3), "price unknown": a cloud model the catalog cannot price.
+  // run_refused (status 3), "price unknown": a cloud model with no admission price.
   const unpriced = error.code === 'run_refused' && error.message.startsWith('price unknown')
   if (error.code !== 'NIKA-1709' && !unpriced) throw error
   console.log('refused:', error.status, error.message.split(' — ')[0])
@@ -70,13 +70,13 @@ catalog's list prices.
 
 - **Before the run.** A cost floor above the cap makes `run()` throw
   `NikaOperationError` with code `NIKA-1709` (`status` 2).
-- **A cloud model the catalog cannot price** is refused before any call
-  too, with or without `maxCostUsd`: the engine cannot bound spend it cannot
-  meter, and an unpriced model never counts as `$0`. The engine names no
-  code for this refusal, so `code` is the SDK's `run_refused`, `status` is
-  3 and the message starts `price unknown:`. The engine your app starts has
-  no terminal to ask; `nika run` in an interactive terminal asks once for a
-  cost review instead.
+- **A cloud model with no [admission price](/changelog/known-limits#unattended-runs-need-an-admission-price)**
+  is refused before any call too, with or without `maxCostUsd`, even when
+  `check()` shows a catalog price for it. That is the case of every Mistral
+  and Groq model. The engine names no code for this refusal, so `code` is the
+  SDK's `run_refused`, `status` is 3 and the message starts `price unknown:`.
+  The engine your app starts has no terminal to ask; `nika run` in an
+  interactive terminal asks once for a cost review instead.
 - **Paid images and speech** are billed from the engine's dated media price
   table. Under a cap, a paid media call the table cannot price, such as
   OpenAI's default voice `gpt-4o-mini-tts`, is refused before the run starts
@@ -115,7 +115,7 @@ The server bounds spend itself:
 - A schedule carries its own `maxCostUsd`, which must be positive
   ([Schedules](/sdk/remote/schedules)).
 
-For an API route the catalog cannot price, the standalone server operator
+For an API route with no admission price, the standalone server operator
 can configure a [standing cost rule](/sdk/operations/standing-cost-policy)
 with `--cost-policy`. Covered runs need no one-time review. Without
 operator-declared prices, every binding USD ceiling must be absent; with

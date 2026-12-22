@@ -94,6 +94,11 @@ Each seat needs its adapter, a separate npm package, on your `PATH`:
   sandbox is wider than the one of 2.16.1: the table below has a row for each.
   `nika doctor` marks an adapter older than the newest measured release and
   prints the command that updates it.
+- **An `infer:` over ACP is stricter.** It runs only on codex-acp 2.16.1 or
+  1.13.1, and on claude-agent-acp 0.118.1 or 0.81.1. Any other release is
+  refused with `NIKA-INFER-001`, before a prompt is sent. claude-agent-acp
+  0.118.1 does not offer Claude Opus 5.6 or Sonnet 5.6
+  ([Known limits](/changelog/known-limits#questions-to-codex-and-claude-code)).
 - **A release the seat accepts but was not measured on still runs.** Nika
   selects the same mode and reads it back. The `why` of the session's
   `permit_checked` then names the release that was measured and the one the
@@ -478,6 +483,14 @@ The direct route still neither sends nor refuses `temperature`, `max_tokens`
 and `thinking`, and `nika check` does not flag them: declare an API route on
 a task that needs them.
 
+Two more cases need `protocol: acp`. On Codex, the direct route accepts
+codex-cli 0.160, 0.162 and 0.174 only, and refuses any other release before a
+prompt is sent. On Claude Code, it gives the application one turn, and a long
+typed question can end there with `error_max_turns`. A workflow that keeps a
+state folder cannot ask a seat a question on either route (`NIKA-AUTH-013`):
+use a provider's API for that task
+([Known limits](/changelog/known-limits#questions-to-codex-and-claude-code)).
+
 ## The Antigravity seat
 
 Since 0.127.0, `run: { access: { via: antigravity, protocol: acp } }` or
@@ -728,7 +741,7 @@ shape, with example values:
   the model only in its legacy model list) and `not_confirmed` (it answered
   another model).
 - **The tiers can be unobserved.** On an adapter or a release whose speed
-  control is not measured, which is anything but codex-acp 1.13.1 today,
+  control is not measured, which is anything but codex-acp 2.16.1 and 1.13.1,
   `service_tier.status` is `unobserved` and carries the reason.
 - **A session that gives no offer is a row.** Its `status` is `unavailable`,
   with the code a run would meet before its prompt (`NIKA-1803` adapter

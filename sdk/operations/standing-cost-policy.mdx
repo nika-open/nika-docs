@@ -8,7 +8,7 @@ icon: "scale-balanced"
 import { STATUS } from "/snippets/_status-snapshot.mdx"
 
 `nika serve --cost-policy` lets the server operator authorize repeated runs
-on an exact API route the catalog cannot price. A covered run needs no
+on an exact API route with no admission price. A covered run needs no
 one-time cost review. Requests, output, time and run frequency stay bounded;
 an unknown price stays unknown.
 
@@ -72,7 +72,7 @@ read at startup; it does not authorize another endpoint or fallback route.
 
 The released unknown-cost transport supports HTTPS OpenAI-compatible text
 routes only. It refuses unsupported adapters, malformed or noncanonical
-endpoints, and routes the catalog already prices. Subscription/ACP access,
+endpoints, and routes that already have an admission price. Subscription/ACP access,
 local inference, paid media and MCP tools gain no authority from this
 option. Workflow permits and other execution checks still apply.
 The admitted transport adds no automatic retries; retries authored in the

@@ -121,8 +121,9 @@ file.
 
 `maxCostUsd` caps what this run may spend on metered models, at the catalog's
 list prices. Before anything runs, a cost floor above the cap makes `run()`
-throw `NikaOperationError` with code `NIKA-1709`, and a cloud model the
-catalog cannot price makes it throw with code `run_refused`
+throw `NikaOperationError` with code `NIKA-1709`, and a cloud model with
+no [admission price](/changelog/known-limits#unattended-runs-need-an-admission-price)
+makes it throw with code `run_refused`
 (`price unknown: …`): nothing is called and nothing is spent. During a run,
 the call that crosses the cap completes and counts, nothing new starts, and the
 result is `failed` with `NIKA-1704`. Local and `mock/echo` models are never

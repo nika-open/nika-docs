@@ -37,6 +37,12 @@ one:
 - `UNBOUNDED — for_each over an expression (unknown count)` · a
   fan-out whose item count is known only at run time.
 
+A price on the COST line does not mean that the run can start on its own.
+Some cloud models have a catalog price and no admission price, every Mistral
+and Groq model among them. A run without a terminal then stops before any
+provider call, with or without a cap
+([Known limits](/changelog/known-limits#unattended-runs-need-an-admission-price)).
+
 ## Before a token: the COST rung
 
 `nika check` audits cost statically, next to the plan and the permits —
@@ -173,8 +179,8 @@ which every beat has):
   `NIKA-1709` before the run starts, and no request is sent: OpenAI's default
   voice `gpt-4o-mini-tts` (OpenAI prices it per token, and its speech response
   reports no usage), `gpt-image-1.5` and `gpt-image-1-mini` (which OpenAI
-  scheduled for shutdown on 2026-12-01), and any model id the table does not list, in the
-  workflow itself or in a child or grandchild workflow it calls.
+  shut down on 1 December 2026), and any model id the table does not list, in
+  the workflow itself or in a child or grandchild workflow it calls.
 - **Billed from usage only.** `gpt-image-2.5-sunburst` and
   `gpt-image-2.5-flare` publish no price per image, and speech whose text only
   the run renders has no length before the run. `nika check` marks both

@@ -20,19 +20,24 @@ sortable v7 batch id) and pages only when `urgent` is non-empty.
 
 {/* showcase:dag-begin support-triage.nika */}
 ```mermaid
-flowchart LR
+flowchart TD
   batch["batch · nika:uuid"]:::invoke
   queue["queue · nika:read"]:::invoke
   triage["triage · typed"]:::infer
   urgent["urgent · nika:jq"]:::invoke
+  prove["prove · nika:jq"]:::invoke
+  proven["proven · nika:assert"]:::invoke
   escalate["escalate · nika:notify"]:::invoke
   board["board · nika:write"]:::invoke
   queue --> triage
   triage --> urgent
+  prove --> proven
   urgent --> escalate
   batch --> escalate
+  proven -.->|success| escalate
   triage --> board
   batch --> board
+  proven -.->|success| board
   classDef infer fill:#5b8cff22,stroke:#5b8cff,color:#5b8cff
   classDef invoke fill:#22d3ee22,stroke:#22d3ee,color:#22d3ee
 ```
@@ -51,6 +56,15 @@ model: ollama/qwen3.5:4b   # local · zero key · swap for groq/llama-3.3-70b-ve
 
 const:
   queue_path: "examples/fixtures/support-queue.json"
+  # A known answer for the urgency law below, worked out by hand and never by
+  # a model: only `high` and `critical` escalate, in queue order.
+  urgency_case:
+    case:
+      - { id: "T-1", urgency: low }
+      - { id: "T-2", urgency: critical }
+      - { id: "T-3", urgency: normal }
+      - { id: "T-4", urgency: high }
+    want: ["T-2", "T-4"]
 
 secrets:
   oncall_webhook:
@@ -60,7 +74,7 @@ secrets:
       - to: "nika:notify"
         host_from_self: true
 permits:
-  tools: ["nika:jq", "nika:notify", "nika:read", "nika:uuid", "nika:write"]
+  tools: ["nika:assert", "nika:jq", "nika:notify", "nika:read", "nika:uuid", "nika:write"]
   net:
     # `host_from_self:` above sanctions the FLOW (the secret may be the URL) —
     # it does not grant the capability. The host stays unknown at check, so it
@@ -121,7 +135,28 @@ tasks:
         input: "${{ with.tickets }}"
         expression: 'map(select(.urgency == "high" or .urgency == "critical"))'
 
+  # The same expression as `urgent`, on the case worked out by hand. A
+  # schema-valid board proves each ticket's shape; only a known answer
+  # proves which ones page someone.
+  prove:
+    invoke:
+      tool: "nika:jq"
+      args:
+        input: "${{ const.urgency_case }}"
+        expression: '(.case | map(select(.urgency == "high" or .urgency == "critical")) | map(.id)) == .want'
+  proven:
+    with:
+      ok: ${{ tasks.prove.output }}
+    invoke:
+      tool: "nika:assert"
+      args:
+        condition: "${{ with.ok }}"
+        message: "the urgency law drifted from its hand-worked case"
+
+  # The page and the board both wait for the proof: a red assert stops them
+  # before anything is sent or written.
   escalate:
+    after: { proven: success }
     with:
       urgent: ${{ tasks.urgent.output }}
       batch: ${{ tasks.batch.output }}
@@ -135,6 +170,7 @@ tasks:
         severity: warning
 
   board:
+    after: { proven: success }
     with:
       tickets: ${{ tasks.triage.output.tickets }}
       batch: ${{ tasks.batch.output }}

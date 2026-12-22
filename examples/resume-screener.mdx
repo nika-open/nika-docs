@@ -28,6 +28,8 @@ flowchart TD
   pairs["pairs · nika:jq"]:::invoke
   screened["screened · ∥ for_each · typed"]:::infer
   ranked["ranked · nika:jq"]:::invoke
+  prove["prove · nika:jq"]:::invoke
+  proven["proven · nika:assert"]:::invoke
   shortlist["shortlist · nika:jq"]:::invoke
   brief["brief"]:::infer
   save["save · nika:write"]:::invoke
@@ -36,8 +38,10 @@ flowchart TD
   cvs --> pairs
   pairs --> screened
   screened --> ranked
+  prove --> proven
   ranked --> shortlist
   shortlist --> brief
+  proven -.->|success| brief
   brief --> save
   classDef infer fill:#5b8cff22,stroke:#5b8cff,color:#5b8cff
   classDef invoke fill:#22d3ee22,stroke:#22d3ee,color:#22d3ee
@@ -58,9 +62,22 @@ const:
   # The committed rehearsal inbox. Point this at ./hiring/inbox (or wherever
   # your exports land) and change `permits.fs.read` to match, same edit.
   cv_glob: "./examples/fixtures/cvs/*.md"
+  # A known answer for the ranking law below, worked out by hand and never by
+  # a model: the unreadable CV (null) and the weak one leave, strong comes
+  # before possible, and within one fit more relevant years come first (a
+  # CV that states none counts as 0).
+  rank_case:
+    case:
+      - { file: "a.md", fit: possible, years_relevant: 9 }
+      - null
+      - { file: "b.md", fit: strong, years_relevant: 3 }
+      - { file: "c.md", fit: weak, years_relevant: 12 }
+      - { file: "d.md", fit: strong }
+      - { file: "e.md", fit: strong, years_relevant: 7 }
+    want: ["e.md", "b.md", "d.md", "a.md"]
 
 permits:
-  tools: ["nika:glob", "nika:jq", "nika:read", "nika:write"]
+  tools: ["nika:assert", "nika:glob", "nika:jq", "nika:read", "nika:write"]
   # NO `net:` category. That absence is the whole sovereignty claim: with no
   # host granted, a CV that talks the model into exfiltrating itself still
   # has nowhere to go — the boundary refuses before the request is made.
@@ -172,6 +189,30 @@ tasks:
           | map(select(.fit != "weak"))
           | sort_by(.fit != "strong", -(.years_relevant // 0))
 
+  # The same expression as `ranked`, on the case worked out by hand. A
+  # schema-valid score proves the shape of each row; only a known answer
+  # proves the order.
+  prove:
+    invoke:
+      tool: "nika:jq"
+      args:
+        input: "${{ const.rank_case }}"
+        expression: >-
+          (.case
+           | map(select(. != null))
+           | map(select(.fit != "weak"))
+           | sort_by(.fit != "strong", -(.years_relevant // 0))
+           | map(.file))
+          == .want
+  proven:
+    with:
+      ok: ${{ tasks.prove.output }}
+    invoke:
+      tool: "nika:assert"
+      args:
+        condition: "${{ with.ok }}"
+        message: "the ranking law drifted from its hand-worked case"
+
   shortlist:
     with:
       ranked: ${{ tasks.ranked.output }}
@@ -181,7 +222,10 @@ tasks:
         input: "${{ with.ranked }}"
         expression: ".[:${{ const.shortlist_size }}]"
 
+  # The brief waits for the proof: a ranking whose law drifted is neither
+  # summarized nor saved (a red assert blocks `brief`, and `save` with it).
   brief:
+    after: { proven: success }
     with:
       shortlist: ${{ tasks.shortlist.output }}
     when: ${{ size(with.shortlist) > 0 }}   # nobody cleared the bar · spend nothing

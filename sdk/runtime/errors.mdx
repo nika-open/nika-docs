@@ -131,7 +131,7 @@ The engine refused an operation. Over the local transport:
 - `code` is the engine's own: the first check finding that names one
   (`NIKA-SEC-004`, `NIKA-PARSE-005`, `NIKA-AUTH-006`…) or the refusal's code
   (`NIKA-1709`, `NIKA-1708`). When the engine named none, as for an unreadable
-  file or a cloud model the catalog cannot price (`price unknown: …`), `code`
+  file or a cloud model with no admission price (`price unknown: …`), `code`
   is the SDK's `run_refused`.
 - `findings` holds the engine's check findings untouched (`code`, `message`,
   `severity`, `gate`, `kind`, `task`). A budget or launch refusal has none.

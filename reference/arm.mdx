@@ -127,7 +127,7 @@ nothing was scheduled — `nika arm` READS the file. The machine that fires them
 | State | Meaning |
 |---|---|
 | `READY` | The beat's workflow, inputs, model and cost admission hold in the current configuration. It does not prove that an OS unit is installed or that the next fire will succeed |
-| `UNREADY` | A blocker, named on a `✗` line: a refused policy, an undeclared input, a workflow that does not check, or a paid image or speech call the price table cannot price under the beat's `plafond:` (`NIKA-1709`). Every fire would refuse |
+| `UNREADY` | A blocker, named on a `✗` line: a refused policy, an undeclared input, a workflow that does not check, a cloud model with no [admission price](/changelog/known-limits#unattended-runs-need-an-admission-price), or a paid image or speech call the price table cannot price under the beat's `plafond:` (`NIKA-1709`). Every fire would refuse |
 | `DORMANT` | Suspended with the triple; no slot is computed |
 
 The proof line separates **PROVEN** (a recorded fire of this beat as it is

@@ -140,7 +140,8 @@ then the first matching rule wins. The rules record:
 - the **token-limit parameter** a model takes (`max_tokens`,
   `max_completion_tokens`…);
 - whether the model **reasons** (a thinking model spends part of
-  `max_tokens` on thinking);
+  `max_tokens` on thinking; on DeepSeek, `thinking: { enabled: false }` is not
+  sent and does not stop it);
 - the **modalities** it accepts and returns (text, image…);
 - whether **JSON mode** is unavailable, `object` or `schema`;
 - which **parameters** it supports (temperature, stop sequences, system

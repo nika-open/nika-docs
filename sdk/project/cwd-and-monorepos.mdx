@@ -18,7 +18,8 @@ workflow paths, starts project discovery and roots direct-run state.
 
 Project discovery walks from `cwd` toward its ancestors and stops at the first
 `nika.yaml`. Direct-run trace storage does not walk upward. It stays under the
-process room.
+process room, unless you name the workflow by an
+[absolute path](#a-workflow-named-by-an-absolute-path).
 
 <div className="sdk-flight">
   <span>ROOT MAP · DISCOVERY WALKS, STORAGE STAYS</span>
@@ -32,7 +33,23 @@ process room.
 
 The arm and serve paths enter the discovered project root before they fire.
 Their sidecar and triggered-run traces therefore share the project `.nika/`
-directory. A direct `nika run` or local `Nika` call writes under its own `cwd`.
+directory. A direct `nika run` or local `Nika` call that names its workflow by
+a relative path writes under its own `cwd`.
+
+### A workflow named by an absolute path
+
+Since 0.129.0, a workflow named by an absolute path can keep its trace in its
+own project. With `/repo/nika.yaml` as the project file of
+`/repo/workflows/release.nika`:
+
+| `cwd` | Trace folder | `receipt.trace_path` |
+|---|---|---|
+| `/repo` or `/repo/workflows` | `<cwd>/.nika/traces/` | relative |
+| `/repo/apps/api`, or any folder outside `/repo` | `/repo/.nika/traces/` | absolute |
+
+Without a `nika.yaml` above the workflow, the trace goes to the workflow's own
+folder, unless the `cwd` is that folder or one above it. Paths, permits and the
+rest of `.nika/` still follow the `cwd`.
 
 ## Recommended: align the process room
 
@@ -97,8 +114,8 @@ the same project file or reads the same trace store.
 
 | Operation | Project file | Workflow argument | Generated state |
 |---|---|---|---|
-| Direct `nika run` | First ancestor from `cwd` | Relative to `cwd` | `cwd/.nika/traces/` |
-| Local `Nika.run()` | First ancestor from constructor `cwd` | Relative to constructor `cwd` | `cwd/.nika/traces/` |
+| Direct `nika run` | First ancestor from `cwd` | Relative to `cwd` | `cwd/.nika/traces/` (relative argument) |
+| Local `Nika.run()` | First ancestor from constructor `cwd` | Relative to constructor `cwd` | `cwd/.nika/traces/` (relative argument) |
 | `nika arm fire` | First ancestor from process `cwd` | Relative to discovered project | `project/.nika/arm/` and `project/.nika/traces/` |
 | `nika serve` | First ancestor at startup | Relative to discovered project | `project/.nika/arm/` and `project/.nika/traces/` |
 

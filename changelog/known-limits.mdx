@@ -13,8 +13,7 @@ next one: the [roadmap](/changelog/roadmap) covers direction, and
 [releases](/changelog/releases) lists what each version changed.
 
 The npm package {SDK.package}@{SDK.sourceVersion} starts the engine of its own
-version. A limit that 0.128 or 0.129 lifted still applies to the runs your
-app starts through it.
+version, so these limits also apply to the runs your app starts through it.
 
 ## No video yet
 
@@ -356,8 +355,7 @@ secret reaches a model only through an `egress:` rule you declare on it
 - **The SDK's `access: 'codex'`** cannot name a protocol. Unless the file
   declares `run.access.protocol: acp`, an `infer:` task pinned this way runs
   as a direct Codex one-shot, with the version limit
-  [above](#questions-to-codex-and-claude-code). The engine this package brings
-  sends no reasoning effort on that route; engines since 0.128.1 do.
+  [above](#questions-to-codex-and-claude-code).
 
 ## Smaller differences
 

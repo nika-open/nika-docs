@@ -301,10 +301,13 @@ secret reaches a model only through an `egress:` rule you declare on it
 
 - **jq capture groups.** A capture group that takes no part in a match is
   left out, where jq yields `null`.
-- **OpenAI fixed sampling.** `nika check` refuses a `temperature:` on
-  `openai/gpt-5`, `gpt-5-mini`, `gpt-5-nano` and the o-series, but does not
-  yet name the dated snapshot ids (`gpt-5-mini-2025-08-07`). OpenRouter routes
-  and `gpt-5.1` onward are unchanged.
+- **OpenAI fixed sampling.** On the `openai` provider, `nika check` refuses a
+  `temperature:` on `gpt-5`, `gpt-5-nano`, `o3`, `o3-mini` and `o3-pro`. It
+  does not refuse one on `o1`, `o4-mini`, a dated snapshot id
+  (`o3-2025-04-16`), `gpt-5.1` onward or an OpenRouter route.
+- **GPT-5 mini is shut down.** OpenAI shut `gpt-5-mini` down on 11 December
+  2026. The 0.129.0 catalog still lists it and `nika check` accepts it, with
+  a warning that names its successor. Use `openai/gpt-6.1-terra`.
 
 ## A rehearsal on a copy skips some steps
 
@@ -361,24 +364,33 @@ installed binary, and if the editor and the command line disagree, trust
 ## Git inside a workflow is refused on macOS
 
 An `exec:` task runs inside the workflow's declared `fs` boundary, and on
-macOS the Seatbelt sandbox holds `git` to that boundary too. The sandbox
-denies git the repository's `.git` directory unless the boundary grants it,
-and it also denies git's global configuration (`~/.gitconfig`). `git log`,
-`git diff` and the like exit 128, and in a typical setup the task fails with
-`NIKA-SEC-001` ("seatbelt refused the confined process", naming the denied
-`.gitconfig` when one exists). Which code you see depends on the git that runs
-and on its configuration: Homebrew's git with no global configuration to read
-reports `fatal: not a git repository` instead, and the task fails with
-`NIKA-EXEC-001`. `NIKA_SANDBOX=off` does not change this: the setting only
-matters on a host without a sandbox backend, and macOS always has one.
+macOS the Seatbelt sandbox holds `git` to that boundary too. Unless the
+boundary grants them, the sandbox denies git the repository's `.git`
+directory and git's global configuration (`~/.gitconfig`), so `git log`,
+`git diff` and the like fail. The code you see depends on the git that runs:
 
-Granting `./.git/**` in `permits.fs.read` lets `git` read the history only
-when git has no global configuration to read: with a `~/.gitconfig`, the step
-still fails with `NIKA-SEC-001`. In a workflow where git's output then
-reaches another effect, such as a file write, that grant completes the
-lethal trifecta (`NIKA-SEC-009`), and `nika check` refuses it unless a
-blocking `invoke: nika:prompt` gates every path to that effect. The examples
-that read git history
+- Apple's git, and Homebrew's git when you have a `~/.gitconfig`, fail with
+  `NIKA-SEC-001` ("seatbelt refused the confined process", with the denied
+  file when git reports it).
+- Homebrew's git with no global configuration to read reports
+  `fatal: not a git repository`, and the task fails with `NIKA-EXEC-001`.
+
+`NIKA_SANDBOX=off` does not change this: the setting only matters on a host
+without a sandbox backend, and macOS always has one.
+
+To let `git` read the history, grant every file it opens in
+`permits.fs.read`:
+
+- `./.git/**`, the repository;
+- `~/.gitconfig`, if you have one. When it is a symbolic link, grant the file
+  it points to instead;
+- the folder that holds Apple's git, if that is the one that runs
+  (`/Applications/Xcode.app/**` when it comes from Xcode).
+
+In a workflow where git's output then reaches another effect, such as a file
+write, a read grant completes the lethal trifecta (`NIKA-SEC-009`), and
+`nika check` refuses it unless a blocking `invoke: nika:prompt` gates every
+path to that effect. The examples that read git history
 ([standup digest](/examples/standup-digest),
 [PR review fan-out](/examples/pr-review-fanout),
 [release notes](/examples/release-notes),

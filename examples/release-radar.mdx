@@ -1,47 +1,40 @@
 ---
 title: "Release radar"
 sidebarTitle: "Release radar"
-description: "T2 chain · devops: dependency release feeds diffed against last run · only the NEW ships reach you."
+description: "T2 chain · devops: dependency release feeds compared with last run · only the NEW ships reach you."
 icon: "signal"
 ---
 
 > **T2 chain · devops / dependency hygiene**: `mode: feed` parses
 > RSS/Atom natively, and the **state-file pattern** (read last run →
-> diff → write next state) means you only hear about what's new.
+> compare → write next state) means you only hear about what's new.
 
 ## The job
 
 « Did anything we depend on ship this week? » Checking releases pages
-is a robot's job. This workflow reads the Atom feed, diffs it against
-what it saw last run (RFC 6902: empty patch means silence), digests
-only the new entries, and saves the state for next time. First run?
-The missing state file recovers to an empty list.
+is a robot's job. This workflow reads the Atom feed, keeps the entries
+whose link last run did not hold (none means silence), digests only
+those, and saves the state for next time. First run? The missing state
+file recovers to an empty list.
 
 ## The shape
 
 {/* showcase:dag-begin release-radar.nika */}
 ```mermaid
-flowchart TD
-  approve["approve · nika:prompt"]:::invoke
-  no_state["no_state · nika:jq"]:::invoke
+flowchart LR
   previous["previous · nika:read"]:::invoke
   feed["feed · nika:fetch"]:::invoke
   previous_parsed["previous_parsed · nika:jq"]:::invoke
-  fresh["fresh · nika:json_diff"]:::invoke
+  fresh["fresh · nika:jq"]:::invoke
   digest["digest"]:::infer
   save_state["save_state · nika:write"]:::invoke
-  approve --> no_state
-  approve --> previous
-  approve --> feed
   previous --> previous_parsed
-  approve --> fresh
   previous_parsed --> fresh
   feed --> fresh
-  approve --> digest
   fresh --> digest
   feed --> digest
-  approve --> save_state
   feed --> save_state
+  digest --> save_state
   classDef infer fill:#5b8cff22,stroke:#5b8cff,color:#5b8cff
   classDef invoke fill:#22d3ee22,stroke:#22d3ee,color:#22d3ee
 ```
@@ -57,56 +50,28 @@ model: ollama/qwen3.5:4b   # local · zero key · swap for any provider in the c
 
 const:
   releases_feed: "https://github.com/tokio-rs/tokio/releases.atom"
-  state_path: "out/release-radar.json"
+  state_path: "./.nika/state/release-radar/entries.json"
 permits:
-  tools: ["nika:fetch", "nika:jq", "nika:json_diff", "nika:prompt", "nika:read", "nika:write"]
+  tools: ["nika:fetch", "nika:jq", "nika:read", "nika:write"]
   net:
     http: ["github.com"]   # the feed's host · net entries are exact names, never globs
   fs:
-    # The state-file pattern touches exactly ONE path, on both sides: read
-    # last run's state, write the next. `const.state_path` names it and a run
-    # cannot move a const, so the same literal is the whole boundary —
-    # `create_dirs:` makes out/ underneath it on the first run.
-    read: ["out/release-radar.json"]
-    write: ["out/release-radar.json"]
+    # One path on both sides: read last run's state, write the next. The
+    # folder is reserved to the workflow whose `nika:` name it carries.
+    read: ["./.nika/state/release-radar/entries.json"]
+    write: ["./.nika/state/release-radar/entries.json"]
 
 tasks:
-  # The human gate first (NIKA-SEC-009 · NEP-0002, the Rule of Two as a
-  # static check). This boundary permits all three legs — private read
-  # (the state file) + untrusted ingress (the release feed) + egress
-  # (the state write) — so a blocking prompt (no default:) dominates the
-  # flow before a byte moves. Headless surfaces pause durably and resume
-  # with `--resume <trace> --answer approve=true`.
-  approve:
-    invoke:
-      tool: "nika:prompt"
-      args:
-        message: "This run fetches ${{ const.releases_feed }}, diffs against ${{ const.state_path }}, and rewrites that state file. Proceed?"
-
   # First run has no state file · recover to an empty list.
-  no_state:
-    with:
-      go: ${{ tasks.approve.output }}
-    when: ${{ with.go == true }}
-    invoke:
-      tool: "nika:jq"
-      args: { input: [], expression: "." }
-
   previous:
-    with:
-      go: ${{ tasks.approve.output }}
-    when: ${{ with.go == true }}
     invoke:
       tool: "nika:read"
       args: { path: "${{ const.state_path }}" }
     on_error:
       on_codes: [NIKA-BUILTIN-READ-001]   # not-found ONLY · a permission error still fails loudly
-      recover: ${{ tasks.no_state.output }}
+      recover: []
 
   feed:
-    with:
-      go: ${{ tasks.approve.output }}
-    when: ${{ with.go == true }}
     invoke:
       tool: "nika:fetch"
       args:
@@ -114,6 +79,7 @@ tasks:
         mode: feed
     extract:
       entries: "[.items[] | {title, link}]"
+      live: ".sample | not"   # false when the sample below stands in for the feed
     on_error:
       # No network → this sample stands in for the RAW feed response: it
       # carries `items:` under the keys `mode: feed` actually returns
@@ -121,17 +87,16 @@ tasks:
       # there is no `published` field), so the `extract:` jq above runs over
       # it unchanged. Recovering the BINDING's shape instead makes the jq
       # throw NIKA-VAR-004 — the recovery must mirror the response, never
-      # the binding.
+      # the binding. `sample: true` keeps it out of the state file: a sample
+      # written there would make the next run report the whole feed as new.
       recover:
+        sample: true
         items:
           - { title: "tokio 1.48.0", link: "https://github.com/tokio-rs/tokio/releases/tag/tokio-1.48.0" }
           - { title: "tokio 1.47.1", link: "https://github.com/tokio-rs/tokio/releases/tag/tokio-1.47.1" }
 
-  # `nika:read` hands back a STRING — a file is text until you parse it.
-  # Measured: diffing the unparsed read against the entries array emits ONE
-  # whole-document `replace` op at path "" on every run after the first,
-  # so everything is reported as new, forever. The first-run recovery is
-  # already an array; the guard keeps both shapes.
+  # `nika:read` hands back a STRING — a file is text until you parse it. The
+  # first-run recovery is already an array; the guard keeps both shapes.
   previous_parsed:
     with:
       previous: ${{ tasks.previous.output }}
@@ -143,38 +108,38 @@ tasks:
 
   fresh:
     with:
-      go: ${{ tasks.approve.output }}
       previous: ${{ tasks.previous_parsed.output }}
       entries: ${{ tasks.feed.entries }}
-    when: ${{ with.go == true }}
     invoke:
-      tool: "nika:json_diff"
+      tool: "nika:jq"
       args:
-        before: "${{ with.previous }}"
-        after: "${{ with.entries }}"
+        input: { before: "${{ with.previous }}", after: "${{ with.entries }}" }
+        expression: '(.before | map(.link)) as $seen | [.after[] | select(.link as $link | $seen | index($link) | not)]'
 
   digest:
     with:
-      go: ${{ tasks.approve.output }}
       fresh: ${{ tasks.fresh.output }}
       entries: ${{ tasks.feed.entries }}
-    when: ${{ with.go == true && size(with.fresh) > 0 }}
+    when: ${{ size(with.fresh) > 0 }}
     infer:
       # a reasoning model needs 16384 here, or a documented run.reasoning.effort: low
       max_tokens: 500
       prompt: |
-        New releases appeared on our dependency radar (RFC 6902 patch
-        against last run) ·
+        New releases appeared on our dependency radar since the last run ·
         ${{ with.fresh }}
         Full current feed · ${{ with.entries }}
         Write 3 bullets · what shipped · whether it looks breaking ·
         what to check in our code.
 
+  # The state moves last: once the digest is written, or when nothing is new,
+  # and only with entries the feed really answered. If the model or the read of
+  # the old state fails, the file stays, and the next run reports the same news.
   save_state:
     with:
-      go: ${{ tasks.approve.output }}
       entries: ${{ tasks.feed.entries }}
-    when: ${{ with.go == true }}
+      live: ${{ tasks.feed.live }}
+      digest: ${{ tasks.digest.status }}
+    when: ${{ with.live == true && (with.digest == "success" || with.digest == "skipped") }}
     invoke:
       tool: "nika:write"
       args:
@@ -186,7 +151,7 @@ tasks:
 outputs:
   new_entries:
     value: ${{ tasks.fresh.output }}
-    description: "RFC 6902 ops · empty = nothing new since last run"
+    description: "the entries last run did not hold · empty = nothing new"
   # Untyped on purpose: `digest` is `when:`-gated, so on a quiet week it is
   # SKIPPED and this reads null. Exporting it is also what keeps those tokens
   # from being dead spend — an infer whose output nothing consumes is paid for
@@ -200,12 +165,26 @@ outputs:
 <Steps>
   <Step title="feed mode does the parsing">
     `mode: feed` turns RSS/Atom into structured items: no scraping,
-    no XML wrangling. The `extract:` binding keeps just title/url/date.
+    no XML wrangling. The `extract:` binding keeps just the title and the
+    link of each entry.
   </Step>
   <Step title="State makes it incremental">
     `previous` reads the state file (recovering to `[]` on first run) ·
-    `nika:json_diff` against the fresh feed yields ONLY the new
-    entries · `save_state` overwrites for next time.
+    `fresh` keeps the entries whose link that file does not hold ·
+    `save_state` overwrites it for next time. Compare a feed by a key, never
+    by position: its newest entry comes first, so `nika:json_diff`, which
+    compares arrays by position, would report every entry as changed.
+  </Step>
+  <Step title="The memory is the workflow's own">
+    `./.nika/state/release-radar/` is the folder reserved to the workflow of
+    that name. This one reads nothing else and asks for nothing, so it needs
+    no human gate. A state file changed by hand is refused at the next run
+    (`NIKA-AUTH-013`): delete it to start over.
+  </Step>
+  <Step title="News is never lost">
+    The state moves last, once the digest is written. If the model or the
+    feed fails, the file stays as it was, and the next run reports the same
+    news.
   </Step>
   <Step title="Silence is the feature">
     The digest runs `when: size(...) > 0`: nothing new, no model
@@ -219,7 +198,8 @@ outputs:
 |---|---|---|
 | `nika:fetch` `mode: feed` | `feed` | [Builtins](/reference/builtins) |
 | state-file pattern | `previous` · `save_state` | [Bindings](/concepts/bindings) |
-| `nika:json_diff` (RFC 6902) | `fresh` | [Builtins](/reference/builtins) |
+| what is new, by key, in `nika:jq` | `fresh` | [Builtins](/reference/builtins) |
+| the workflow's own state folder | `permits.fs` | [Error model](/reference/error-codes) (`NIKA-AUTH-013`) |
 | `on_error: recover:` first-run | `previous` | [Error model](/reference/error-codes) |
 
 ## Run it
@@ -231,25 +211,21 @@ outputs:
 <Steps>
   <Step title="Rehearse it">
     ```bash
-    nika try release-radar
+    nika run release-radar.nika --model mock/echo   # a mock model, no key
     ```
 
-    A mock model answers and nothing is written in your folder. Its network fetches still go out: a rehearsal replaces the model, not the tools. Before it runs, `nika try` names those hosts: `may reach: github.com — the mock replaces the model, not the network`. It stops at the `approve` gate, as a real run does.
-  </Step>
-  <Step title="Get your own copy">
-    Save the file above as `release-radar.nika` in a new folder. It reads no sample file.
+    Save the file above as `release-radar.nika` in a new folder first. A mock model answers; the feed is still fetched from `github.com`, because a rehearsal replaces the model, not the tools, and the state file is written. Delete `.nika/state/release-radar/` before the real run, or it will find nothing new.
+
+    `nika try release-radar` runs the copy inside the binary. In 0.129.0 that copy is an earlier one: it asks at an `approve` gate and compares the feed by position.
   </Step>
   <Step title="Check it, then run it">
     ```bash
     nika check release-radar.nika
-    nika run release-radar.nika --model mock/echo   # a mock model, no key
     ollama pull qwen3.5:4b   # once, for the real run
     nika run release-radar.nika
     ```
 
-    The run writes the state file `out/release-radar.json`.
-
-    It asks at the `approve` gate before anything else runs. On a terminal you answer; in a script it pauses (exit 4) and prints the `--resume` line that continues it, or you answer up front with `--answer approve=true`.
+    The run writes the state file `.nika/state/release-radar/entries.json`. It asks nothing, so it runs as it is from a scheduler.
 
     Any other model works: pass `--model <provider>/<name>` with its key, and cap a cloud model with `--max-cost-usd`.
 

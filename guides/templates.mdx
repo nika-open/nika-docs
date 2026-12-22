@@ -358,7 +358,8 @@ outputs:
 
 ## etl-state
 
-Incremental runs: only what changed since last time, survive bad input.
+Incremental runs: only what changed since last time. A failed fetch stays a
+failure and never costs the last good state.
 
 {/* template:begin etl-state.nika */}
 ```yaml etl-state.nika skeleton
@@ -396,7 +397,7 @@ tasks:
       args: { path: "${{ const.state_path }}" }
     on_error:
       on_codes: [NIKA-BUILTIN-READ-001]   # not-found ONLY · a permission error still fails loudly
-      recover: "[]"                       # first run · the STRING "[]", so `previous` parses it
+      recover: "{}"                       # first run · the STRING "{}", so `previous` parses it
                                           # exactly like a real file — one code path, not two
 
   previous:
@@ -422,16 +423,19 @@ tasks:
       args:
         url: "${{ const.source_url }}"
         mode: jq
-        jq: ".records"
-    on_error:
-      recover: []                   # the fetch failed · an empty batch, the delta stays quiet
+        # One key per record, never the bare array: `nika:json_diff` compares arrays by position,
+        # so one record added at the top would read as a change to every record after it.
+        jq: ".records | map({key: (.id | tostring), value: .}) | from_entries"   # SLOT: the id
+    # No `on_error:` here, on purpose. Recovered to an empty batch, a failed fetch would be written
+    # over the cursor file, and the next run would report every record as new. A failure stays a
+    # failure: `delta` and `save_state` do not run, and the file keeps the last good state.
 
   delta:
     with:                           # the bindings ARE the edges · previous + fresh → delta
       previous: ${{ tasks.previous.output }}
       fresh: ${{ tasks.fresh.output }}
     invoke:
-      tool: "nika:json_diff"        # RFC 6902 · empty patch = nothing new
+      tool: "nika:json_diff"        # RFC 6902 · one op per record added, one per field changed
       args:
         before: "${{ with.previous }}"
         after: "${{ with.fresh }}"
@@ -448,8 +452,8 @@ tasks:
 
   save_state:
     with:
-      fresh: ${{ tasks.fresh.output }}
-      go: ${{ tasks.approve.output }}   # the binding IS the edge · the gate dominates the write
+      fresh: ${{ tasks.fresh.output }}  # the binding IS the edge · no fetched batch, no write
+      go: ${{ tasks.approve.output }}   # idem · the gate dominates the write
     when: ${{ with.go == true }}        # a refusal is a VALUE · the write is skipped, never failed
     invoke:
       tool: "nika:write"

@@ -201,7 +201,7 @@ files:
   evidence: "hand-written pre-push gate config (mint broken-links · link-audit · teach-parity · oracle-sweep)"
 - path: "reference/error-codes.mdx"
   class: authored
-  sha256: cc3d274c37f1271d75afbb086c1515db5a70f0ec9a984855b9974858aa49d149
+  sha256: a1efce21aafa759aad4e9dd21d67b5f5337df20d0c9da6e698683141ed829078
   evidence: "mixed page: authored frontmatter and prose around errors-*:begin/end tables projected from the spec diagnostic registry by showcase-projector.py"
   note: "the errors-categories, errors-codes and errors-namespaces blocks are projected from nika-spec canon/diagnostics/registry.yaml; edit the registry and re-project, never hand-edit those blocks; this repo's gate does not independently re-derive them"
 - path: "reference/mcp-catalog.mdx"
@@ -296,7 +296,7 @@ patterns:
 - glob: "**.mdx"
   class: authored
   match_count: 308
-  aggregate_sha256: f6bf6920d94d32878f8cb215e1fb8cdb605e75285a7566926ec3a84eb5f04422
+  aggregate_sha256: 97e18c1a10c9456c75d87961a5f04ac9a021f3ae6e9607ddc5e4e1b093223c2b
   evidence: "hand-written MDX page (frontmatter + prose · no generation marker · volatile counts import the generated snippets per AGENTS.md rule 1)"
 - glob: "videos/**"
   class: authored

@@ -45,9 +45,8 @@ tamper-evident record you can verify. No Nika account and no hosted service.
 |:---:|:---:|:---:|:---:|
 | Describe the job; Nika writes a `.nika` file | `nika check` audits it before any model is called | `nika run` with the model you choose | `nika trace verify` checks the run's record |
 
-0.127 is the current release line, and the 0.126.x line the previous one.
-Work stays focused on maintenance, security and the media capabilities
-workflows need; native video is planned for a later release. Since 0.125,
+The latest release is the one the project maintains, and work stays focused
+on maintenance and security. Since 0.125,
 `nika serve` runs behind an application: jobs carry an owner and labels,
 can be listed, share the workers fairly and can run again as a new attempt
 ([Resident server](https://docs.nika.sh/sdk/operations/resident-server)).

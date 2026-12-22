@@ -89,8 +89,9 @@ nika trace verify ──────────────── RUN INTEGRITY
 </div>
 
 Treat process liveness and workload success separately. A resident loop can be
-healthy while one workflow fails, and a completed `--once` sweep can exit zero
-after an individual beat failed or paused.
+healthy while one workflow fails. A `--once` sweep exits with the code of the
+first due beat that failed, or `4` when beats only paused, so read the ledger
+for the others.
 
 ## Artifact downloads
 

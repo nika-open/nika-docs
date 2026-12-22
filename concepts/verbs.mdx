@@ -170,11 +170,12 @@ specific destination, statically checkable, and it never widens
 `permits.net.http` — it narrows inside it.
 
 **Pick the `mode` for the content** — the default is `markdown`, built
-for *pages*: fetching a JSON API without a mode markdown-escapes the
-body (`\[`, `assets\_url`) and every downstream `jq`/`fromjson` fails
-on byte 0. APIs take `mode: raw` (the exact bytes) or `mode: jq` + a
-`jq:` expression — the shape step rides the fetch itself, one task
-instead of two.
+for *pages*. A body the server declares as JSON or CSV comes back
+unchanged, but a JSON body sent as HTML, or with no `Content-Type`, is
+converted like a page (`\[`, `assets\_url`), and a downstream
+`jq`/`fromjson` then fails on byte 0. Do not depend on the header: APIs
+take `mode: raw` (the exact bytes) or `mode: jq` + a `jq:` expression —
+the shape step rides the fetch itself, one task instead of two.
 
 **Invariants** (from `nika-kernel::http::HttpClient`):
 

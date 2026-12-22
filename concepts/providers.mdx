@@ -11,7 +11,7 @@ import { CANON } from "/snippets/_canon.mdx";
 A task names its model as `<provider>/<name>`. The language specification
 names **{CANON.providers} canonical providers**
 ([spec catalog](https://github.com/nika-open/nika-spec/blob/main/stdlib/providers-v0.1.md)),
-and the 0.124.3 binary drives exactly those: {CANON.providersLocal} local
+and the binary drives exactly those: {CANON.providersLocal} local
 servers, {CANON.providersCloud} cloud APIs, and `mock`, the rehearsal
 provider that makes no model call. The engine's catalog records
 {STATUS.providers} entries: `nika catalog` lists the ones this build cannot
@@ -26,8 +26,8 @@ drive under **CATALOG ONLY**, and `nika check` refuses them.
 | Kind | Providers |
 |---|---|
 | Local servers (no key) | `ollama` · `lmstudio` · `llamacpp` · `localai` · `vllm` |
-| Cloud APIs (your key) | `mistral` · `scaleway` · `anthropic` · `openai` · `gemini` · `deepseek` · `xai` · `groq` · `openrouter` · `huggingface` · `nvidia` · `moonshot` |
-| Rehearsal | `mock` (`mock/echo` echoes the prompt; no key, no network) |
+| Cloud APIs (your key) | `mistral` · `scaleway` · `anthropic` · `openai` · `gemini` · `deepseek` · `xai` · `groq` · `openrouter` · `huggingface` · `nvidia` · `moonshot` · `typesafe` (decision models: they answer an `infer:` with `classify:` and nothing else) |
+| Rehearsal | `mock` (`mock/echo` echoes the prompt, `mock/decision` answers a `classify:`; no key, no network) |
 
 Switching provider is **one line**:
 
@@ -49,7 +49,7 @@ A cataloged-only vendor is not a runnable one:
 ```text
 $ nika check cohere.nika
  ✖ MODELS   `cohere/command-r` (task a) — provider `cohere` does not resolve in THIS binary
-            (17 wired in this build (5 local · 12 cloud · plus mock) — `nika catalog` names them
+            (18 wired in this build (5 local · 13 cloud · plus mock) — `nika catalog` names them
             under LOCAL and CLOUD, this one under CATALOG ONLY); a cataloged vendor is not a runnable one
 ```
 
@@ -85,8 +85,10 @@ A file can declare its route itself. `run.access` names the route (`via`),
 its protocol (`protocol`: `api` or `acp`), the service tier asked of it
 (`service_tier`: `standard` or `fast`) and, since 0.127.0, a profile the
 agent application itself defines (`profile`, on the Antigravity seat only);
-`run.reasoning.effort` names the route's own effort value. A declared selection is honored exactly or refused
-before any model call, never replaced by another route. Only the Codex seat
+`run.reasoning.effort` names the route's own effort value. One model task can
+carry its own `access:` and `reasoning:` beside its `model:`. A declared
+selection is honored exactly or refused before any model call. Another route replaces it only when you list one
+([below](#one-model-per-task)). Only the Codex seat
 over ACP carries a service tier: every other route refuses the key, and
 leaving it out keeps the route's own tier, which is not `standard`
 ([Harness access](/guides/harness-access#ask-a-seat-for-its-fast-tier) ·
@@ -103,16 +105,17 @@ others. A provider is the combination of three small traits, `ProviderInfer`
 (one call), `ProviderStream` (a streamed call) and `ProviderMeta` (its name
 and capabilities), sealed so only the workspace implements the whole.
 
-Every wire lives in one crate, `nika-providers`. The catalog records three
-API dialects (`openai-chat`, `anthropic`, `gemini`); at run time Ollama gets
-its own native wire:
+Every wire lives in one crate, `nika-providers`. The catalog gives the cloud
+providers four API dialects (`openai-chat`, `anthropic`, `gemini`,
+`system-one`); at run time Ollama gets its own native wire:
 
-| Wire | Providers in 0.124.3 | Notes |
+| Wire | Providers | Notes |
 |---|---|---|
 | `openai-chat` | mistral · scaleway · openai · deepseek · xai · groq · openrouter · huggingface · nvidia · moonshot · lmstudio · llamacpp · localai · vllm | OpenAI's `/v1/chat/completions` shape, with a per-provider base URL and auth header. A request with tools to OpenAI's own endpoint uses its Responses API |
 | Ollama native | ollama | Ollama's `/api/chat`, which keeps Ollama's own context guards |
 | `anthropic` | anthropic | the native Messages API: tool use, extended thinking |
 | `gemini` | gemini | the native `generateContent` API, structured output via `response_schema` |
+| `system-one` | typesafe | decision models: a `classify:` question in, one of its options out |
 | mock | mock | offline; synthesizes a conformant instance for a schema |
 
 Any other OpenAI-compatible endpoint is reached by pointing a cataloged id at
@@ -123,9 +126,9 @@ complete endpoint and `NIKA_<ID>_API_KEY` its key, and the file keeps
 <Note>
   **Built-in local inference.** `nika model pull` downloads a GGUF model and
   `nika model serve` starts an OpenAI-compatible server on `127.0.0.1:8712`
-  (Qwen3-family models in 0.124.3); a workflow reaches it as
+  (Qwen3-family models); a workflow reaches it as
   `llamacpp/<model id>` with `NIKA_LLAMACPP_BASE_URL` set. The `native/`
-  catalog id is not wired in 0.124.3. See [Local models](/guides/local-models).
+  catalog id is not wired in this build. See [Local models](/guides/local-models).
 </Note>
 
 ## Capability rules
@@ -171,11 +174,38 @@ strict mode is an optimization, never the guarantee.
 
 ## One model per task
 
-A task names one model; there is no model fallback syntax (`fallback:` is
-refused, `NIKA-PARSE-005`). To try another model when a task fails, add a
-second task gated on `after: { primary: failure }` that names it; to give a
-failed task a fallback value instead, use `on_error: { recover: … }`
-([Patterns](/guides/patterns)).
+A task names one model. Its `access:` can also list the routes that may take
+its place, in order:
+
+```yaml
+nika: one-sentence
+permits: {}
+tasks:
+  explain:
+    infer:
+      model: mistral/mistral-small-latest
+      access:
+        via: mistral
+        protocol: api
+        fallback:
+          - { via: groq, protocol: api, model: groq/openai/gpt-oss-20b }
+      prompt: "Explain linear algebra in one sentence."
+      max_tokens: 200
+outputs:
+  answer: ${{ tasks.explain.output }}
+```
+
+The list holds one to four routes, and `run.access` takes the same key for
+the whole file. The next route takes over only when the one before it served
+nothing: it could not be admitted at launch, or it refused the first request
+before any content (a spent quota, a rate limit, a refused key). A timeout, a
+failed schema or any output keeps the task where it is. `nika check` prices
+the dearest route. Without a `fallback:` list, nothing is ever replaced.
+
+A `fallback:` key anywhere else in the task is refused (`NIKA-PARSE-005`). To
+try another model after any failure, add a second task gated on
+`after: { primary: failure }` that names it; to give a failed task a fallback
+value instead, use `on_error: { recover: … }` ([Patterns](/guides/patterns)).
 
 ## The wider catalog
 

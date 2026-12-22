@@ -76,6 +76,7 @@ guessing (exit 3):
 ```text
 $ nika test triage.nika
 nika test · no golden yet for triage.nika
+  simulated · 0 of 1 model step answered from samples · 1 by the mock default · no model was called · not judged: what a real model answers
 
   the golden pins this workflow's typed `outputs:` under the simulated
   plane (mock model · effects refused · offline · deterministic) —
@@ -92,6 +93,7 @@ Create it with `--update`, review it once, commit it:
 ```text
 $ nika test triage.nika --update
 ✔ golden written · triage.nika.golden.json
+  simulated · 0 of 1 model step answered from samples · 1 by the mock default · no model was called · not judged: what a real model answers
   review it once, commit it — `nika test` now guards this workflow
 ```
 
@@ -113,6 +115,7 @@ per-path diff and exits 1:
 ```text
 $ nika test triage.nika
 ✖ outputs drifted from the golden · triage.nika.golden.json
+  simulated · 0 of 1 model step answered from samples · 1 by the mock default · no model was called · not judged: what a real model answers
   + outputs.verdict.queue · not in the golden ("mock")
 
   intended? re-baseline: nika test triage.nika --update
@@ -130,16 +133,20 @@ enforces the bundle's own laws, but a fixture's `class` is only a label:
 nothing asserts that a `positive` fixture actually recommends. `nika test` is
 how you assert it.
 
-The pattern that works: **the rule lives once, each case is a named golden.**
-One workflow takes the case's facts as `inputs:`; `--case <name>` pins its
-golden as `<file>.<name>.golden.json`, and `--var` binds that case's inputs.
+The pattern that works: **the rule lives once, each case is a named pair of
+files.** One workflow takes the case's facts as `inputs:`. With `--update`,
+`--case <name>` pins the outcome as `<file>.<name>.golden.json`, and the
+`--var` values as the inputs of `<file>.<name>.case.json`.
 
 ```text
 decisions/
   refund.bundle.json                         ← the rule · one owned artifact
   refund.nika                                ← the case runner · facts in, outcome out
-  refund.nika.fresh-returned.golden.json     ← one pinned outcome per case
+  refund.nika.fresh-returned.case.json       ← one case: the facts it binds
+  refund.nika.fresh-returned.golden.json     ← and the outcome pinned for them
+  refund.nika.stale-returned.case.json
   refund.nika.stale-returned.golden.json
+  refund.nika.fresh-unreturned.case.json
   refund.nika.fresh-unreturned.golden.json
 ```
 
@@ -224,7 +231,7 @@ outputs:
   ```
 </Accordion>
 
-Pin each case once, read its outcome, commit the goldens:
+Pin each case once, read its outcome, commit both files:
 
 ```bash
 nika test refund.nika --case fresh-returned   --var days=5  --var returned=true  --update
@@ -238,22 +245,47 @@ nika test refund.nika --case fresh-unreturned --var days=5  --var returned=false
 }
 ```
 
+```json refund.nika.fresh-returned.case.json
+{
+  "inputs": {
+    "days": 5,
+    "returned": true
+  },
+  "nika_case": 1
+}
+```
+
 The other two pin `"defer"`: a stale purchase and an item still out both fall
-below the threshold. The rule is now guarded. Change **one character** in the
+below the threshold.
+
+From then on the name is enough: `nika test refund.nika --case fresh-returned`
+runs one case, and `nika test refund.nika` runs them all, with one count at
+the end (`3 cases · 3 held`).
+
+The rule is now guarded. Change **one character** in the
 shared bundle, a weight of `6000` that becomes `600`, and every case that
-leaned on it goes red, naming the flip:
+leans on it goes red, naming the flip:
 
 ```text
-$ nika test refund.nika --case fresh-returned --var days=5 --var returned=true
+$ nika test refund.nika
+case fresh-returned
 ✖ outputs drifted from the golden · refund.nika.fresh-returned.golden.json
+  simulated · no model step ran · not judged: what a real model answers
   ~ outputs.outcome · golden "recommend" → run "defer"
 
-  intended? re-baseline: nika test refund.nika --update
+  intended? re-baseline: nika test refund.nika --case fresh-returned --update
+case fresh-unreturned
+✔ golden match · 1 key · 25B · refund.nika.fresh-unreturned.golden.json
+  simulated · no model step ran · not judged: what a real model answers
+case stale-returned
+✔ golden match · 1 key · 25B · refund.nika.stale-returned.golden.json
+  simulated · no model step ran · not judged: what a real model answers
+3 cases · 2 held · failed: fresh-returned
 ```
 
 That line is the point. Not "a test failed" but *this rule used to recommend
-this case and now defers*. If the flip was intended, re-run that case's line
-with `--update` and let the golden diff carry it into review, which is where a
+this case and now defers*. If the flip was intended, run the line it prints
+and let the golden diff carry it into review, which is where a
 rubric change belongs.
 
 <Tip>
@@ -269,11 +301,15 @@ rubric change belongs.
 - **`--var` needs `--case`.** A bound value needs a golden of its own, so
   `nika test refund.nika --var days=5` without a case name exits 3 and says
   so. A file with no `--case` keeps the single `<file>.golden.json`.
-- **A case is a command line.** The golden records the outcome, not the
-  inputs that produced it, so keep each case's line in a script beside the
-  workflow (`decisions/cases.sh`, without `--update`) and run that script in
-  CI. One small workflow per case, with its
-  facts in `const:`, remains a valid layout when you prefer files to lines.
+- **A case is a file.** It holds the inputs, the golden holds the outcome. A
+  `--var` that changes a pinned value is refused (exit 3) until you add
+  `--update`, which pins the new one. A named golden with no case file beside
+  it is refused too: write the case file with `--var` and `--update`, or
+  remove the golden.
+- **Say what must hold with `expect`.** Under `"expect"`, a case file can name
+  output paths and the values they must have, for example
+  `"expect": { "outcome": "recommend" }`. Every run judges them, `--update`
+  included, so a re-pin cannot accept an outcome the case rules out.
 - **Pin the instant with `--at`.** `--at <RFC 3339 instant>` places the run
   at that time, and `${{ run.scheduled_for }}` reads it, as in a run fired for
   that slot. Without `--at` that value is the current time, so a golden that
@@ -290,9 +326,10 @@ rubric change belongs.
 
 ## Answer model steps from a case file
 
-Since 0.127.0 `nika test` reads a case file beside the workflow:
+The same case file can answer model steps. Since 0.127.0 `nika test` reads
 `<file>.case.json`, or `<file>.<name>.case.json` under `--case <name>`, named
-by the same stem as the golden. It is data, never a program:
+by the same stem as the golden. `samples` sits beside `inputs` and `expect`.
+It is data, never a program:
 
 ```json triage.nika.case.json
 {
@@ -316,7 +353,7 @@ Before any task runs, each sample is checked against its task's schema
 for a task that does not exist or asks no model, an item the task never has,
 another key or another `nika_case` value exits 2, and no task runs.
 
-Every verdict then has a second line that counts the model steps answered
+The second line of every verdict counts the model steps answered
 from samples and by the mock default, and says what was not judged: what a
 real model answers. Each sample the run did not serve is named on stderr.
 Without a case file the run and its golden are unchanged, and `nika run`
@@ -327,9 +364,9 @@ never reads a case file.
 | Exit | Meaning |
 |---|---|
 | `0` | Outputs match the golden (or `--update` pinned one) |
-| `1` | The mock run failed, or outputs drifted from the golden |
-| `2` | The file has validation findings (`nika check` would fail — fix those first), or a case file is refused before any task runs |
-| `3` | No golden yet (create with `--update`), the file is missing, or `--var` without `--case` |
+| `1` | The mock run failed, outputs drifted from the golden, or an `expect` of the case does not hold |
+| `2` | The file has validation findings (`nika check` would fail — fix those first), or a case file is missing or refused before any task runs |
+| `3` | No golden yet (create with `--update`), the file is missing, `--var` without `--case`, or a `--var` that changes a pinned input without `--update` |
 
 `nika test` refuses to run a dirty file the same way `nika run` does: a
 workflow with check findings exits 2 before anything executes.
@@ -344,11 +381,11 @@ Offline and deterministic means no keys in CI, no flakes, no spend:
     for wf in workflows/*.nika; do
       nika test "$wf"
     done
-    sh decisions/cases.sh    # the rule table: one `nika test --case … --var …` line per case
+    cd decisions && nika test refund.nika    # every case of the rule table · its paths start here
 ```
 
-Commit the `*.golden.json` files in the same directory as the workflows
-they guard. A PR that edits a workflow either keeps its golden green or
+Commit the `*.golden.json` and `*.case.json` files in the same directory as
+the workflows they guard. A PR that edits a workflow either keeps its golden green or
 shows the re-pinned golden in the diff — both are reviewable.
 
 ## Related

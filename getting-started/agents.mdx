@@ -34,7 +34,7 @@ folder, `nika init --yes` writes these files:
 | File | What it is for |
 |---|---|
 | `AGENTS.md` | The agent operating guide: the four verbs, the authoring loop (`nika compile` → answer the questions → `nika check` → repair), and the rules that keep generated workflows valid. Read natively by Codex, Claude Code, Cursor and other AGENTS.md-aware tools |
-| `CLAUDE.md` | Claude Code's entry point, pointing at `AGENTS.md` |
+| `CLAUDE.md` · `GEMINI.md` | The entry points of Claude Code and Gemini CLI, pointing at `AGENTS.md` |
 | `NIKA.md` | A guide for people: the first workflow, team settings and what to commit |
 | `.github/copilot-instructions.md` | The same guidance for GitHub Copilot |
 | `.agents/skills/nika-authoring/` | An [agent skill](https://agentskills.io) (`SKILL.md` and its references) that `.agents`-aware clients such as Codex discover and invoke as `$nika-authoring` |
@@ -69,10 +69,11 @@ clients afterwards.
 
 Codex and Claude Code users can skip per-repo setup entirely: the
 [nika-plugins](https://github.com/nika-open/nika-plugins) repository
-publishes one plugin (version 0.124.3) for both ecosystems: 4 skills, 3
-subagents, 2 rules, 6 slash commands (`check` · `compile` · `doctor` ·
-`explain` · `permits` · `trace`), 3 hooks (one dialect: Codex speaks Claude
-Code's hook contract) **and** the read-only MCP oracle:
+publishes one plugin for both ecosystems: skills to author, run, debug,
+migrate and operate a workflow, subagents, rules, slash commands (`make` ·
+`check` · `run` · `explain` · `permits` · `trace` among them), 3 hooks (one
+dialect: Codex speaks Claude Code's hook contract) **and** the read-only MCP
+oracle:
 
 ```sh
 # Codex
@@ -84,7 +85,7 @@ claude plugin marketplace add nika-open/nika-plugins
 claude plugin install nika@nika
 ```
 
-One install: the `nika-authoring` skill lands (invoke it explicitly, or
+One install: the skills land (invoke `nika-authoring` explicitly, or
 let it auto-trigger on `.nika` work), and the read-only oracle is
 wired (9 tools: `nika_check` + `nika_explain` + the authoring surface).
 The plugin expects the `nika` binary on your PATH (`brew install nika-open/tap/nika`).

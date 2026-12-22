@@ -18,7 +18,7 @@ short mirror, `nika doctor` the full diagnosis with a fix line for each gap.
 nika welcome
 ```
 
-Captured from `nika 0.124.0`, installed where the install script puts it,
+Captured from `nika 0.129.0`, installed where the install script puts it,
 in an empty folder `~/demo` on a machine with no keys, no configuration and
 no editor wired.
 
@@ -26,14 +26,14 @@ no editor wired.
 Say it once. Keep it as a file.
 
 Nika runs a plan from a file, with a model you pick.
-this hardware · 18 GB · Gear One standard (7.4 GB)
+this hardware · 18 GB · Gear One standard (5 GB)
 
-▸ Nika Gear One          open weights · no API key · 7.4 GB to pull
+▸ Nika Gear One          open weights · no API key · 5 GB to pull
 
 Next:
   nika compile hello hello.nika
 
-🦋 nika 0.124.0 — Intent as Code. The workflow language for AI.
+🦋 nika 0.129.0 — Intent as Code. The workflow language for AI.
    one file · 4 verbs · one binary · audited BEFORE it runs
    every run records a tamper-evident, hash-chained trace
 
@@ -45,9 +45,9 @@ this machine
   workspace  ~/demo · git ✗ · no workflows yet · agents not briefed → nika init
 
 this binary
-  v0.124.0 (866ed914b) · installer: install.sh · ~/.nika/bin/nika
-  4 verbs · 30 builtins · 17 providers · 63 examples · 22 templates
-  17 wired in this build (5 local · 12 cloud · plus mock)
+  v0.129.0 (2dca9ccbe) · installer: install.sh · ~/.nika/bin/nika
+  4 verbs · 30 builtins · 18 providers · 80 examples · 22 templates
+  18 wired in this build (5 local · 13 cloud · plus mock)
 
 a whole workflow is one file
   nika: hello
@@ -64,7 +64,7 @@ Read it from the top:
 - **The recommendation.** The first lines name one way to a real answer for
   this machine. **Nika Gear One** is an open-weights local model sized to your
   memory that `nika model pull` downloads and that needs no API key: here a
-  7.4 GB Gemma 3 12B file for an 18 GB machine. Local inference is unpriced,
+  5 GB Qwen3 8B file for an 18 GB machine. Local inference is unpriced,
   not free: it runs on your hardware. Other rows appear when Nika detects a
   signed-in agent app or a provider key. A key's row reads
   `OPENAI_API_KEY is set · not checked until the first call`: nothing here
@@ -117,48 +117,37 @@ Three rules shape the report:
 
 ## A fresh machine, honestly
 
-Captured from `nika 0.124.0` without a terminal, on a fresh `HOME` that holds
-only the binary, with no agent app installed: the whole report, with the
-binary's path shortened to `~/.nika/bin/nika`.
+Captured from `nika 0.129.0` without a terminal, on a fresh `HOME` that holds
+only the binary, with the keychain and the search for agent apps switched off
+(`NIKA_KEYCHAIN=off`, `NIKA_HARNESS_HOSTS=off`). The binary's path is
+shortened to `~/.nika/bin/nika`, and the nine `runtime` rows, one per agent
+app, are cut: with the search off each one reads `?`, and those nine are the
+« unknown » of the first line.
 
 ```text
-✔ 14 ok · 29 warn · 0 fail
-✔ binary     v0.124.0 · self-contained (spec v1 embedded)
-✔ running    ~/.nika/bin/nika · nika 0.124.0 (866ed914b) · installer: install.sh
+✔ 15 ok · 22 warn · 0 fail · 9 unknown
+✔ binary     v0.129.0 · self-contained (spec v1 embedded)
+✔ running    ~/.nika/bin/nika · nika 0.129.0 (2dca9ccbe) · installer: install.sh
 ✔ path       this binary is the first `nika` on PATH
 ✔ lsp        available via `nika lsp` (editor language server)
-✔ traces     keep 10 per workflow · max age 30d · budget 256MB (NIKA_TRACE_KEEP · NIKA_TRACE_MAX_AGE_DAYS · NIKA_TRACE_BUDGET_MB)
+✔ traces     keep 10 per workflow, and 10 failed · max age 30d · budget 256MB (NIKA_TRACE_KEEP · NIKA_TRACE_MAX_AGE_DAYS · NIKA_TRACE_BUDGET_MB)
 ✔ mcp        available via `nika mcp` (9 read-only tools · nika_check through nika_tools)
-✔ access     --access classes: local · mock · harness · oauth · api · harness seats: claude-code · codex · copilot · gemini-cli · grok-build · kimi-code · opencode · qwen-code (ACP wrapper ids are not pins)
+✔ access     --access classes: local · mock · harness · oauth · api · harness seats: antigravity · claude-code · codex · copilot · gemini-cli · grok-build · kimi-code · opencode · qwen-code (ACP wrapper ids are not pins)
 ✔ sandbox    seatbelt · exec and external MCP spawns confined to the declared boundary
-⚠ run-key    none · runs stay unsigned · the keychain is not opened without a terminal
+⚠ run-key    none · runs stay unsigned · the keychain is off (NIKA_KEYCHAIN)
   fix: nika key init
 ✔ sidecar    local inference built in — `nika model serve --model <path.gguf>` (loopback · OpenAI-compatible)
 ⚠ models     none pulled yet — the sidecar has nothing to serve
-  fix: nika model pull unsloth/gemma-3-12b-it-GGUF:Q4_K_M
-✔ registry   client matrix · 31 declared · 21 wireable · 6 probed · 15 declared-not-probed (codex · grok-build · claude-desktop · cline · continue · opencode · gemini-cli · antigravity · qwen-code · kimi-code · kiro · copilot-cli · amp · lmstudio · junie)
+  fix: nika model pull unsloth/Qwen3-8B-GGUF:Q4_K_M
+✔ registry   client matrix · 31 declared · 21 wireable · 21 probed
 ✔ local      5 providers (ollama · lmstudio · llamacpp · localai · vllm) — no key · needs a running server
   fix: nika doctor --ping   # probe local ports and model lists (offline otherwise)
 ✔ image      mock ready · local backend unset · NIKA_IMAGE_LOCAL_URL (engine fallback http://localhost:8080 · unprobed) · no cloud image key set
 ✔ tts        mock ready · local backend unset · NIKA_TTS_LOCAL_URL (engine fallback http://localhost:8080 · unprobed) · no cloud speech key set
-✔ pricing    728 price rules · 11 providers priced · snapshot 2026-10-12 · 15 days old · abd9babb167a88e4 · list rates (public catalog)
-⚠ runtime    gemini-cli — Gemini CLI · not installed · `--access gemini-cli`
-  fix: install Gemini CLI itself · then `--access gemini-cli`
-⚠ runtime    qwen-code — Qwen Code · not installed · `--access qwen-code`
-  fix: install Qwen Code itself · then `--access qwen-code`
-⚠ runtime    kimi-code — Kimi Code · not installed · `--access kimi-code`
-  fix: install Kimi Code itself · then `--access kimi-code`
-⚠ runtime    opencode — OpenCode · not installed · `--access opencode`
-  fix: install OpenCode itself · then `--access opencode`
-⚠ runtime    codex — Codex · not installed · `--access codex`
-  fix: install Codex itself · then `--access codex`
-⚠ runtime    copilot — GitHub Copilot CLI · not installed · `--access copilot`
-  fix: install GitHub Copilot CLI itself · then `--access copilot`
-⚠ runtime    grok-build — Grok Build · not installed · `--access grok-build`
-  fix: install Grok Build itself · then `--access grok-build`
-⚠ runtime    claude-code — Claude Code · not installed · `--access claude-code`
-  fix: install Claude Code itself · then `--access claude-code`
-· advisory   a healthy machine's notes — 6 agents unwired · 12 providers unconfigured · config defaults · nika doctor --verbose unfolds each
+✔ pricing    670 price rules · 12 providers priced · snapshot 2026-12-07 · 15 days old · 714b6a39e6b90953 · list rates (public catalog)
+✔ decision   typesafe · decision models for `nika compile --decision-model` and the Session (`NIKA_SESSION_DECISION_MODEL`), never a task's `model:` · TYPESAFE_API_KEY unset · typesafe/jev-1.14.0 (current) · typesafe/jev-1.13.0
+…
+· advisory   a healthy machine's notes — 6 agents unwired · 13 providers unconfigured · config defaults · nika doctor --verbose unfolds each
 ```
 
 Warnings are not failures: with no workflow in hand, doctor cannot know which
@@ -172,13 +161,14 @@ note.
 | `running` · `path` | Which `nika` is running: its resolved path, version, commit and installer (`install.sh`, `homebrew`, `npm-global`, `npm-payload`, `cargo`, `nix`, `release-dir`, `source-build`, or `unknown`), and what typing `nika` runs. Every other `nika` on `PATH` gets a row with the version it reports, and a warning with a repair hint when it is another build; a removal is suggested only for a known install layout. Each copy is asked `--version` under a two-second deadline, from `/` and with no credential in its environment: one that hangs reads unknown, one that fails warns, neither is fatal. `--json` adds `running`, `others[]` and `others_truncated`. |
 | `access` | The access classes `--access` accepts, and the agent apps (harness seats) this build can drive. |
 | `sandbox` | The sandbox this host has (Seatbelt on macOS, bubblewrap on Linux). A `permits:` file with `exec:` does not start on a host that cannot confine it (`NIKA-1710`). |
-| `run-key` | Whether runs will be signed. Captured without a terminal, as above, it says `the keychain is not opened without a terminal`; in a macOS terminal it says `the keychain is not opened by this ad-hoc build`, even for the signed release: 0.124.0 never opens the keychain on macOS. `NIKA_KEYCHAIN=off nika key init` mints the key every process reads ([Seal your runs](/getting-started/installation#seal-your-runs)). |
+| `run-key` | Whether runs will be signed. Above, the keychain is switched off, and the row says so. Without the variable it says `the keychain is not opened without a terminal`; in a macOS terminal it says `the keychain is not opened by this ad-hoc build`, even for the signed release: up to 0.129.0, Nika never opens the keychain on macOS. `NIKA_KEYCHAIN=off nika key init` mints the key every process reads ([Seal your runs](/getting-started/installation#seal-your-runs)). |
 | `sidecar` · `models` | Nika's built-in local inference, and whether a model is pulled for it. |
-| `traces` | Run-record retention under `.nika/traces/`: the last N per workflow, an age cap, a size budget, each with its environment override. |
+| `traces` | Run-record retention under `.nika/traces/`: the last N per workflow, as many failed runs beside them, an age cap, a size budget, each with its environment override. |
 | `registry` | The agent clients the binary knows, how many `nika wire` can write, how many this machine was probed for. |
 | `local` | The local servers that need no key, only a running process. |
 | `image` · `tts` | The media backends. `mock` always works, so media workflows can be tested without keys. |
 | `pricing` | The embedded price snapshot (rules, providers, date, digest): list rates, read with no network call. |
+| `decision` | The decision models of the `typesafe` provider, and whether its key is set. They serve `nika compile --decision-model` and the Session; in a workflow they answer only an `infer:` task with `classify:`. |
 | `runtime` | One row per agent app: installed or not, signed in or not, and the `--access` seat that uses it. Since 0.127.0 the row says what told it a seat is signed in (its login command, or a sign-in file that is present and never read) and when an installed app's release is outside the range this nika measured; OpenCode reads « needs no account · used only when named ». |
 | `advisory` | Folded notes: unwired agents, unset keys (by presence), configuration defaults. |
 

@@ -70,7 +70,7 @@ files:
     - "https://www.apache.org/licenses/LICENSE-2.0.txt (Apache License 2.0, verbatim)"
 - path: "README.md"
   class: authored
-  sha256: 71c9a8c2746be57cc1ebab08016f123bfa37d74e6c2549ab7feac857de0a2dca
+  sha256: 4c34c637a4c81872b9b3d5a29ba4275770f880d2b03f18990f68ba0bad4f25a8
   evidence: "prose entry surface · no generation marker"
 - path: "SECURITY.md"
   class: authored
@@ -201,12 +201,12 @@ files:
   evidence: "hand-written pre-push gate config (mint broken-links · link-audit · teach-parity · oracle-sweep)"
 - path: "reference/error-codes.mdx"
   class: authored
-  sha256: b3af68eaedb2d348ec3985cfa8409ab36b259315f218679fefcaf76597c845cf
+  sha256: cc3d274c37f1271d75afbb086c1515db5a70f0ec9a984855b9974858aa49d149
   evidence: "mixed page: authored frontmatter and prose around errors-*:begin/end tables projected from the spec diagnostic registry by showcase-projector.py"
   note: "the errors-categories, errors-codes and errors-namespaces blocks are projected from nika-spec canon/diagnostics/registry.yaml; edit the registry and re-project, never hand-edit those blocks; this repo's gate does not independently re-derive them"
 - path: "reference/mcp-catalog.mdx"
   class: authored
-  sha256: 84a4ea00c6703b90744359212807bc967087d044daacc7b4872d993f5fe3dc36
+  sha256: 20f2270af4ea6ce67dc3b06f50a4c4335c03ff7c86cd523fe24491c16f8732f6
   evidence: "hand-written MDX page (frontmatter + prose · no generation marker · volatile counts import the generated snippets per AGENTS.md rule 1)"
   note: "the body carries authored catalog and category counts with a dated snapshot, not an in-repo projection; the engine's served MCP tool-count check does not prove the separate server-catalog cardinality"
 - path: "scripts/count-drift-gate.py"
@@ -279,7 +279,7 @@ files:
     - "nika-open/nika-spec examples/showcase/ (tier counts derive · never hand-typed)"
 - path: "snippets/_status-snapshot.mdx"
   class: authored
-  sha256: 3065d87aa2c1fb69184bedcde0e6e08fa34602eeacfa83dfdb1d7be54b41c429
+  sha256: a4195556575ec0fec94dfdd2ef93d38759d6bc57ec69e822de3e53869bb375cf
   evidence: "its own MIXED PROVENANCE header: version, engineSha, providers, firstCommand and lastUpdated derive from one selected published release; remaining historical engine-main fields are hand-maintained"
   note: "lastUpdated is the selected release's publication date, not the projection date. count-drift-gate checks the provider count and first command against the installed binary. Historical engine-main counts are not re-proved by that gate or by engine hygiene vector 23, which cannot see this repo."
 - path: "snippets/data/releases.json"
@@ -296,7 +296,7 @@ patterns:
 - glob: "**.mdx"
   class: authored
   match_count: 308
-  aggregate_sha256: 76a15deb74265857d0e22f90c726c554e5f7409f9fd138d27cbedf35a12ca1be
+  aggregate_sha256: 0d6c22da2212300689b97bbd3480655eab6ccb248e23676ab924bfa7d4194815
   evidence: "hand-written MDX page (frontmatter + prose · no generation marker · volatile counts import the generated snippets per AGENTS.md rule 1)"
 - glob: "videos/**"
   class: authored

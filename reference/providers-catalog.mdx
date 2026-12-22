@@ -18,7 +18,7 @@ provider runs only when a workflow names it.
 <Info>
   **Canonical source:** [`stdlib/providers-v0.1.md`](https://github.com/nika-open/nika-spec/blob/6390b08eb9791ce49c63ee17f8466fab118cadb8/stdlib/providers-v0.1.md)
   in the specification the binary embeds. The engine's catalog
-  ([`llm-providers.toml` at v0.123.0](https://github.com/nika-open/nika/blob/v0.123.0/crates/nika-catalog/data/llm-providers.toml))
+  ([`llm-providers.toml` at v0.129.0](https://github.com/nika-open/nika/blob/v0.129.0/crates/nika-catalog/data/llm-providers.toml))
   holds {STATUS.providers} records: `nika catalog` lists the
   {STATUS.providers - CANON.providers} it cannot drive under **CATALOG ONLY**,
   and `nika check` refuses them. Every table below matches
@@ -32,7 +32,7 @@ provider runs only when a workflow names it.
     **{CANON.providers}** canonical: {CANON.providersLocal} local · {CANON.providersCloud} cloud · {CANON.providersTest} mock
   </Card>
   <Card title="Wires" icon="plug">
-    `openai-chat` for most · Ollama native · `anthropic` · `gemini` · mock
+    `openai-chat` for most · Ollama native · `anthropic` · `gemini` · `system-one` · mock
   </Card>
   <Card title="Capability rules" icon="grid">
     **{STATUS.capabilityRules}** in `model-capabilities.toml`
@@ -88,8 +88,8 @@ Local first, then cloud in the canon's presentation order.
 
     <Tip>
       **Built-in local inference.** `nika model serve` starts an
-      OpenAI-compatible server on `127.0.0.1:8712` (Qwen3-family models in
-      0.124.3). A workflow reaches it as `llamacpp/<model id>` with
+      OpenAI-compatible server on `127.0.0.1:8712` (Qwen3-family models). A
+      workflow reaches it as `llamacpp/<model id>` with
       `NIKA_LLAMACPP_BASE_URL=http://127.0.0.1:8712`. See
       [Local models](/guides/local-models).
     </Tip>
@@ -102,18 +102,23 @@ Local first, then cloud in the canon's presentation order.
     | `scaleway` | Scaleway Generative APIs | `openai-chat` | `SCALEWAY_API_KEY` | `deepseek-v4-flash-0731` | `deepseek-v4-flash-0731` |
     | `anthropic` | Anthropic | `anthropic` | `ANTHROPIC_API_KEY` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
     | `openai` | OpenAI | `openai-chat` | `OPENAI_API_KEY` | `gpt-6.1-sol` | `gpt-6-luna` |
-    | `gemini` | Google Gemini | `gemini` | `GEMINI_API_KEY` | `gemini-2.5-flash` | `gemini-3.1-flash-lite` |
+    | `gemini` | Google Gemini | `gemini` | `GEMINI_API_KEY` | `gemini-3.5-flash-lite` | `gemini-3.1-flash-lite` |
     | `deepseek` | DeepSeek | `openai-chat` | `DEEPSEEK_API_KEY` | `deepseek-flash` | `deepseek-flash` |
     | `xai` | xAI | `openai-chat` | `XAI_API_KEY` | `grok-4.7` | `grok-4.3` |
     | `groq` | Groq | `openai-chat` | `GROQ_API_KEY` | `openai/gpt-oss-120b` | `openai/gpt-oss-20b` |
     | `openrouter` | OpenRouter | `openai-chat` | `OPENROUTER_API_KEY` | `anthropic/claude-sonnet-4.6` | `anthropic/claude-haiku-4.5` |
     | `huggingface` | Hugging Face Inference Providers | `openai-chat` | `HF_TOKEN` | `Qwen/Qwen3.5-397B-A17B:fastest` | `Qwen/Qwen3.5-9B:cheapest` |
     | `nvidia` | NVIDIA API | `openai-chat` | `NVIDIA_API_KEY` | `nvidia/nemotron-3-super-120b-a12b` | `nvidia/nemotron-3-nano-30b-a3b` |
-    | `moonshot` | Moonshot (Kimi) | `openai-chat` | `MOONSHOT_API_KEY` | `kimi-k2` | `kimi-k2` |
+    | `moonshot` | Moonshot (Kimi) | `openai-chat` | `MOONSHOT_API_KEY` | `kimi-k3.1-pro` | `kimi-k3.1-pro` |
+    | `typesafe` | TypeSafe System One | `system-one` | `TYPESAFE_API_KEY` | `jev-1.14.0` | `jev-1.14.0` |
 
     `NIKA_<ID>_API_KEY` (for example `NIKA_MISTRAL_API_KEY`) wins over the
     vendor variable. A model id the catalog does not list still resolves
     under a wired provider; `nika check` notes that it cannot price it.
+
+    `typesafe` serves decision models. They answer an `infer:` that has a
+    `classify:` with its options, and `nika check` refuses them on any other
+    task (`NIKA-INFER-008`).
 
     <Tip>
       **Any other OpenAI-compatible endpoint.** Set `NIKA_OPENAI_BASE_URL` to
@@ -125,7 +130,7 @@ Local first, then cloud in the canon's presentation order.
   <Tab title="Test (1)">
     | ID | Models | Env var |
     |---|---|---|
-    | `mock` | `mock/echo` · `mock/mock-default` | none |
+    | `mock` | `mock/echo` · `mock/mock-default` · `mock/decision` | none |
 
     <Note>
       **Mock** ships with every install: it echoes the prompt with no network
@@ -189,8 +194,11 @@ nika run workflow.nika --max-cost-usd 0.05
 ```
 </CodeGroup>
 
-A task names one model: there is no `fallback:` field. The second task runs
-only when the first one failed, and `--max-cost-usd` bounds the metered spend.
+The second task runs only when the first one failed, whatever the reason, and
+`--max-cost-usd` bounds the metered spend. When the route alone is in doubt (a
+spent quota, a missing key), one task can list the routes that take over in
+its `access.fallback`: see
+[One model per task](/concepts/providers#one-model-per-task).
 
 ## See also
 

@@ -9,8 +9,7 @@ import { STATUS } from "/snippets/_status-snapshot.mdx";
 
 <Warning>
 Experimental. Engine {STATUS.version} ships the adapters in the default CLI
-build (`default = ["access-harness"]` in
-[`nika-cli` at `v0.123.0`](https://github.com/nika-open/nika/blob/v0.123.0/crates/nika-cli/Cargo.toml#L72)).
+build.
 You still need the harness **installed and signed in**, its ACP adapter for
 Codex and Claude Code ([below](#the-adapter-codex-and-claude-code-need)), and
 a `model:` that seat can serve. `nika doctor` listing a CLI is detection, not a
@@ -82,14 +81,19 @@ Each seat needs its adapter, a separate npm package, on your `PATH`:
 
 | Seat | Adapter | Install | Releases the seat accepts |
 |---|---|---|---|
-| `codex` | `codex-acp` | `npm i -g @agentclientprotocol/codex-acp@1.13.1` | 0.16 up to the last 1.x |
-| `claude-code` | `claude-agent-acp` | `npm i -g @agentclientprotocol/claude-agent-acp` | 0.23 and later in the 0.x line |
+| `codex` | `codex-acp` | `npm i -g @agentclientprotocol/codex-acp@2.16.1` | 0.16 up to the last 2.x |
+| `claude-code` | `claude-agent-acp` | `npm i -g @agentclientprotocol/claude-agent-acp@0.118.1` | 0.23 and later in the 0.x line |
 
-- **Give Codex's adapter its version.** Without one, npm installs a 2.x
-  release, which the seat does not accept: the seat is unavailable
-  (diagnostic `NIKA-1803`) and the message names the release to install.
-  1.13.1 is the release the `codex` row of
-  [the table below](#what-permits-does-not-cover) was measured on.
+- **Give the adapter its version.** These two are the newest releases
+  [the table below](#what-permits-does-not-cover) was measured on. Without a
+  version, npm installs the newest release published. One outside the range,
+  such as a codex-acp 3.x, makes the seat unavailable (diagnostic
+  `NIKA-1803`), and the message names the release to install.
+- **codex-acp 1.13.1 still runs tasks**, and a conversation in the
+  [Session](/getting-started/session) on the Codex seat still needs it. Its
+  sandbox is wider than the one of 2.16.1: the table below has a row for each.
+  `nika doctor` marks an adapter older than the newest measured release and
+  prints the command that updates it.
 - **A release the seat accepts but was not measured on still runs.** Nika
   selects the same mode and reads it back. The `why` of the session's
   `permit_checked` then names the release that was measured and the one the
@@ -177,49 +181,47 @@ holds the session with two levers.
 
 - Inside your `permits:` grants, the ask is allowed once, never "allow
   always".
-- Outside them, the run pauses with the harness's question, followed by the
-  command it names (unless its title shows it) and the reason it gives
-  (`NIKA-1806`). The question is one line the harness cannot steer: control
-  characters become spaces, invisible ones (direction overrides, zero-width
-  characters) are removed, and a title or command over 2,000 bytes keeps its
-  beginning and end around the number of bytes left out and their SHA-256.
-  Answer with `nika run --resume <trace> --answer <task>=true` (or `false`).
-  The harness is shut down at the pause; the resumed run starts the task
-  again in a new session, and your answer decides its first ask outside the
-  grants, once for the task: an attempt that `retry:` replays never reuses it,
-  so an ask outside the grants there pauses again.
+- Outside them, the ask is refused and the agent goes on. So is an ask Nika
+  cannot read whole. The run does not pause: the refusal and its reason are in
+  the trace.
+- The agent knows this before it starts. An `agent:` task on a seat is told,
+  before its first prompt, what your `permits:` let it write, read and reach.
+  `nika inspect` prints that text, and the session's first `permit_checked`
+  record carries it word for word.
+- **A command for the harness's own shell is always refused**, whatever
+  `permits.exec` grants (`permits.exec: true` included): that shell runs
+  outside Nika's sandbox, and a program name does not bound its arguments. Run
+  the command as an [`exec:` task](/concepts/verbs) of the workflow, under
+  your permits.
 - Paths are judged in your project's terms (`./out/**` matches the absolute
   path the harness names) and where the operating system will land: each
   path is walked from the root, component by component, through every symlink
   (a dangling one included) and every `..`. `out/link/../notes.md` with
   `out/link` pointing outside the project is judged outside, beside the link's
   target. A path that cannot be resolved (a symlink loop, an unreadable
-  directory) pauses for you.
-- A command is matched against `permits.exec` by its program. A harness that
-  asks with a shell string (Codex, Claude Code) or without any command line
-  (Gemini CLI) is admitted only by `permits.exec: true`; otherwise the ask
-  pauses for you.
-- In `read-only`, Codex runs ordinary commands in its sandbox without asking,
-  so a command it asks about asks to leave that sandbox, and Codex would run
-  it with no sandbox at all. Such an ask always pauses for you, whatever
-  `permits.exec` grants (`permits.exec: true` included), with the command and
-  Codex's reason in the question.
-- An ask for network access is never answered automatically, whatever
-  `permits.exec` grants: a fetch, or a command the harness says needs the
-  network (Codex: an http or https URL, a SOCKS target such as
-  `socks5Tcp network access to <host>`, or a network permission). It pauses
-  for you with the target in view.
-- A command that asks the harness to widen its own sandbox (Codex
-  `additionalPermissions`, Claude Code `dangerouslyDisableSandbox`) pauses for
-  you: no grant covers it, `permits.exec: true` included.
-- An MCP tool call the harness asks you to approve always pauses for you,
-  because `permits.tools` names your workflow's MCP tools, not the harness's:
-  no grant covers it, `permits.exec: true` and `permits.tools` included. Codex
-  asks it as a command with no command line; Claude Code and Gemini CLI ask
-  theirs as another kind of ask, which pauses too. One tool is not the
-  harness's: `draw_image`, which Nika itself serves a `claude-code` task that
-  declares `images.draw` ([below](#images-and-structured-answers-on-a-seat)).
-  An ask about it is allowed and journaled.
+  directory), a relative path, a search that names no folder and a move that
+  does not name both its ends are refused.
+- A fetch of an http or https URL is allowed once when `permits.net.http`
+  names its host exactly. A host that only `*` covers is refused, because the
+  harness resolves it itself: name the host, or fetch the page with
+  `nika:fetch`. A web search Claude Code runs is allowed only under
+  `net: { http: ["*"] }`.
+- Any other ask for network access is refused, and so is an ask to widen the
+  harness's own sandbox (Codex `additionalPermissions`, Claude Code
+  `dangerouslyDisableSandbox`). No grant covers them.
+- **One ask pauses the run for you: the approval of one of the harness's own
+  MCP tool calls** (`NIKA-1806`). `permits.tools` names your workflow's MCP
+  tools, not the harness's, so no grant settles it. The question names the
+  tool, the kind of call, and the MCP server and its tool. An approval that
+  does not name both is refused. Answer with
+  `nika run --resume <trace> --answer <task>=true` (or `false`). The harness
+  is shut down at the pause, and the resumed run starts the task again in a
+  new session. Your answer decides its first such approval, once for the task:
+  an attempt that `retry:` replays never reuses it.
+- One tool is not the harness's: `draw_image`, which Nika itself serves a
+  `claude-code` task that declares `images.draw`
+  ([below](#images-and-structured-answers-on-a-seat)). An ask about it is
+  allowed and journaled.
 
 ### What `permits:` does not cover
 
@@ -228,19 +230,19 @@ Nika, so `permits:` does not bound it:
 
 | Seat (adapter and app measured) | Its default | Mode Nika holds | Still done without asking |
 |---|---|---|---|
-| `codex` (codex-acp 1.13.1, Codex 0.156.1) | `agent`: Codex's own reviewer approves | `read-only`: every approval goes to Nika | reads any file; writes the project, `/tmp`, `$TMPDIR` and its own `~/.codex` (generated images, session logs, state); runs any program inside its own sandbox, and runs its tools through a JavaScript "code mode"; calls its configured MCP tools marked `readOnlyHint: true`, remote ones included, so a Codex MCP approval rarely reaches Nika; opens pages with its hosted web tool, even under `permits: {}`, so untrusted web content reaches the model; starts every configured MCP server when the session begins; applies your global `~/.codex/AGENTS.md` and your Codex plugins. This adapter has no read-only sandbox: **even with no `fs.write` grant, the project stays writable.** Network stays off for its commands unless it asks |
-| `claude-code` (claude-agent-acp 0.81.1, Claude Code 2.1.280) | your `permissions.defaultMode` (`auto` lets a classifier decide) | `default` ("Manual"): edits and commands ask | reads files in the project; runs commands Claude Code classifies as read-only; fetches documentation hosts it pre-approves. `bypassPermissions` is withheld |
+| `codex` (codex-acp 2.16.1, Codex 0.178.0) | `agent`: Codex's own reviewer approves | `read-only`: a read-only sandbox, and every write asks | reads any file; writes its own `~/.codex` (generated images, session logs, state); runs any program inside that read-only sandbox, and runs its tools through a JavaScript "code mode"; calls its configured MCP tools marked `readOnlyHint: true`, remote ones included, so a Codex MCP approval rarely reaches Nika; opens pages with its hosted web tool, even under `permits: {}`, so untrusted web content reaches the model; starts every configured MCP server when the session begins; applies your global `~/.codex/AGENTS.md` and your Codex plugins |
+| `codex` (codex-acp 1.13.1, Codex 0.156.1) | `agent`: Codex's own reviewer approves | `read-only`: every approval goes to Nika | everything in the row above, and more: it also writes the project, `/tmp` and `$TMPDIR`. This release has no read-only sandbox: **even with no `fs.write` grant, the project stays writable.** Network stays off for its commands |
+| `claude-code` (claude-agent-acp 0.118.1, Claude Code 2.1.347; also measured on 0.81.1) | your `permissions.defaultMode` (`auto` lets a classifier decide) | `default` ("Manual"): edits and commands ask | reads files in the project; runs commands Claude Code classifies as read-only; fetches documentation hosts it pre-approves. `bypassPermissions` is withheld |
 | `gemini-cli` (0.62.0) | `default`, or your `--approval-mode` or settings | `default` | reads files in the project (its file tools refuse paths outside it); runs shell commands it judges safe reads; Google web searches |
 | `qwen-code` · `kimi-code` · `opencode` · `copilot` · `grok-build` · `antigravity` | — | none: no mode is measured, so none is selected; a current mode that visibly approves on its own refuses the run | everything it does without asking: Nika judges only what it asks |
 
 On every seat:
 
 - An action Nika allows runs under the harness's own sandbox, not Nika's exec
-  sandbox, so `permits.fs` and `permits.net` do not confine it. Nika judges the
-  network access a harness asks for, not the connections an allowed command
-  opens by itself: Codex keeps its sandboxed commands offline unless they ask,
-  while a command Claude Code or Gemini CLI runs has the network the machine
-  has.
+  sandbox, so `permits.fs` and `permits.net` do not confine it. Nor do they
+  confine a command the harness runs without asking: Codex keeps those offline
+  in its sandbox, while one Claude Code or Gemini CLI runs has the network the
+  machine has.
 - On every seat but `claude-code`, the harness's own configuration still
   applies: its permission rules, its hooks and the MCP servers it configures
   act without Nika's judgment unless they ask.
@@ -286,14 +288,14 @@ Each harness `agent:` task journals:
   decision `confine` (the measured mode was selected) or `unmeasured` (the
   harness's own mode was only observed), whose `why` states what the harness
   still does without asking;
-- one `permit_checked` per ask, with decision `allow`, `deny` (your answer)
-  or `escalate` (paused for you). Its gate names what was judged:
+- one `permit_checked` per ask, with decision `allow`, `deny` (refused by the
+  permits, or by your answer) or `escalate` (an MCP tool approval, paused for
+  you). Its gate names what was judged:
   `mcp · <server or tool call>` for an MCP tool approval,
   `network · <target>` for a network ask, `sandbox · <widening>` for a
   sandbox widening (its `why` names the command the widening is for),
-  `sandbox · command` for a Codex command that asks to leave its sandbox (the
-  command and the reason in its `why`, whole up to 16 KiB, then its beginning
-  and end around the bytes left out and their SHA-256), otherwise the ask's
+  `sandbox · command` for a Codex command that asks to leave its sandbox,
+  `web search · <length>` for a web search (never its words), otherwise the ask's
   kind with its program or paths (an unresolvable path reads `<unresolved>`).
   A run paused on that question still journals the task's decisions, just
   before its `workflow_paused` frame;
@@ -546,28 +548,31 @@ outputs:
   brief: ${{ tasks.brief.output }}
 ```
 
-It needs Codex installed and signed in, with its ACP adapter codex-acp 1.13.1.
+It needs Codex installed and signed in, with its ACP adapter codex-acp 2.16.1
+or 1.13.1.
 
 - **The two words are the language's.** `standard` is the route's regular
   tier and `fast` its faster one, where the route offers one for the selected
   model. A route's own value is not a word of the file: `service_tier: on` or
   `priority` is refused at parse (`NIKA-PARSE-019`), and so is a `${{ }}`
-  template. The key belongs to `run.access`; a task cannot carry it.
+  template. A single `infer:` or `agent:` task can carry its own under
+  `access:`.
 - **Leaving the key out is not `standard`.** Nika then sends no speed
   selection, the session keeps its own tier, and the receipt records none.
 - **Only the Codex seat over ACP carries a tier.** Nika selects the model, the
   effort, the tier and the session mode in that order, and reads the whole
-  selection back before the first prompt. `fast` is sent as codex-acp's
-  `fast-mode: on`, `standard` as `off`.
+  selection back before the first prompt. Both words travel through
+  codex-acp's `fast-mode` option: `fast` is sent as `fast` on 2.16.1 and as
+  `on` on 1.13.1, and `standard` as `off` on both.
 - **The session decides whether the model offers a fast tier.** Codex lists
   the option only for a model that supports one. When the option is missing,
   or the read-back does not hold the value, the task fails `NIKA-INFER-001`
   before any prompt is sent, with the class `selection` and the diagnostic
   `NIKA-1805` under `error.details.access`. Nika never serves `fast` at the
   regular tier.
-- **The binding is held for codex-acp 1.13.1.** Another release of the
-  adapter refuses a declared tier until it is measured: install 1.13.1, or
-  remove the key.
+- **The binding is held for codex-acp 2.16.1 and 1.13.1.** Another release of
+  the adapter refuses a declared tier until it is measured: install one of
+  these two, or remove the key.
 - **Every other route refuses the key before task 1** (`NIKA-1800`): an API
   or local route, the mock, a seat with no measured speed control
   (`claude-code` today), and an `infer:` task outside `protocol: acp`. An
@@ -638,12 +643,12 @@ option.</sub>
 |---|---|---|
 | Requested | `requested` | the file's word, `standard` or `fast` |
 | Offered | `offered` | the values the route listed for its `option` when the tier was judged |
-| Transmitted | `transmitted` | the route's own value Nika sent: `on` or `off` on codex-acp |
+| Transmitted | `transmitted` | the route's own value Nika sent: `fast` or `off` on codex-acp 2.16.1, `on` or `off` on 1.13.1 |
 | Configured | `configured` | the value the session reported after the selection, with how it was learned in `configured_source` |
 | Carried on the turn | `turn` | `unknown`: no ACP answer names the tier a turn carried |
 | Effective | `effective` | `unknown`: no ACP answer names the tier that served it |
 
-A configured `on` is not proof that a turn ran on the fast tier. Codex applies
+A configured fast tier is not proof that a turn ran on the fast tier. Codex applies
 a tier only while its own `fast_mode` feature is enabled, which
 `codex features list` shows on the seat, and what a fast turn counts against
 your plan is Codex's to say: the task still reads `billing: unknown`. Nika

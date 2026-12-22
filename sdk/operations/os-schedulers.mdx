@@ -74,12 +74,14 @@ arm:
     manqué: sauter
     actif: false
     raison: downstream maintenance
-    jusqu_au: 2026-10-01
+    jusqu_au: 2099-12-31
 ```
 
-The suspension remains reviewable. `nika arm disarm <label> --write` can remove
-generated unit files and teaches the host unload command, but it does not
-pretend that removing a unit edited project intent.
+The suspension remains reviewable. The beat fires again after `jusqu_au`, so
+write the real end date: a past one suspends nothing.
+`nika arm disarm <label> --write` can remove generated unit files and teaches
+the host unload command, but it does not pretend that removing a unit edited
+project intent.
 
 ## Continue
 

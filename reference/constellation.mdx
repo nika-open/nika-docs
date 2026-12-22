@@ -1,6 +1,6 @@
 ---
 title: "Crate constellation"
-description: "Visual map of the Nika engine crates across its layers, as of the 0.127 release line: which are admitted and which ship before admission."
+description: "Visual map of the Nika engine crates across its layers: which are admitted and which ship before admission."
 sidebarTitle: "Constellation"
 icon: "diagram-project"
 ---
@@ -19,15 +19,14 @@ L3 and L4. **{STATUS.cratesAdmitted} are admitted** past the twelve
 pre-admission ({STATUS.wipCrates.join(", ")}). Pre-admission crates are in
 the released binary, the Session, the terminal workspace and `nika serve`
 among them, while they work toward the gates. The workspace cap is
-{STATUS.cratesCap} crates (ADR-037). In the 0.127 line, work stays focused on
-maintenance, security and the media capabilities workflows need, with no new
-crate planned.
+{STATUS.cratesCap} crates (ADR-037). Work stays focused on maintenance and
+security, with no new crate planned.
 
 <Tip>
   Layer model and enforcement: [Layers](/architecture/layers). Admission
   process: [Admission](/architecture/admission). The source of truth is the
   `[workspace.metadata.diamond]` table of the engine's
-  [`Cargo.toml` at v0.123.0](https://github.com/nika-open/nika/blob/v0.123.0/Cargo.toml).
+  [`Cargo.toml` at v0.129.0](https://github.com/nika-open/nika/blob/v0.129.0/Cargo.toml).
 </Tip>
 
 ## The map
@@ -51,7 +50,7 @@ flowchart TB
   end
 
   subgraph L3["L3 · runtime"]
-    RT["nika-runtime · nika-runtime-laws"]:::admitted
+    RT["nika-runtime · nika-runtime-laws<br/>nika-runtime-guard"]:::admitted
     EXEC["nika-execution · nika-service-execution"]:::wip
   end
 
@@ -69,7 +68,6 @@ flowchart TB
   subgraph L1["L1 · effects"]
     IO["nika-fs · nika-http · nika-exec-runner<br/>nika-clock · nika-secret · nika-blob"]:::admitted
     SANDBOX["nika-sandbox-seatbelt · nika-sandbox-landlock"]:::admitted
-    DESK["nika-screen · nika-ocr · nika-a11y<br/>nika-input · nika-browser"]:::admitted
     BM25["nika-bm25"]:::admitted
     L1WIP["nika-harness · nika-store · nika-fx"]:::wip
   end
@@ -83,7 +81,7 @@ flowchart TB
     TYPES["nika-types · nika-error · nika-event<br/>nika-source · nika-vocab"]:::admitted
     LANG["nika-schema · nika-check · nika-check-analyzer<br/>nika-lints · nika-migrate · nika-graph"]:::admitted
     EXPR["nika-tmpl · nika-cel · nika-dataflow · nika-cap"]:::admitted
-    CAT["nika-catalog · nika-catalog-codegen · nika-pack<br/>nika-pck-manifest · nika-cadence"]:::admitted
+    CAT["nika-catalog · nika-catalog-codegen · nika-pack<br/>nika-cadence"]:::admitted
     L0WIP["nika-chart · nika-proof"]:::wip
   end
 
@@ -101,26 +99,26 @@ flowchart TB
   RT --> LANG
 ```
 
-<sub>Green: admitted (twelve gates green). Amber: pre-admission, shipping in the binary. Each arrow is a real dependency at v0.123.0, a few of many: every workspace dependency points down a layer or stays within one, and `check-layering.sh` fails the build on an upward one.</sub>
+<sub>Green: admitted (twelve gates green). Amber: pre-admission, shipping in the binary. Each arrow is a real dependency at v0.129.0, a few of many: every workspace dependency points down a layer or stays within one, and `check-layering.sh` fails the build on an upward one.</sub>
 
 ## Layer by layer
 
 | Layer | Admitted | Pre-admission | What lives here |
 |---|---|---|---|
 | **L4** | nika-cli, nika-cli-host, nika-cli-host-typesafe, nika-compile and its seven members (-behavior, -clauses, -cognition, -fidelity, -reader, -seats, -trigger), nika-tui-core, nika-mcp, nika-lsp, nika-dap, nika-trace, nika-display, nika-arm, nika-onboard, nika-onboard-knowledge, nika-models, nika-catalog-verify, nika-check-wasm | nika-session, nika-session-agent, nika-session-change, nika-session-host, nika-session-intelligence, nika-tui, nika-tui-view, nika-serve | Every surface a person, tool or program talks to: the verb tree, `nika compile`, the Session and its terminal workspace, the HTTP server, MCP, LSP, DAP, the trace reader, local model management |
-| **L3** | nika-runtime, nika-runtime-laws | nika-execution, nika-service-execution | Wave-ordered execution of a checked workflow and the run's laws; owned-byte execution admission and the shared driver `nika serve` uses |
+| **L3** | nika-runtime, nika-runtime-laws, nika-runtime-guard | nika-execution, nika-service-execution | Wave-ordered execution of a checked workflow, the run's laws, and the tool connections and project files a run guards; owned-byte execution admission and the shared driver `nika serve` uses |
 | **L2** | nika-verb-infer, nika-verb-exec, nika-verb-invoke, nika-verb-agent, nika-registry-client | — | The four verbs, and the registry client behind `registry:` coordinates |
 | **L1.5** | nika-providers, nika-providers-access, nika-builtin, nika-extract, nika-infer-local | — | Provider wires and access paths, the `nika:*` builtins, `nika:fetch` extract modes, `nika model serve` |
-| **L1** | nika-fs, nika-http, nika-exec-runner, nika-clock, nika-secret, nika-blob, nika-sandbox-seatbelt, nika-sandbox-landlock, nika-screen, nika-ocr, nika-a11y, nika-input, nika-browser, nika-bm25 | nika-harness, nika-store, nika-fx | Effects: files, HTTP, processes, the OS sandboxes, the clock, secrets, content-addressed blobs, computer-use effects, the agent-app (ACP) client, memory primitives, image effects |
+| **L1** | nika-fs, nika-http, nika-exec-runner, nika-clock, nika-secret, nika-blob, nika-sandbox-seatbelt, nika-sandbox-landlock, nika-bm25 | nika-harness, nika-store, nika-fx | Effects: files, HTTP, processes, the OS sandboxes, the clock, secrets, content-addressed blobs, the agent-app (ACP) client, memory primitives, image effects |
 | **L0.5** | nika-kernel, nika-kernel-core, nika-kernel-ai, nika-kernel-runtime, nika-kernel-plugin, nika-kernel-mock | — | The trait contracts every effect implements, and their deterministic test doubles |
-| **L0** | nika-types, nika-error, nika-event, nika-source, nika-vocab, nika-schema, nika-check, nika-check-analyzer, nika-lints, nika-migrate, nika-graph, nika-tmpl, nika-cel, nika-dataflow, nika-cap, nika-catalog, nika-catalog-codegen, nika-pack, nika-pck-manifest, nika-cadence | nika-chart, nika-proof | Pure, synchronous, zero I/O: the parser and the checker, templates and CEL, the permits boundary as data, the catalogs, the embedded language pack, the cadence calculator |
+| **L0** | nika-types, nika-error, nika-event, nika-source, nika-vocab, nika-schema, nika-check, nika-check-analyzer, nika-lints, nika-migrate, nika-graph, nika-tmpl, nika-cel, nika-dataflow, nika-cap, nika-catalog, nika-catalog-codegen, nika-pack, nika-cadence | nika-chart, nika-proof | Pure, synchronous, zero I/O: the parser and the checker, templates and CEL, the permits boundary as data, the catalogs, the embedded language pack, the cadence calculator |
 
 There is no L5 crate: the public executable is built from `nika-cli`
 (ADR-135).
 
 ## Memory and retrieval
 
-Two memory crates are in the 0.123.0 workspace: `nika-bm25` (lexical
+Two memory crates are in the workspace: `nika-bm25` (lexical
 scoring, admitted) and `nika-store` (signed writes and verified recall,
 pre-admission). The other retrieval crates of the original design (vector
 index, rank fusion, reranking, spaced repetition, reasoning) are names, not
@@ -137,8 +135,7 @@ runtime, then the interfaces. Part of it was never built: there is no
 
 <Note>
   The admission rounds are the historical order of the Diamond rewrite. Each
-  admission was one atomic commit; no admission round is planned in the 0.124
-line.
+  admission was one atomic commit; no admission round is planned.
 </Note>
 
 ## See also

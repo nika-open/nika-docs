@@ -181,8 +181,8 @@ for await (const event of run.events()) {
   answer, when it names one.
 - `service_tier` is present only when the file declares a tier. Its
   `requested` is the file's word (`standard` or `fast`); `offered`,
-  `transmitted` and `configured` are the route's own values (`off` and `on`
-  on codex-acp); `turn` and `effective` read
+  `transmitted` and `configured` are the route's own values (codex-acp says
+  `off` and `on` on 1.13.1, `off` and `fast` on 2.16.1); `turn` and `effective` read
   `{ value: null, evidence: 'unknown' }` on an ACP session, because no ACP
   answer names the tier a turn carried or the tier that served it. An absent
   block means the file asked for none, never `standard`.

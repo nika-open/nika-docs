@@ -105,11 +105,12 @@ A task on an agent application you are signed into (a
 so its journal records what Nika judged rather than each tool call:
 
 - one `permit_checked` per permission the application asked, with its gate
-  and the decision `allow`, `deny` or `escalate`. A Codex command that asks
-  to leave its sandbox reads `sandbox · command` and always escalates,
-  whatever `permits.exec` grants: the run pauses with the command and Codex's
-  reason on one sanitized line, and the task's decisions are journaled just
-  before `workflow_paused`;
+  and the decision: `allow` inside the permits, `deny` outside them, or
+  `escalate`. Only the approval of one of the application's own MCP tool calls
+  escalates: the run pauses with a question that names the tool, and the
+  task's decisions are journaled just before `workflow_paused`. A command for
+  the application's own shell is always denied, whatever `permits.exec`
+  grants;
 - a turn the application reports as failed (a rejected model, an exhausted
   retry limit) as `task_failed` with the code `NIKA-INFER-001`, never as a
   `task_completed` whose output is the error text. Where the workflow
@@ -127,13 +128,14 @@ workspace's latest journal:
 
 ```bash
 nika trace replay   # re-render the run, live
-nika trace show     # print the final card only
+nika trace show     # print the run as it ended
 ```
 
 `replay` plays the recorded events through the same renderer that drew
 the original run: same storyboard and verdict card, with time compressed 6×
 by default (`--speed`).
-`show` skips the animation and prints the summary. Both are a
+`show` skips the animation and prints the tasks, the waterfall and the
+verdict card. Both are a
 **reading** of the file — they do not walk the hash chain.
 
 <Warning>

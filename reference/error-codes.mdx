@@ -34,7 +34,8 @@ two kinds of codes on top of it:
   or not (the task's own code is `NIKA-INFER-001`, and the number is read
   under `error.details.access`), and
   `NIKA-1805` also a `service_tier` the session cannot confirm before the
-  prompt; `NIKA-1806` a pause on an agent application's question).
+  prompt; `NIKA-1806` a pause on the approval of one of an agent
+  application's own MCP tool calls).
   `nika explain NIKA-1709` teaches each one.
 - **Engine codes the tables below do not list.** `NIKA-MCP-004` (an
   untrusted `.nika/mcp_pins.json`) prints its remedy, and `nika explain`
@@ -226,15 +227,23 @@ may add codes within a namespace's `001-099` range. Never repurpose one.
 
 ### Retired codes (never reuse)
 
-Two allocation holes in the table above are deliberate — a retired code is
+Some numbers are missing from the tables above on purpose — a retired code is
 never repurposed:
 
+- **`NIKA-PARSE-015`** — the closed list of types a value could declare is
+  gone: a type outside the grammar is `NIKA-TYPE-001`.
 - **`NIKA-PARSE-016`** — the jq-binding-contains-template class folded into
   `NIKA-VAR-005`.
 - **`NIKA-DAG-003`** — « a `tasks.X` reference with no declared edge »
   became **inexpressible** in W2 « the flow »: the `with:` binding IS the
   edge (derived, never restated), and a reference outside the boundary is
   `NIKA-VAR-021`.
+- **`NIKA-PARSE-020`** and **`NIKA-PARSE-021`** — they taught the move from the
+  `workflow:` key, which no longer exists.
+- **`NIKA-TYPE-002`**, **`NIKA-DEFAULT-002`**, **`NIKA-SEC-013`** and
+  **`NIKA-POLICY-001`** — the `types:`, `config:` and `policy:` blocks they
+  judged are gone. A shell that runs after a network effect is judged by
+  `NIKA-SEC-015`.
 
 ## Namespaces
 

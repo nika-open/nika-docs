@@ -80,14 +80,14 @@ Crate counts per layer at v{STATUS.version}: L0 {STATUS.cratesL0} ·
 L0.5 {STATUS.cratesL05} · L1 {STATUS.cratesL1} · L1.5 {STATUS.cratesL15} ·
 L2 {STATUS.cratesL2} · L3 {STATUS.cratesL3} · L4 {STATUS.cratesL4}.
 
-| Layer | Role | Allowed I/O | Allowed deps | Example crates at v0.123.0 |
+| Layer | Role | Allowed I/O | Allowed deps | Example crates at v0.129.0 |
 |---|---|---|---|---|
-| **L0** | Pure types, the parser and checker, lookup tables, sync-only APIs | none | (leaf) | `nika-types`, `nika-error`, `nika-event`, `nika-schema`, `nika-check`, `nika-cel`, `nika-tmpl`, `nika-catalog`, `nika-pck-manifest` |
+| **L0** | Pure types, the parser and checker, lookup tables, sync-only APIs | none | (leaf) | `nika-types`, `nika-error`, `nika-event`, `nika-schema`, `nika-check`, `nika-cel`, `nika-tmpl`, `nika-catalog`, `nika-pack` |
 | **L0.5** | Kernel trait definitions and their mocks · async OK | none (traits only) | L0 | `nika-kernel` (facade), `nika-kernel-core`, `nika-kernel-ai`, `nika-kernel-runtime`, `nika-kernel-plugin`, `nika-kernel-mock` |
 | **L1** | Effect implementations | the effect the crate exists for | L0, L0.5 | `nika-fs`, `nika-http`, `nika-exec-runner`, `nika-sandbox-seatbelt`, `nika-sandbox-landlock`, `nika-clock`, `nika-secret` |
 | **L1.5** | Provider wires, access paths, builtins, extraction, local inference | through L1 | L0, L0.5, L1 | `nika-providers`, `nika-providers-access`, `nika-builtin`, `nika-extract`, `nika-infer-local` |
 | **L2** | The verbs · orchestrate effects behind kernel traits | through lower layers | L0 … L1.5 | `nika-verb-infer`, `nika-verb-exec`, `nika-verb-invoke`, `nika-verb-agent`, `nika-registry-client` |
-| **L3** | Runtime and execution · enforce execution contracts | through L2 | L0 … L2 | `nika-runtime`, `nika-runtime-laws`, `nika-execution`, `nika-service-execution` |
+| **L3** | Runtime and execution · enforce execution contracts | through L2 | L0 … L2 | `nika-runtime`, `nika-runtime-laws`, `nika-runtime-guard`, `nika-execution`, `nika-service-execution` |
 | **L4** | Interfaces · transport and UI surfaces | through L3 | L0 … L3 | `nika-cli` (builds `nika`), `nika-serve`, `nika-mcp`, `nika-lsp`, `nika-dap`, `nika-trace`, `nika-session`, `nika-tui` |
 
 An **L5** composition root is reserved but not built: the public executable
@@ -122,9 +122,8 @@ is the npm package `@nika-open/nika`, in its own repository.
 
 ## Forward compatibility
 
-The layer model leaves room for additive crates without renumbering. In the
-0.127 line, work stays focused on maintenance, security and the media
-capabilities workflows need, and none is planned.
+The layer model leaves room for additive crates without renumbering. Work
+stays focused on maintenance and security, and none is planned.
 
 ## Anti-patterns
 

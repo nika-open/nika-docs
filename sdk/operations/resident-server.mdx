@@ -65,10 +65,11 @@ without silently replacing valid policy with an empty schedule.
 
 ## Read process and beat outcomes separately
 
-Each beat prints one decision line and appends project state. A completed
-`--once` sweep exits clean even when an individual workflow failed or paused,
-so supervision must read the beat lines and ledgers, not only the outer process
-exit.
+Each beat prints one decision line and appends project state. A `--once`
+sweep exits with the code of the first due beat that failed and names it on
+stderr: `4` when the only beats that did not end clean are paused, `0` when
+all ended clean. One code cannot speak for several beats, so supervision still
+reads the beat lines and ledgers.
 
 ```text
 resident process

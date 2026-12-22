@@ -33,7 +33,7 @@ arm:
 | `workflow` | Required | Repo-relative `*.nika` path; each workflow is armed once |
 | `cadence` | Required | Its IANA zone first: five cron fields (`TZ=Europe/Paris 0 9 * * 1`), a French weekday and time (`TZ=Europe/Paris lundi 9h07`), an anchored interval (`TZ=Europe/Paris every 2 weeks from 2026-10-05 09:00`), or `on-webhook`, the one form with no zone. A scheduled cadence without a zone is refused |
 | `plafond` | Required | Positive per-tick USD ceiling |
-| `manqué` | Required | `rattraper-une-fois` · `sauter` fire today; `rattraper` and `{ rattraper: N }` are accepted grammar that `nika arm fire` refuses at every fire in 0.124.3 (`policy_unsupported`); the resident `nika serve` keeps them |
+| `manqué` | Required | `rattraper-une-fois` · `sauter` fire today; `rattraper` and `{ rattraper: N }` are accepted grammar that `nika arm fire` refuses at every fire (`policy_unsupported`); the resident `nika serve` keeps them |
 | `où` | Optional | `local` by default · `cloud` as the declared remote locus |
 | `chevauchement` | Optional | `sauter` by default · `file` for serialized overlap |
 | `après_saut` | Optional | What follows an overlap skip |
@@ -53,7 +53,7 @@ nika arm
 
 The report names each beat with its readiness, its next slots, and whether a
 sidecar proves a previous fire. It ends by stating that nothing was scheduled.
-Captured from `nika 0.123.0` with the beat above (the project path is
+Captured from `nika 0.129.0` with the beat above (the project path is
 shortened):
 
 ```text
@@ -61,11 +61,11 @@ shortened):
 
   [READY] workflows/daily-brief.nika · TZ=Europe/Paris 30 7 * * 1-5
          · ready in the current configuration; OS activation not verified · authority not acquired
-         · DÉCLARÉ — le registre le dit, la machine ne l'a jamais tiré
-         par: operations — déclaré · non vérifié
-         → 2026-10-26 07:30 CET
-         → 2026-10-27 07:30 CET
-         → 2026-10-28 07:30 CET
+         · DECLARED: the project file says it, this machine never fired it
+         par: operations (declared, not verified)
+         → 2026-12-22 07:30 CET
+         → 2026-12-23 07:30 CET
+         → 2026-12-24 07:30 CET
 
 READY · UNREADY · DORMANT judge the current configuration only — never OS activation, acquired authority or the current window.
 nothing was scheduled — `nika arm` READS the file. The machine that fires them is the arming edge.
@@ -73,16 +73,15 @@ nothing was scheduled — `nika arm` READS the file. The machine that fires them
 
 `[UNREADY]` names what would refuse every fire (an unsupported miss policy,
 for example), and `[DORMANT]` a suspended beat. `nika arm --json` emits the
-same report for programs. Some lines are in French only in 0.124.3
-([Known limits](/changelog/known-limits)).
+same report for programs.
 
 <div className="sdk-flight sdk-flight-compact">
   <span>DECLARATION IS NOT PROOF</span>
-  <pre tabIndex={0}>{`nika.yaml row ─────── DÉCLARÉ
+  <pre tabIndex={0}>{`nika.yaml row ─────── DECLARED
        │
        ├── fire claim
        ├── workflow run
-       └── receipt ────────── PROUVÉ
+       └── receipt ────────── PROVEN
 
 project intent ≠ machine evidence`}</pre>
 </div>
@@ -110,13 +109,13 @@ arm:
     manqué: sauter
     actif: false
     raison: maintenance fournisseur
-    jusqu_au: 2026-12-01
+    jusqu_au: 2099-12-31
 ```
 
 Deleting a row leaves no durable explanation. The suspension triple states
 that the beat is inactive, why, and until when; `nika arm` reports it
-`[DORMANT]` with its reason and date. Pick a real future date: a past
-`jusqu_au` leaves the beat suspended with no explanation anyone believes.
+`[DORMANT]` with its reason and date. Write the real end date: the beat fires
+again after it, so a past `jusqu_au` suspends nothing.
 
 ## Continue
 

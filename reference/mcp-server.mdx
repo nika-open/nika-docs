@@ -14,10 +14,12 @@ server every wired client talks to. Its contract is one sentence:
 
 The binary serves **stdio** by default. Streamable HTTP ships too:
 `nika mcp --transport http` (POST JSON-RPC, origin-gated, loopback on port
-8123 by default; `NIKA_MCP_TOKEN` is the bearer a proxy in front can use). Widening `--bind`
-beyond loopback is on you: put TLS + auth in front first. Either
-transport, there is no write tool and no way to make the oracle execute
-anything. That is the design, not a gap: generation and repair belong to
+8123 by default). Set `NIKA_MCP_TOKEN` and the server asks every request for
+that bearer, on loopback too: a call without it gets a 401. Without the
+variable, a loopback server asks for nothing, and a `--bind` beyond loopback
+refuses to start. The server speaks plain HTTP, so put TLS in front before you
+widen `--bind`. Either transport, there is no write tool and no way to make
+the oracle execute anything. That is the design, not a gap: generation and repair belong to
 [the authoring skill](/getting-started/agents), execution belongs to a
 human-gated `nika run`.
 

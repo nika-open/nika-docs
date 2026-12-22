@@ -75,7 +75,7 @@ Engine {STATUS.version} emits {STATUS.eventKinds} kinds. Most runs only produce 
 |---|---|
 | Workflow | `workflow_started` · `workflow_completed` · `workflow_failed` · `workflow_cancelled` · `workflow_paused` |
 | Task | `task_scheduled` · `task_started` · `task_completed` · `task_items` · `task_failed` · `task_skipped` · `task_retrying` · `task_recovered` · `task_cancelled` · `task_cache_hit` |
-| Verbs, cost and permits | `verb_invoked` · `tool_invoked` · `checkpoint_written` · `cost_incurred` · `infer_chunk` · `permit_checked` |
+| Verbs, cost and permits | `verb_invoked` · `tool_invoked` · `infer_classified` · `checkpoint_written` · `cost_incurred` · `infer_chunk` · `permit_checked` |
 | Agent | `agent_tools_selected` · `agent_nudge` · `agent_stalled` · `agent_compose_checked` · `agent_budget_checkpoint` · `agent_session_opened` · `agent_vision_sent` · `agent_image_observed` · `agent_image_folder_read` · `agent_tool_call_observed` · `agent_image_request_observed` |
 | Seal, approval and taint | `run_sealed` · `declassify` · `approval_decided` · `consent_reused` |
 | Memory | `memory_entry_rejected` · `memory_rejections_summary` |
@@ -95,9 +95,11 @@ A few that explain themselves in practice:
   success matched it.
 - `permit_checked` records a boundary decision the engine made at run time.
   On a harness seat, one frame per permission the application asked names
-  its gate and the decision; a Codex command that asks to leave its sandbox
-  (`sandbox · command`) is always `escalate`, so the run pauses for you
-  whatever `permits.exec` grants. The keyless `provider: system` voice
+  its gate and the decision: `allow` inside the permits, `deny` outside them,
+  and `escalate` for the approval of one of the application's own MCP tool
+  calls, the one ask that pauses the run for you. A command for the
+  application's own shell is always `deny`, whatever `permits.exec` grants.
+  The keyless `provider: system` voice
   journals its synthesizer start on the `builtin` plane.
 - `agent_image_observed` records each image a harness seat sent: the digest
   and size of the received bytes, the path the application reported (never
@@ -126,6 +128,9 @@ A few that explain themselves in practice:
   asked its image tool, right after that call's `agent_tool_call_observed`
   row. It is the seat's own report, never proof of what the image model
   received, and it never enters a task's output.
+- `infer_classified` records the answer of an `infer:` task with `classify:`
+  once the engine has validated it, one per attempt. It is written before the
+  task can fail on its confidence floor, and never for a refused answer.
 - `workflow_paused` records a human gate holding the run; `approval_decided`
   records the answer that resumed it.
 - `consent_reused` (since 0.127.0) follows an `approval_decided` frame whose
@@ -141,7 +146,7 @@ The kind set grows additively: tolerate kinds you do not know.
 ```bash
 nika run workflow.nika --json               # NDJSON on stdout
 nika run workflow.nika --json > run.ndjson  # keep a copy
-nika trace show                             # the latest run's final card
+nika trace show                             # the latest run, as it ended
 nika trace export .nika/traces/<run>.ndjson # OTLP/JSON lines next to the trace
 ```
 
@@ -162,9 +167,9 @@ events. From TypeScript, iterate `run.events()`, then await `run.result()`.
 
 The engine kernel also declares observability interfaces for alternative
 engines and future adapters: `MetricsExporter`, `TracerProvider`,
-`BillingSink`, `AuditSink` and `SecretResolver`. Engine 0.124.3 ships no
+`BillingSink`, `AuditSink` and `SecretResolver`. The engine ships no
 production implementation of them: they exist as test doubles only. What a
-0.124.3 run gives you is the journal, the `--json` stream, the cost fields on
+run gives you is the journal, the `--json` stream, the cost fields on
 task events (`cost_incurred`, `task_completed`) and `nika trace export`.
 
 ## Related decisions

@@ -37,14 +37,14 @@ import { CANON } from "/snippets/_canon.mdx";
 | `nika mcp` | Run the read-only MCP server over stdio, or Streamable HTTP with `--transport http` (loopback port 8123 by default). `nika mcp approve <server>` pins the current tool definitions of a server declared in `.nika/mcp_servers.json`, stdio or remote, and records the approval for this project under `~/.nika/guard/`; a run reaches the server only while that record still matches ([MCP catalog](/reference/mcp-catalog)) |
 | `nika lsp` | Run the language server over stdio |
 | `nika dap` | Debug Adapter Protocol server over stdio: step forward and back through a recorded run in any DAP client. Replay re-renders, never re-executes |
-| `nika model pull\|serve\|list\|rm` | Built-in local inference: `pull` downloads a GGUF from the Hugging Face Hub into `~/.nika/models` (it prints the size first and asks to confirm 2 GiB and over), `serve` starts an OpenAI-compatible server on `127.0.0.1:8712` (Qwen3-family models in 0.124.3), `list` and `rm` manage the disk ([Local models](/guides/local-models)) |
-| `nika key init\|trust\|rotate\|align` | The run-signing key: `init` mints it once per machine, `trust` prints the public key and its fingerprint to enroll elsewhere, `rotate` retires it (old records stay verifiable), `align` copies a Linux Secret Service key to `~/.nika/keys/` for `nika serve` and the SDK, and refuses on macOS in 0.124.3 ([Seal your runs](/getting-started/installation#seal-your-runs)) |
+| `nika model pull\|serve\|list\|rm` | Built-in local inference: `pull` downloads a GGUF from the Hugging Face Hub into `~/.nika/models` (it prints the size first and asks to confirm 2 GiB and over), `serve` starts an OpenAI-compatible server on `127.0.0.1:8712` (Qwen3-family models), `list` and `rm` manage the disk ([Local models](/guides/local-models)) |
+| `nika key init\|trust\|rotate\|align` | The run-signing key: `init` mints it once per machine, `trust` prints the public key and its fingerprint to enroll elsewhere, `rotate` retires it (old records stay verifiable), `align` copies a Linux Secret Service key to `~/.nika/keys/` for `nika serve` and the SDK, and refuses on macOS, up to 0.129.0 ([Seal your runs](/getting-started/installation#seal-your-runs)) |
 | `nika sign <file>` | Sign a workflow file: mints `<file>.minisig`; `--check` verifies it. `nika run --require-signature` refuses an unsigned file |
 | `nika trace <command>` | Read a run's record (below) |
 | `nika consent grant\|list\|revoke` | Standing consent (since 0.127.0): `grant --from <trace> --gate <task>` keeps the yes a person typed at a confirm gate, so later fresh runs of the unchanged workflow pass that gate on the record, for at most 31 days (`--expires-in <duration>` sets a shorter life); it refuses without a terminal or when an agent host is detected, shows the record's card and asks for the word `keep`. `list` shows the project's records and their state, `revoke <id>` takes one back ([Resume](/guides/resume)) |
 | `nika session --json` | Open the Session as NDJSON on stdio, for an app that drives it, with at most one `--intelligence <WORDS>`. `nika session --help` prints its usage, flags and exit codes; any other `session` line opens nothing and exits 2 |
 | `nika arm` | Read the project's `arm:` registry and print each beat's readiness and next slots, scheduling nothing. `fire` fires one due beat, `migrate` upgrades old sidecars into the chained ledger, `disarm` teaches the disarm gesture; `--emit launchd\|systemd` writes the OS units; `--json` for programs ([`nika arm` reference](/reference/arm)) |
-| `nika serve` | The resident firer of the `arm:` registry. `--once` fires what is due once and exits; `--dry` runs nothing and prints each beat due now, and stays resident unless combined with `--once`. In a project that arms nothing, both say so, with the `--bind` command and the token recipe, and exit 0. With `--bind`, `--workflows` and `--token-file` it also serves authenticated HTTP: jobs (with a filtered list, a retry by request and their attempts), SSE, cancellation, trace verification, a settled job's artifacts, occupancy, workflows, schedules (list, remove and trigger included), compile and OpenAPI. `--state-root`, `--run-cost-ceiling` (1 USD per job by default), `--allow-remote`, `--authoring-model`, `--sessions` (the Session under `/v1/sessions`), `--cost-review`, and the job flags below ([Server surfaces](/sdk/operations/server-surfaces)) |
+| `nika serve` | The resident firer of the `arm:` registry. `--once` fires what is due once and exits with the code of the first due beat that failed; `--dry` runs nothing and prints each beat due now, and stays resident unless combined with `--once`. In a project that arms nothing, both say so, with the `--bind` command and the token recipe, and exit 0. With `--bind`, `--workflows` and `--token-file` it also serves authenticated HTTP: jobs (with a filtered list, a retry by request and their attempts), SSE, cancellation, trace verification, a settled job's artifacts, occupancy, workflows, schedules (list, remove and trigger included), compile and OpenAPI. `--state-root`, `--run-cost-ceiling` (1 USD per job by default), `--allow-remote`, `--authoring-model`, `--sessions` (the Session under `/v1/sessions`), `--cost-review`, and the job flags below ([Server surfaces](/sdk/operations/server-surfaces)) |
 | `nika completions <shell>` | Generate shell completions for bash, zsh, fish, elvish or powershell ([setup](/getting-started/installation#shell-completions)) |
 | `nika guard` | The judge behind the agent hooks `nika init` installs: reads a hook payload or a command line, audits every `nika run` it finds, and answers allow or deny without executing anything. Agents never type it |
 
@@ -83,7 +83,7 @@ With no path, they read the workspace's latest trace under `.nika/traces/`.
 | Command | What it does |
 |---|---|
 | `nika trace ls [--json]` | The trace store: age, size, workflow, final state (`ls_version: 1`) |
-| `nika trace show` | The run's final card |
+| `nika trace show` | The run's final frames: the tasks, the waterfall and the verdict card |
 | `nika trace replay [--speed N]` | Re-render the run live, compressed 6× by default; never re-executes |
 | `nika trace outputs [--json]` | Each task's output with its verb, duration and tokens (`outputs_version: 2`) |
 | `nika trace peek <trace> <task>` | One task's full output and identity; `--raw` prints the exact value |
@@ -118,7 +118,7 @@ With no path, they read the workspace's latest trace under `.nika/traces/`.
 | `--require-signature` | Refuse an unsigned or badly signed workflow |
 | `--cost-review-stdio` | Negotiate a one-time cost review over stdio, for a host that implements it |
 | `--no-trace-file`, `--no-gc` | Skip the run's journal (`NIKA_NO_TRACE_FILE` for every run); skip trace collection |
-| `--no-progress`, `--quiet`, `--no-outputs` | Rendering: one final frame, the verdict card only, no per-task output previews |
+| `--no-progress`, `--quiet`, `--no-outputs` | Rendering: one final frame, one verdict line, no per-task output previews |
 
 ## `nika check` flags
 
@@ -173,7 +173,7 @@ is opt-in.
 | `NIKA_NO_TRACE_FILE` | Any non-empty value skips the run journal for every run |
 | `NIKA_TUI` | `0` opens the Session as plain lines; `inline` keeps finished blocks in your scrollback |
 | `NIKA_IMAGES` | `off` turns off the thumbnails `nika run` draws after a green run on a terminal that draws images; `kitty` or `iterm2` names the protocol |
-| `NIKA_MCP_TOKEN` | Bearer token for `nika mcp --transport http` behind a proxy |
+| `NIKA_MCP_TOKEN` | The bearer `nika mcp --transport http` asks of every request (401 without it). A `--bind` beyond loopback refuses to start when it is unset |
 | `NIKA_BIN` | The absolute engine path the TypeScript SDK should use |
 
 Provider keys are read by presence: `nika doctor` reports set or unset and
